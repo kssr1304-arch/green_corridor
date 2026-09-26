@@ -1,160 +1,119 @@
-#include <WiFi.h>
-#include <esp_now.h>
-
 /*
- * =====================================================================
- * THE GREEN CORRIDOR — NODE 3: SIGNAL 2 + WEBSERIAL GATEWAY (DUAL ROLE)
- * Hardware: ESP32 DevKit #2 + Active Buzzer (+ USB to Presentation Laptop)
- * Function: Receives direct ESP-NOW relay packet from Signal 1 (< 3ms),
- *           executes calibrated 40ms cascade delay, sounds alert chirp,
- *           flips Signal 2 Green, and streams JSON out of USB Serial (115200)
- *           directly to Google Chrome running the simulation!
- * =====================================================================
+ * ==================================================================================
+ * Project: THE GREEN CORRIDOR - Traffic Receiver Unit (ESP32 #2)
+ * Target Hardware: ESP32 Dev Module + nRF24L01+ Transceiver
+ * 
+ * Hardware Pinout (VSPI):
+ *   - nRF24 VCC  -> ESP32 3.3V (10uF - 100uF capacitor between 3.3V and GND)
+ *   - nRF24 GND  -> ESP32 GND
+ *   - nRF24 CE   -> GPIO 4
+ *   - nRF24 CSN  -> GPIO 5
+ *   - nRF24 SCK  -> GPIO 18
+ *   - nRF24 MISO -> GPIO 19
+ *   - nRF24 MOSI -> GPIO 23
+ * 
+ * Pipeline:
+ *   ESP32 #2 captures framed nRF24 packets from ESP32 #1, reassembles the 6 fields,
+ *   and outputs formatted JSON to Destination PC (receiver_console.html) over USB Serial.
+ * ==================================================================================
  */
 
-// Active Buzzer Pin (GPIO 18)
-#define PIN_BUZZER 18
+#include <SPI.h>
+#include <RF24.h>
 
-// Optional Local Mini Traffic Head LEDs:
-#define PIN_LED_RED 25   // Wire via 220 ohm resistor to GND
-#define PIN_LED_GREEN 26 // Wire via 220 ohm resistor to GND
+#define NRF_CE_PIN     4
+#define NRF_CSN_PIN    5
+#define STATUS_LED_PIN 2
 
-// Struct matching Signal 1's broadcast frame
-struct __attribute__((packed)) InterSignalRelayFrame
-{
-    char eventType[16];
-    uint16_t vehicleId;
-    uint8_t sourceSignalId;
-    uint8_t targetSignalId;
-    uint16_t staggerDelayMs;
-    uint32_t sendTimestamp;
+RF24 radio(NRF_CE_PIN, NRF_CSN_PIN);
+const uint8_t rfPipe[5] = {'G', 'C', 'O', 'R', '1'};
+
+struct FramedTelemetryPacket {
+  uint8_t field_id;      // 1=Loc, 2=Dest, 3=Scale, 4=Crit, 5=Status, 6=SOS
+  uint8_t packet_seq;
+  char text_payload[30];
 };
 
-// Non-blocking trigger and alert state machine
-bool pendingCascade = false;
-uint32_t cascadeTriggerTime = 0;
-uint16_t activeVehicleId = 0;
-uint32_t corridorReleaseTime = 0;
-const uint32_t SIGNAL_GREEN_DURATION = 5000; // Hold Green for 5 seconds
+String rcvLocation    = "Waiting...";
+String rcvDestination = "Waiting...";
+String rcvScale       = "Waiting...";
+String rcvCriticality = "Waiting...";
+String rcvStatus      = "Waiting...";
+String rcvSos         = "STANDBY";
+uint32_t rxCounter    = 0;
+bool hasNewData       = false;
+unsigned long lastEmitTime = 0;
 
-void soundBuzzerDoubleChirp()
-{
-    // Audible high-pitch double chirp indicating offline green wave arrival
-    digitalWrite(PIN_BUZZER, HIGH);
-    delay(50);
-    digitalWrite(PIN_BUZZER, LOW);
-    delay(35);
-    digitalWrite(PIN_BUZZER, HIGH);
-    delay(65);
-    digitalWrite(PIN_BUZZER, LOW);
+void setup() {
+  pinMode(STATUS_LED_PIN, OUTPUT);
+  digitalWrite(STATUS_LED_PIN, LOW);
+
+  Serial.begin(115200);
+  delay(500);
+
+  Serial.println(F("\n============================================================"));
+  Serial.println(F("     THE GREEN CORRIDOR | TRAFFIC RECEIVER UNIT (ESP32 #2)  "));
+  Serial.println(F("============================================================"));
+
+  SPI.begin(18, 19, 23, 5);
+
+  if (!radio.begin()) {
+    Serial.println(F("[FAIL] nRF24 radio.begin() returned FALSE! Check wiring."));
+  } else if (!radio.isChipConnected()) {
+    Serial.println(F("[WARN] nRF24 carrier chip not detected! Check 3.3V rail."));
+  } else {
+    Serial.println(F("[SUCCESS] nRF24L01+ receiver online!"));
+    radio.setChannel(88);
+    radio.setDataRate(RF24_2MBPS);
+    radio.setPALevel(RF24_PA_MIN);
+    radio.setAutoAck(false);
+    radio.openReadingPipe(1, rfPipe);
+    radio.startListening();
+  }
+
+  Serial.println(F("[READY] Listening for V2X packets from Ambulance ESP32..."));
 }
 
-#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0)
-void onDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int len)
-{
-#else
-void onDataRecv(const uint8_t *mac, const uint8_t *incomingData, int len)
-{
-#endif
-    if (len == sizeof(InterSignalRelayFrame))
-    {
-        InterSignalRelayFrame frame;
-        memcpy(&frame, incomingData, sizeof(frame));
+void loop() {
+  while (radio.available()) {
+    FramedTelemetryPacket pkt;
+    radio.read(&pkt, sizeof(pkt));
 
-        if (strcmp(frame.eventType, "RELAY_TRIGGER") == 0)
-        {
-            uint32_t now = millis();
-            activeVehicleId = frame.vehicleId;
+    digitalWrite(STATUS_LED_PIN, HIGH);
+    rxCounter++;
+    hasNewData = true;
 
-            // Schedule the 40ms stagger execution
-            pendingCascade = true;
-            cascadeTriggerTime = now + frame.staggerDelayMs;
+    String content = String(pkt.text_payload);
+    content.trim();
 
-            // Print immediate debug receipt
-            Serial.print(F("[ESP-NOW PACKET IN] Source: Sig "));
-            Serial.print(frame.sourceSignalId);
-            Serial.print(F(" | Vehicle: AMB-"));
-            Serial.print(frame.vehicleId);
-            Serial.print(F(" | Scheduling "));
-            Serial.print(frame.staggerDelayMs);
-            Serial.println(F("ms stagger cascade..."));
-        }
-    }
-}
-
-void setup()
-{
-    // Connect at 115200 baud for WebSerial compatibility with Web Dashboard
-    Serial.begin(115200);
-    delay(300);
-
-    pinMode(PIN_BUZZER, OUTPUT);
-    digitalWrite(PIN_BUZZER, LOW);
-
-    pinMode(PIN_LED_RED, OUTPUT);
-    pinMode(PIN_LED_GREEN, OUTPUT);
-
-    // Initial State: Red Light Active
-    digitalWrite(PIN_LED_RED, HIGH);
-    digitalWrite(PIN_LED_GREEN, LOW);
-
-    Serial.println();
-    Serial.println(F("=================================================="));
-    Serial.println(F("THE GREEN CORRIDOR - SIGNAL 2 + GATEWAY (NODE 3)"));
-    Serial.println(F("=================================================="));
-
-    // Initialize ESP-NOW in Station Mode
-    WiFi.mode(WIFI_STA);
-    WiFi.disconnect();
-
-    if (esp_now_init() != ESP_OK)
-    {
-        Serial.println(F("[-] Error initializing ESP-NOW on Node 3!"));
-        return;
+    switch (pkt.field_id) {
+      case 1: rcvLocation    = content; break;
+      case 2: rcvDestination = content; break;
+      case 3: rcvScale       = content; break;
+      case 4: rcvCriticality = content; break;
+      case 5: rcvStatus      = content; break;
+      case 6: rcvSos         = content; break;
     }
 
-    // Register receive callback
-    esp_now_register_recv_cb(onDataRecv);
+    digitalWrite(STATUS_LED_PIN, LOW);
+  }
 
-    Serial.println(F("[+] Signal 2 Mesh Receiver Active."));
-    Serial.println(F("[+] WebSerial JSON Bridge Ready @ 115200 baud."));
-    Serial.println(F("[i] Plug USB into Laptop and launch Chrome Web Simulator!"));
-}
+  // Stream JSON to Destination PC whenever new frames arrive or every 350ms
+  unsigned long now = millis();
+  if (hasNewData && (now - lastEmitTime >= 350)) {
+    lastEmitTime = now;
+    hasNewData = false;
 
-void loop()
-{
-    uint32_t now = millis();
+    // Send single-line JSON string over USB Serial for receiver_console.html
+    Serial.printf("{\"location\":\"%s\",\"destination\":\"%s\",\"scale\":\"%s\",\"criticality\":\"%s\",\"status\":\"%s\",\"sos\":\"%s\",\"seq\":%u}\n",
+                  rcvLocation.c_str(),
+                  rcvDestination.c_str(),
+                  rcvScale.c_str(),
+                  rcvCriticality.c_str(),
+                  rcvStatus.c_str(),
+                  rcvSos.c_str(),
+                  rxCounter);
+  }
 
-    // 1. Process 40ms stagger countdown
-    if (pendingCascade && now >= cascadeTriggerTime)
-    {
-        pendingCascade = false;
-
-        // Flip physical LEDs: RED -> GREEN
-        digitalWrite(PIN_LED_RED, LOW);
-        digitalWrite(PIN_LED_GREEN, HIGH);
-
-        // Sound audible double chirp
-        soundBuzzerDoubleChirp();
-
-        corridorReleaseTime = now + SIGNAL_GREEN_DURATION;
-
-        // Output formatted single-line JSON string over USB Serial for Chrome
-        Serial.print(
-            F("{\"event\":\"CORRIDOR_ACTIVE\",\"source\":\"SIG_01\",\"target\":\"SIG_02\",\"vehicle\":\"AMB-"));
-        Serial.print(activeVehicleId);
-        Serial.print(F("\",\"stagger_delay_ms\":40,\"signal1_state\":\"GREEN\",\"signal2_state\":\"GREEN\",\"status\":"
-                       "\"PRE_ARMED\"}\n"));
-    }
-
-    // 2. Return to normal municipal red state after timeout
-    if (corridorReleaseTime > 0 && now >= corridorReleaseTime)
-    {
-        corridorReleaseTime = 0;
-        digitalWrite(PIN_LED_GREEN, LOW);
-        digitalWrite(PIN_LED_RED, HIGH);
-
-        // Stream reset event to dashboard
-        Serial.print(F("{\"event\":\"CORRIDOR_RESET\",\"signal1_state\":\"CYCLE\",\"signal2_state\":\"CYCLE\"}\n"));
-    }
+  delay(2);
 }
