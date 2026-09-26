@@ -1,0 +1,15 @@
+1. Moving Unit / Ambulance
+-> NodeMCU8266
+  ->> nRFL01 Module (w/ Capacitor)
+  ->> PowerBank
+
+2. First Junction and first relay
+-> ESP32
+  ->> nRFL01 Module
+  ->> OLED Screen
+
+3. Second Junction and backend server
+-> ESP32
+  ->> Laptop
+  ->> Buzzer
+  ->> 7 Segment Displays
