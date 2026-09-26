@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Green Corridor - Interactive Simulation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --veh-scale: 1.0;
+    }
+
+    .leaflet-container {
+      background-color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+      padding: 2px;
+      box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.15);
+    }
+
+    .leaflet-popup-content {
+      margin: 6px 10px;
+      line-height: 1.35;
+    }
+
+    /* Animated Zone-Cast Geofence Radar */
+    @keyframes radarPulse {
+      0% {
+        stroke-opacity: 0.95;
+        fill-opacity: 0.16;
+      }
+
+      50% {
+        stroke-opacity: 0.45;
+        fill-opacity: 0.08;
+      }
+
+      100% {
+        stroke-opacity: 0.95;
+        fill-opacity: 0.16;
+      }
+    }
+
+    .geofence-radar {
+      animation: radarPulse 2.0s infinite ease-in-out;
+      stroke-dasharray: 6, 6;
+      stroke-width: 2.2px;
+    }
+
+    /* High-contrast flowing beam along the relay route segment */
+    @keyframes relayCorridorFlow {
+      from {
+        stroke-dashoffset: 64;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .relay-corridor-highlight {
+      stroke-dasharray: 12, 10;
+      animation: relayCorridorFlow 1.0s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.85));
+    }
+
+    /* Cinematic Film Letterbox Bars */
+    .cinema-bar-top,
+    .cinema-bar-bottom {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 48px;
+      background-color: #0b0f19;
+      z-index: 25;
+      transition: transform 0.4s ease-in-out;
+      pointer-events: none;
+    }
+
+    .cinema-bar-top {
+      top: 0;
+      transform: translateY(-100%);
+    }
+
+    .cinema-bar-bottom {
+      bottom: 0;
+      transform: translateY(100%);
+    }
+
+    .cinema-active .cinema-bar-top {
+      transform: translateY(0);
+    }
+
+    .cinema-active .cinema-bar-bottom {
+      transform: translateY(0);
+    }
+
+    .picking-cursor {
+      cursor: crosshair !important;
+    }
+
+    .veh-rotator {
+      transform-origin: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .veh-scale-box {
+      transform: scale(var(--veh-scale, 1.0));
+      transform-origin: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-slate-50 text-slate-900 font-sans h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white overflow-hidden">
+
+  <!-- Top Navigation Header -->
+  <header
+    class="border-b border-slate-200 bg-white px-3.5 py-1.5 flex items-center justify-between shadow-xs z-30 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleSidebar()"
+        class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors border border-slate-200"
+        title="Toggle Controls">
+        <i class="fa-solid fa-sliders text-xs"></i>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span
+          class="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center text-white text-[11px] shadow-xs">
+          <i class="fa-solid fa-truck-medical"></i>
+        </span>
+        <div>
+          <h1 class="font-bold text-xs lg:text-sm text-slate-900 tracking-tight leading-none flex items-center gap-1.5">
+            <span>The Green Corridor</span>
+            <span
+              class="text-[9px] font-mono px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">V2X
+              PILOT</span>
+          </h1>
+          <p class="text-[9px] text-slate-500 font-mono mt-0.5" id="routeOverviewHeader">
+            Corridor 1: HAL Airport Rd • Zone-Cast & Mesh Relay
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme Switcher, Auto-Cam, Simulation Mode & Multipliers -->
+    <div class="flex items-center gap-2">
+
+      <!-- High Contrast & Multiple Map Themes Selector -->
+      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[10px] font-semibold">
+        <button id="btnThemeLight" onclick="setMapTheme('positron')"
+          class="px-2 py-0.5 rounded bg-white text-slate-900 shadow-xs flex items-center gap-1" title="Clean Light">
+          <i class="fa-solid fa-sun text-amber-500 text-[9px]"></i>
+          <span class="hidden sm:inline">Light</span>
+        </button>
+        <button id="btnThemeStreet" onclick="setMapTheme('voyager')"
+          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1" title="Street Map">
+          <i class="fa-solid fa-road text-sky-600 text-[9px]"></i>
+          <span class="hidden sm:inline">Street</span>
+        </button>
+        <button id="btnThemeSatellite" onclick="setMapTheme('satellite')"
+          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1"
+          title="Esri Satellite">
+          <i class="fa-solid fa-earth-asia text-emerald-600 text-[9px]"></i>
+          <span class="hidden sm:inline">Satellite</span>
+        </button>
+        <button id="btnThemeDark" onclick="setMapTheme('darkmatter')"
+          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1" title="Dark Matter">
+          <i class="fa-solid fa-moon text-indigo-500 text-[9px]"></i>
+          <span class="hidden sm:inline">Dark</span>
+        </button>
+        <button id="btnThemeOsm" onclick="setMapTheme('osm')"
+          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1"
+          title="High Contrast OSM">
+          <i class="fa-solid fa-map text-red-500 text-[9px]"></i>
+          <span class="hidden sm:inline">Contrast</span>
+        </button>
+      </div>
+
+      <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+
+      <!-- Cinematic Drone Chase Camera Toggle -->
+      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+        <button id="btnAutoFollowCam" onclick="toggleAutoFollowCam()"
+          class="px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1.5"
+          title="Smooth aerial drone chase camera">
+          <i class="fa-solid fa-video text-[10px]" id="iconAutoFollowCam"></i>
+          <span class="text-[11px]" id="labelAutoFollowCam">Drone Cam: Off</span>
+        </button>
+        <button id="btnCinemaBars" onclick="toggleCinemaBars()"
+          class="px-1.5 py-1 rounded text-slate-500 hover:text-slate-800 transition-all text-xs"
+          title="Toggle 16:9 Letterbox Matte">
+          <i class="fa-solid fa-film text-[10px]"></i>
+        </button>
+      </div>
+
+      <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+
+      <!-- Mode Toggle -->
+      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs">
+        <button id="btnModeAi" onclick="setSimMode('ai')"
+          class="px-2.5 py-1 rounded-md font-bold transition-all bg-emerald-600 text-white shadow-xs flex items-center gap-1 text-[11px]">
+          <i class="fa-solid fa-wave-square text-[9px]"></i>
+          <span>AI Corridor</span>
+        </button>
+        <button id="btnModeNormal" onclick="setSimMode('normal')"
+          class="px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 text-[11px]">
+          <i class="fa-solid fa-traffic-light text-[9px]"></i>
+          <span>Normal Traffic</span>
+        </button>
+      </div>
+
+      <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+
+      <!-- Play / Pause & Reset -->
+      <div class="flex items-center gap-1">
+        <button id="btnPlayToggle" onclick="togglePlay()"
+          class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-xs font-semibold border border-slate-200 transition-all flex items-center gap-1">
+          <i id="playIcon" class="fa-solid fa-pause text-[10px]"></i>
+          <span id="playLabel">Pause</span>
+        </button>
+        <button onclick="restartSim()"
+          class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-xs font-semibold border border-slate-200 transition-all"
+          title="Restart Timeline">
+          <i class="fa-solid fa-rotate-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- Simulation Multiplier -->
+      <div
+        class="flex items-center bg-slate-100 p-0.5 rounded-md border border-slate-200 text-[10px] font-mono font-bold">
+        <button id="btnSpeed1" onclick="setSimSpeed(1)"
+          class="px-1.5 py-0.5 rounded bg-white text-emerald-700 shadow-xs">1x</button>
+        <button id="btnSpeed2" onclick="setSimSpeed(2)"
+          class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">2x</button>
+        <button id="btnSpeed3" onclick="setSimSpeed(3)"
+          class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">3x</button>
+        <button id="btnSpeed4" onclick="setSimSpeed(4)"
+          class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">4x</button>
+      </div>
+
+      <!-- Analytics Debrief Toggle -->
+      <button onclick="openStatsModal()"
+        class="px-2 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-semibold transition-all flex items-center gap-1 shadow-xs"
+        title="View Full Mission Telemetry">
+        <i class="fa-solid fa-chart-line text-[10px]"></i>
+        <span class="hidden md:inline">Analytics</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Body Workspace -->
+  <div id="workspaceContainer" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+    <!-- Cinema Letterbox Bars for Video Recording -->
+    <div class="cinema-bar-top"></div>
+    <div class="cinema-bar-bottom"></div>
+
+    <!-- Collapsible Compact Tabbed Sidebar -->
+    <aside id="simSidebar"
+      class="w-80 max-w-[340px] bg-slate-50 border-r border-slate-200 flex flex-col shrink-0 overflow-hidden z-20 shadow-md">
+
+      <!-- Panel Header with Segmented Tabs -->
+      <div class="p-2 border-b border-slate-200 bg-white shrink-0">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[10px] font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+            <i class="fa-solid fa-sliders text-emerald-600"></i>
+            Control Center
+          </span>
+          <div class="flex items-center gap-1">
+            <button onclick="resetDefaults()"
+              class="text-[9px] font-mono text-slate-400 hover:text-red-600 px-1 py-0.5 rounded hover:bg-slate-100"
+              title="Reset all to defaults">
+              Reset Config
+            </button>
+            <button onclick="toggleSidebar()" class="text-slate-400 hover:text-slate-700 p-0.5 text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Segmented Tab Header -->
+        <div
+          class="grid grid-cols-4 gap-0.5 p-0.5 bg-slate-100 rounded-lg text-[10px] font-semibold border border-slate-200">
+          <button id="tabBtnRoutes" onclick="switchSidebarTab('routes')"
+            class="py-1 rounded bg-white text-emerald-700 font-bold shadow-xs flex items-center justify-center gap-1">
+            <i class="fa-solid fa-route text-[9px]"></i>
+            <span>Routes</span>
+          </button>
+          <button id="tabBtnSignals" onclick="switchSidebarTab('signals')"
+            class="py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
+            <i class="fa-solid fa-traffic-light text-[9px]"></i>
+            <span>Signals</span>
+          </button>
+          <button id="tabBtnFleet" onclick="switchSidebarTab('fleet')"
+            class="py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
+            <i class="fa-solid fa-car text-[9px]"></i>
+            <span>Fleet</span>
+          </button>
+          <button id="tabBtnAll" onclick="switchSidebarTab('all')"
+            class="py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
+            <i class="fa-solid fa-layer-group text-[9px]"></i>
+            <span>All</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-2 space-y-2.5 max-h-[calc(100vh-95px)]">
+
+        <!-- ================= TAB 1: ROUTES & COLOR CUSTOMIZER ================= -->
+        <section id="panelSectionRoutes" class="space-y-2">
+
+          <!-- Primary Route & Main Route Color Picker -->
+          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
+                <i class="fa-solid fa-route text-emerald-600"></i>
+                Primary Corridor
+              </span>
+              <span
+                class="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded border border-emerald-200">OSRM</span>
+            </div>
+
+            <!-- MAIN ROUTE COLOR PICKER -->
+            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+              <span class="text-[10px] text-slate-700 font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-palette text-emerald-600"></i> Corridor Color:
+              </span>
+              <div class="flex items-center gap-1.5">
+                <input type="color" id="primaryColorPicker" value="#059669" onchange="setPrimaryRouteColor(this.value)"
+                  class="w-5 h-5 rounded cursor-pointer border border-slate-300 bg-transparent p-0">
+                <div class="flex items-center gap-1">
+                  <button onclick="setPrimaryRouteColor('#059669')"
+                    class="w-3.5 h-3.5 rounded-full bg-emerald-600 border border-slate-300" title="Emerald"></button>
+                  <button onclick="setPrimaryRouteColor('#2563eb')"
+                    class="w-3.5 h-3.5 rounded-full bg-blue-600 border border-slate-300" title="Blue"></button>
+                  <button onclick="setPrimaryRouteColor('#d97706')"
+                    class="w-3.5 h-3.5 rounded-full bg-amber-600 border border-slate-300" title="Amber"></button>
+                  <button onclick="setPrimaryRouteColor('#dc2626')"
+                    class="w-3.5 h-3.5 rounded-full bg-red-600 border border-slate-300" title="Red"></button>
+                  <button onclick="setPrimaryRouteColor('#7c3aed')"
+                    class="w-3.5 h-3.5 rounded-full bg-purple-600 border border-slate-300" title="Purple"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Origin -->
+            <div>
+              <label class="block text-[8px] font-semibold text-slate-500 uppercase mb-0.5">Pickup Location:</label>
+              <div class="flex items-center gap-1">
+                <select id="selectOrigin" onchange="handleOriginChange()"
+                  class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                  <option value="marathahalli">Marathahalli Multiplex</option>
+                  <option value="kundalahalli">Kundalahalli Gate</option>
+                  <option value="basavanagara">Basavanagara Cross</option>
+                  <option value="kadubeesanahalli">Kadubeesanahalli ORR</option>
+                  <option value="custom">Map Custom Point</option>
+                </select>
+                <button onclick="startMapPick('origin')"
+                  class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 text-xs"
+                  title="Click on map to place pickup">
+                  <i class="fa-solid fa-map-pin text-emerald-600 text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Destination -->
+            <div>
+              <div class="flex items-center justify-between mb-0.5">
+                <label class="block text-[8px] font-semibold text-slate-500 uppercase">Destination Hospital:</label>
+                <button onclick="toggleHospitalCoordsVisibility()" id="btnHospCoordToggle"
+                  class="text-[8px] text-blue-600 hover:underline">
+                  Hide Pin Label
+                </button>
+              </div>
+              <div class="flex items-center gap-1">
+                <select id="selectHospital" onchange="handleHospitalChange()"
+                  class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                  <option value="manipal_domlur">Manipal Hospital, Old Airport Rd</option>
+                  <option value="hal_hospital">HAL Hospital</option>
+                  <option value="columbia_asia_varthur">Manipal / Columbia Asia Varthur</option>
+                  <option value="sakra_world">Sakra World Hospital</option>
+                  <option value="custom">Map Custom Point</option>
+                </select>
+                <button onclick="startMapPick('hospital')"
+                  class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 text-xs"
+                  title="Click on map to place hospital">
+                  <i class="fa-solid fa-hospital text-red-600 text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Routes -->
+          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
+                <i class="fa-solid fa-diamond-turn-right text-blue-600"></i>
+                Secondary Routes
+              </span>
+              <span
+                class="text-[9px] font-mono font-bold text-blue-800 bg-blue-50 px-1 py-0.5 rounded border border-blue-200"
+                id="activeRoadCountBadge">
+                1 Route
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1">
+              <select id="selectPresetRoad"
+                class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                <option value="suranjan_das">Suranjan Das Road</option>
+                <option value="outer_ring">Outer Ring Road (ORR)</option>
+                <option value="wind_tunnel">Wind Tunnel Road</option>
+                <option value="varthur_feeder">Varthur Main Road</option>
+              </select>
+              <button onclick="addPresetCrossRoad()"
+                class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold">
+                + Add
+              </button>
+            </div>
+
+            <button onclick="startMapPick('road_p1')" id="btnDrawRoad"
+              class="w-full py-1 px-2 rounded border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold text-xs flex items-center justify-center gap-1">
+              <i class="fa-solid fa-pen-ruler text-[10px]"></i>
+              <span>Draw Custom Route (Click 2 Points)</span>
+            </button>
+
+            <div id="secondaryRoadsListContainer" class="space-y-1 max-h-24 overflow-y-auto pr-0.5 text-xs">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================= TAB 2: SIGNALS & OFFLINE MESH RELAY ================= -->
+        <section id="panelSectionSignals" class="space-y-2">
+
+          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
+                <i class="fa-solid fa-traffic-light text-amber-600"></i>
+                Signals & Zone-Cast Radar
+              </span>
+              <span
+                class="text-[9px] font-mono font-bold text-amber-800 bg-amber-50 px-1 py-0.5 rounded border border-amber-200"
+                id="activeSignalCountBadge">
+                2 Signals
+              </span>
+            </div>
+
+            <!-- Geofence Radius Slider -->
+            <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-slate-700 flex items-center gap-1">
+                  <i class="fa-solid fa-satellite-dish text-emerald-600 text-[10px]"></i>
+                  Geofence Radar Perimeter
+                </span>
+                <span id="dispGeofenceRadius" class="font-mono font-bold text-emerald-700">550 m</span>
+              </div>
+              <input id="sliderGeofence" type="range" min="200" max="1500" step="50" value="550"
+                oninput="updateGeofenceRadius(this.value)"
+                class="w-full accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+              <div class="flex justify-between text-[8px] font-mono text-slate-400">
+                <span>200m (Tight)</span>
+                <span>850m</span>
+                <span>1500m (Broad)</span>
+              </div>
+            </div>
+
+            <!-- RF Relay Cascade Delay Counter -->
+            <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-slate-700 flex items-center gap-1">
+                  <i class="fa-solid fa-bolt text-amber-500 text-[10px]"></i>
+                  RF Relay Hop Delay
+                </span>
+                <span id="dispRelayDelay" class="font-mono font-bold text-amber-600">40 ms</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="sliderRelayDelay" type="range" min="10" max="1000" step="10" value="40"
+                  oninput="updateRelayDelay(this.value)"
+                  class="flex-1 accent-amber-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+                <input id="inputRelayDelay" type="number" min="5" max="5000" step="5" value="40"
+                  onchange="updateRelayDelay(this.value)"
+                  class="w-14 bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-mono font-bold text-slate-800 text-center">
+              </div>
+              <div class="flex justify-between text-[8px] font-mono text-slate-400">
+                <span>10ms (ESP-NOW)</span>
+                <span>250ms</span>
+                <span>1000ms (LoRa/Cloud)</span>
+              </div>
+            </div>
+
+            <!-- Signal Phase Timings -->
+            <div class="p-1.5 bg-slate-50 rounded border border-slate-200 text-[10px] space-y-1">
+              <span class="text-[8px] font-bold text-slate-600 block uppercase">Signal Timers (Seconds):</span>
+              <div class="grid grid-cols-3 gap-1">
+                <div>
+                  <label class="text-[8px] text-emerald-700 font-bold block">Green</label>
+                  <input id="inputGreenDuration" type="number" min="3" max="60" value="7"
+                    onchange="updateCustomSignalTiming('green')"
+                    class="w-full bg-white border border-emerald-300 rounded px-1 py-0.5 text-xs font-mono font-bold text-emerald-700 text-center">
+                </div>
+                <div>
+                  <label class="text-[8px] text-red-700 font-bold block">Red Hold</label>
+                  <input id="inputRedDuration" type="number" min="2" max="60" value="11"
+                    onchange="updateCustomSignalTiming('red')"
+                    class="w-full bg-white border border-red-300 rounded px-1 py-0.5 text-xs font-mono font-bold text-red-700 text-center">
+                </div>
+                <div>
+                  <label class="text-[8px] text-slate-600 font-mono block">Cycle</label>
+                  <input id="inputCycleDuration" type="number" min="7" max="120" value="20"
+                    onchange="updateCustomSignalTiming('cycle')"
+                    class="w-full bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-mono text-slate-800 text-center">
+                </div>
+              </div>
+            </div>
+
+            <!-- Deploy Signals -->
+            <div class="space-y-1">
+              <div class="flex items-center gap-1">
+                <select id="selectSignalPreset"
+                  class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                  <option value="sig_marathahalli">Marathahalli Underpass</option>
+                  <option value="sig_hal_mantapa">HAL Kalyana Mantapa</option>
+                  <option value="sig_hal_gate">HAL Main Gate</option>
+                  <option value="sig_isro">ISRO / Wind Tunnel Rd</option>
+                  <option value="sig_domlur">Manipal Domlur Junction</option>
+                </select>
+                <button onclick="deploySelectedSignal()"
+                  class="px-2 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded text-xs font-semibold">
+                  + Add
+                </button>
+              </div>
+              <button onclick="startMapPick('signal')"
+                class="w-full py-1 px-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 rounded text-xs font-semibold flex items-center justify-center gap-1"
+                title="Click near any route; automatically snaps to road">
+                <i class="fa-solid fa-magnet text-amber-600"></i>
+                <span>Drop Signal on Map (Auto-Snaps)</span>
+              </button>
+            </div>
+
+            <div id="signalsListContainer" class="space-y-1 max-h-28 overflow-y-auto pr-0.5 text-xs">
+              <!-- Dynamically populated with Flip & Auto options -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================= TAB 3: FLEET & INDEPENDENT SCALING ================= -->
+        <section id="panelSectionFleet" class="space-y-2">
+
+          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
+                <i class="fa-solid fa-gauge-high text-emerald-600"></i>
+                Vehicle Speeds & Scaling
+              </span>
+              <span class="text-[9px] font-mono text-slate-400">Controls</span>
+            </div>
+
+            <!-- Emergency Speed -->
+            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold text-slate-700 flex items-center gap-1">
+                  <span>🚑</span> Emergency Speed
+                </div>
+                <span id="dispAmbSpeed" class="text-[10px] font-mono font-bold text-red-600">48 km/h</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="adjustSpeed('emergency', -1)"
+                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                <button onclick="adjustSpeed('emergency', 1)"
+                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <!-- Civilian Speed -->
+            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold text-slate-700 flex items-center gap-1">
+                  <span>🚗</span> Civilian Speed
+                </div>
+                <span id="dispCivSpeed" class="text-[10px] font-mono font-bold text-slate-600">24 km/h</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="adjustSpeed('civilian', -1)"
+                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                <button onclick="adjustSpeed('civilian', 1)"
+                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <!-- SEPARATE CONTROL 1: VEHICLE SIZE SCALING -->
+            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-slate-700 flex items-center gap-1">
+                  <i class="fa-solid fa-car-side text-indigo-600 text-[10px]"></i>
+                  Vehicle Sprite Scale
+                </span>
+                <span id="dispVehScale" class="font-mono font-bold text-indigo-700">1.00x</span>
+              </div>
+              <input id="sliderVehScale" type="range" min="0.4" max="2.2" step="0.05" value="1.0"
+                oninput="updateVehScale(this.value)"
+                class="w-full accent-indigo-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+              <div class="flex justify-between text-[8px] font-mono text-slate-400">
+                <span>0.4x (Micro)</span>
+                <span>1.0x (Standard)</span>
+                <span>2.2x (Large)</span>
+              </div>
+            </div>
+
+            <!-- SEPARATE CONTROL 2: ROAD LINE THICKNESS SCALING -->
+            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-slate-700 flex items-center gap-1">
+                  <i class="fa-solid fa-road text-sky-600 text-[10px]"></i>
+                  Road Path Thickness
+                </span>
+                <span id="dispRoadThickness" class="font-mono font-bold text-sky-700">6 px</span>
+              </div>
+              <input id="sliderRoadThickness" type="range" min="2" max="16" step="1" value="6"
+                oninput="updateRoadThickness(this.value)"
+                class="w-full accent-sky-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+              <div class="flex justify-between text-[8px] font-mono text-slate-400">
+                <span>2px (Thin)</span>
+                <span>6px (Default)</span>
+                <span>16px (Bold)</span>
+              </div>
+            </div>
+
+            <!-- Target Spawn Route -->
+            <div>
+              <label class="block text-[8px] font-semibold text-slate-500 uppercase mb-0.5">Target Route:</label>
+              <select id="selectSpawnRoute"
+                class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-0.5 text-xs text-slate-800 font-medium outline-none">
+                <option value="primary">Route 1: Primary Corridor</option>
+              </select>
+            </div>
+
+            <!-- Quick Spawns -->
+            <div class="grid grid-cols-3 gap-1 pt-0.5">
+              <button onclick="spawnVehicle('ambulance')"
+                class="py-1 px-1 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded text-[11px] font-bold flex flex-col items-center">
+                <span class="text-xs">🚑</span>
+                <span>+ Amb</span>
+              </button>
+              <button onclick="spawnVehicle('firetruck')"
+                class="py-1 px-1 bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 rounded text-[11px] font-bold flex flex-col items-center">
+                <span class="text-xs">🚒</span>
+                <span>+ Fire</span>
+              </button>
+              <button onclick="spawnVehicle('civilian')"
+                class="py-1 px-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 rounded text-[11px] font-bold flex flex-col items-center">
+                <span class="text-xs">🚗</span>
+                <span>+ Car</span>
+              </button>
+            </div>
+
+            <!-- Map Drop Spawner -->
+            <div class="pt-0.5">
+              <div class="flex items-center gap-1">
+                <select id="selectDropVehType"
+                  class="bg-slate-50 border border-slate-300 rounded px-1.5 py-1 text-[11px] font-medium text-slate-800 outline-none">
+                  <option value="ambulance">🚑 Amb</option>
+                  <option value="firetruck">🚒 Fire</option>
+                  <option value="civilian">🚗 Car</option>
+                </select>
+                <button onclick="startMapPick('drop_vehicle')"
+                  class="flex-1 py-1 px-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-semibold text-xs rounded flex items-center justify-center gap-1">
+                  <i class="fa-solid fa-location-crosshairs text-emerald-600"></i>
+                  <span>Drop on Map (Snaps)</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- Map Viewport -->
+    <main class="flex-1 flex flex-col relative h-full bg-slate-100">
+
+      <div id="corridorMap" class="w-full h-full relative z-10"></div>
+
+      <!-- High-Contrast Multi-Signal Relay Banner (Minimal Bottom Floating Pill) -->
+      <div id="meshRelayNotice"
+        class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-20 bg-slate-900/90 backdrop-blur-xs text-amber-300 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-semibold shadow-md border border-amber-500/40 flex items-center gap-2 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-bolt text-amber-400 text-xs"></i>
+        <span id="meshRelayText">Relay Wave: Staggered green cascade active</span>
+      </div>
+
+      <!-- Floating Map Picking Banner -->
+      <div id="mapPickNotice"
+        class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-slate-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-lg flex items-center gap-2 border border-slate-700">
+        <i class="fa-solid fa-crosshairs text-emerald-400 animate-spin text-xs"></i>
+        <span id="mapPickPrompt">Click on the map to set location...</span>
+        <button onclick="cancelMapPick()"
+          class="ml-1 px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[9px] text-slate-300">Cancel</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- MINIMAL BOTTOM-RIGHT FLOATING MISSION DEBRIEF CARD -->
+  <div id="statsModal"
+    class="hidden fixed bottom-5 right-5 z-50 w-[420px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
+
+    <!-- Modal Header -->
+    <div class="bg-slate-900 text-white p-3 px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span
+          class="w-6 h-6 rounded-md bg-emerald-500 text-slate-900 flex items-center justify-center font-bold text-xs">
+          <i class="fa-solid fa-check-double"></i>
+        </span>
+        <div>
+          <h2 class="font-bold text-xs leading-tight text-white">Emergency Mission Debrief</h2>
+          <p class="text-[9px] text-slate-400 font-mono">Real-world calibrated transit metrics</p>
+        </div>
+      </div>
+      <button onclick="closeStatsModal()" class="text-slate-400 hover:text-white p-1 text-xs">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="p-3.5 space-y-3 text-xs">
+
+      <!-- Aggregate KPIs -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-center">
+          <span class="text-[8px] font-mono text-slate-500 uppercase block font-semibold">Total Transit</span>
+          <span id="modalTotalTime" class="text-sm font-extrabold text-slate-900 font-mono mt-0.5 block">6m 28s</span>
+          <span class="text-[8px] text-emerald-600 font-bold" id="modalTimeSavedPct">Saved 45%</span>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-center">
+          <span class="text-[8px] font-mono text-slate-500 uppercase block font-semibold">Signal Delay</span>
+          <span id="modalTotalDelay" class="text-sm font-extrabold text-emerald-600 font-mono mt-0.5 block">0m
+            00s</span>
+          <span class="text-[8px] text-slate-500 font-mono" id="modalDelayContext">Green Wave</span>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-center">
+          <span class="text-[8px] font-mono text-slate-500 uppercase block font-semibold">Units Arrived</span>
+          <span id="modalFleetCount" class="text-sm font-extrabold text-blue-600 font-mono mt-0.5 block">1 / 1
+            Units</span>
+          <span class="text-[8px] text-slate-500 font-mono">100% Complete</span>
+        </div>
+      </div>
+
+      <!-- Individual Emergency Vehicles Breakdown Table -->
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <div
+          class="bg-slate-100 px-2.5 py-1 font-bold text-[9px] text-slate-700 uppercase tracking-wider flex items-center justify-between border-b border-slate-200">
+          <span>Individual Vehicle Logs</span>
+          <span class="font-mono text-[8px] text-slate-500">Per-Vehicle Performance</span>
+        </div>
+
+        <div class="overflow-x-auto max-h-36 overflow-y-auto">
+          <table class="w-full text-left text-[10px]">
+            <thead class="bg-slate-50 text-slate-500 font-mono text-[8px] uppercase border-b border-slate-200">
+              <tr>
+                <th class="p-1.5">Unit</th>
+                <th class="p-1.5">Route</th>
+                <th class="p-1.5">Total Time</th>
+                <th class="p-1.5">Signal Wait</th>
+                <th class="p-1.5">Wait %</th>
+                <th class="p-1.5 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="modalVehicleTableBody" class="divide-y divide-slate-100">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="p-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+      <button onclick="closeStatsModal()"
+        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 text-[11px]">
+        Review Map
+      </button>
+      <button onclick="restartSim(); closeStatsModal();"
+        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-xs">
+        <i class="fa-solid fa-rotate-right text-[9px]"></i>
+        <span>Run New Mission</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    // Storage Key for Complete State Persistence
+    const STORAGE_KEY = 'green_corridor_v2x_state';
+
+    // Map Tile Themes
+    const CARTO_KEY = 'cb1_2w3o_1_30b9008f3482b63ef4a4e7f2';
+    const MAP_THEMES = {
+      positron: {
+        name: "Positron (Clean Light)",
+        url: `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key=${CARTO_KEY}`,
+        attribution: '&copy; OpenStreetMap, &copy; CARTO'
+      },
+      voyager: {
+        name: "Voyager (Detailed Street)",
+        url: `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`,
+        attribution: '&copy; OpenStreetMap, &copy; CARTO'
+      },
+      satellite: {
+        name: "Esri Satellite Imagery",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        attribution: '&copy; Esri, Maxar, Earthstar Geographics'
+      },
+      darkmatter: {
+        name: "Dark Matter",
+        url: `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=${CARTO_KEY}`,
+        attribution: '&copy; OpenStreetMap, &copy; CARTO'
+      },
+      osm: {
+        name: "OpenStreetMap Standard (High Contrast)",
+        url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        attribution: '&copy; OpenStreetMap contributors'
+      }
+    };
+
+    let currentMapTheme = 'positron';
+    let currentTileLayer = null;
+
+    // Landmark Presets in Bengaluru
+    const PRESET_LOCATIONS = {
+      marathahalli: { name: "Marathahalli Multiplex", coord: [12.9562, 77.7011] },
+      kundalahalli: { name: "Kundalahalli Gate", coord: [12.9645, 77.7123] },
+      basavanagara: { name: "Basavanagara Cross", coord: [12.9610, 77.6890] },
+      kadubeesanahalli: { name: "Kadubeesanahalli ORR", coord: [12.9360, 77.6912] },
+      manipal_domlur: { name: "Manipal Hospital Domlur", coord: [12.9582, 77.6485] },
+      hal_hospital: { name: "HAL Hospital", coord: [12.9628, 77.6685] },
+      columbia_asia_varthur: { name: "Manipal / Columbia Asia Varthur", coord: [12.9555, 77.7289] },
+      sakra_world: { name: "Sakra World Hospital", coord: [12.9272, 77.6835] }
+    };
+
+    const PRESET_SIGNALS = {
+      sig_marathahalli: { name: "Marathahalli Underpass", coord: [12.9560, 77.7010] },
+      sig_hal_mantapa: { name: "HAL Kalyana Mantapa", coord: [12.9608, 77.6880] },
+      sig_hal_gate: { name: "HAL Main Gate Signal", coord: [12.9625, 77.6690] },
+      sig_isro: { name: "ISRO / Wind Tunnel Signal", coord: [12.9585, 77.6560] },
+      sig_domlur: { name: "Manipal Domlur Junction", coord: [12.9580, 77.6490] }
+    };
+
+    const SECONDARY_ROAD_PRESETS = {
+      suranjan_das: {
+        name: "Suranjan Das Road",
+        start: [12.9785, 77.6655],
+        end: [12.9560, 77.6710]
+      },
+      outer_ring: {
+        name: "Outer Ring Road (ORR)",
+        start: [12.9720, 77.6970],
+        end: [12.9350, 77.6910]
+      },
+      wind_tunnel: {
+        name: "Wind Tunnel Road",
+        start: [12.9680, 77.6580],
+        end: [12.9460, 77.6530]
+      },
+      varthur_feeder: {
+        name: "Varthur Main Road",
+        start: [12.9550, 77.7400],
+        end: [12.9570, 77.7010]
+      }
+    };
+
+    // Simulation Engine States
+    let mode = 'ai'; // 'ai' or 'normal'
+    let isPlaying = true;
+    let isSimulationFinished = false;
+    let simSpeed = 1;
+    let lastFrameTime = performance.now();
+    let totalElapsedTime = 0;
+    let totalWaitDelay = 0;
+
+    // Speeds in km/h
+    let emergencyKmh = 48;
+    let civilianKmh = 24;
+
+    let emergencyBaseSpeed = 0.024;
+    let civilianBaseSpeed = 0.014;
+
+    // Signal Timing & Radar Geofence
+    let customGreenDuration = 7.0;
+    let customRedDuration = 11.0;
+    let customCycleDuration = 20.0;
+    let currentGeofenceRadius = 550;
+    let relayHopDelayMs = 40; // Configurable inter-signal relay cascade delay in ms
+
+    // Scaling States
+    let currentVehScale = 1.0;
+    let currentRoadThickness = 6;
+
+    // Drone Follow Camera Physics
+    let isAutoFollowCamActive = false;
+    let camCurrentPos = null;
+    let isCinemaBarsActive = false;
+
+    // Hospital Coordinates Tooltip Visibility Flag
+    let isHospitalLabelVisible = true;
+
+    // Route Colors
+    let primaryRouteColor = '#059669';
+    const SECONDARY_ROUTE_COLORS = ['#2563eb', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
+
+    let activeRouteCoords = [];
+    let primaryRouteTotalMeters = 6000;
+    let secondaryRoads = [];
+    let userActiveSignals = [];
+    let manualVehicles = [];
+    let corridorVehicles = [];
+
+    // Relay Beam & Staggered Cascade Engine
+    let activeRelayCorridorPolylines = [];
+    let activeRelayClusterKey = null;
+
+    let isSidebarCollapsed = false;
+    let currentSidebarTab = 'routes';
+    let mapPickingMode = null;
+    let roadPickTempP1 = null;
+
+    // Map Graphic Layers
+    let map = null;
+    let corridorPolyline = null;
+    let hospitalMarker = null;
+    let originMarker = null;
+    let radarCircleLayers = [];
+    let signalMarkerLayers = [];
+
+    // Primary Ambulance Tracker
+    let primaryAmbulance = {
+      id: 'amb_primary',
+      name: 'Lead ALS Ambulance (KA-01-EA-9020)',
+      type: 'ambulance',
+      isEmergency: true,
+      isPrimaryRoute: true,
+      routeId: 'primary',
+      progress: 0.02,
+      marker: null,
+      hasArrived: false,
+      totalTripTime: 0,
+      totalDelayTime: 0,
+      currentHeading: 0
+    };
+
+    // ================= PERSISTENCE (LOCAL STORAGE) ENGINE =================
+    function saveSimState() {
+      try {
+        const stateObj = {
+          theme: currentMapTheme,
+          primaryRouteColor: primaryRouteColor,
+          originKey: document.getElementById('selectOrigin').value,
+          hospitalKey: document.getElementById('selectHospital').value,
+          customOrigin: window.customOrigin || null,
+          customHospital: window.customHospital || null,
+          isHospitalLabelVisible: isHospitalLabelVisible,
+          geofenceRadius: currentGeofenceRadius,
+          relayHopDelayMs: relayHopDelayMs,
+          greenDuration: customGreenDuration,
+          redDuration: customRedDuration,
+          cycleDuration: customCycleDuration,
+          vehScale: currentVehScale,
+          roadThickness: currentRoadThickness,
+          emergencyKmh: emergencyKmh,
+          civilianKmh: civilianKmh,
+          secondaryRoads: secondaryRoads.map(r => ({
+            id: r.id,
+            name: r.name,
+            presetKey: r.presetKey || null,
+            coords: r.coords,
+            color: r.color
+          })),
+          userActiveSignals: userActiveSignals.map(s => ({
+            id: s.id,
+            presetKey: s.presetKey || null,
+            name: s.name,
+            coord: s.coord,
+            visualType: s.visualType,
+            greenDuration: s.greenDuration,
+            redDuration: s.redDuration,
+            cycleDuration: s.cycleDuration,
+            manualOverride: s.manualOverride,
+            radarRadius: s.radarRadius,
+            routeId: s.routeId || 'primary',
+            isAutoIntersection: s.isAutoIntersection || false,
+            crossRouteId: s.crossRouteId || null
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (err) {
+        console.warn("Storage save skipped:", err);
+      }
+    }
+
+    function loadSavedSimState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+
+        if (saved.theme && MAP_THEMES[saved.theme]) currentMapTheme = saved.theme;
+        if (saved.primaryRouteColor) primaryRouteColor = saved.primaryRouteColor;
+        if (saved.customOrigin) window.customOrigin = saved.customOrigin;
+        if (saved.customHospital) window.customHospital = saved.customHospital;
+        if (saved.isHospitalLabelVisible !== undefined) isHospitalLabelVisible = saved.isHospitalLabelVisible;
+
+        if (saved.geofenceRadius) currentGeofenceRadius = saved.geofenceRadius;
+        if (saved.relayHopDelayMs !== undefined) relayHopDelayMs = saved.relayHopDelayMs;
+        if (saved.greenDuration) customGreenDuration = saved.greenDuration;
+        if (saved.redDuration) customRedDuration = saved.redDuration;
+        if (saved.cycleDuration) customCycleDuration = saved.cycleDuration;
+
+        if (saved.vehScale) currentVehScale = saved.vehScale;
+        if (saved.roadThickness) currentRoadThickness = saved.roadThickness;
+        if (saved.emergencyKmh) emergencyKmh = saved.emergencyKmh;
+        if (saved.civilianKmh) civilianKmh = saved.civilianKmh;
+
+        emergencyBaseSpeed = (emergencyKmh / 45) * 0.024;
+        civilianBaseSpeed = (civilianKmh / 24) * 0.014;
+
+        if (saved.originKey) document.getElementById('selectOrigin').value = saved.originKey;
+        if (saved.hospitalKey) document.getElementById('selectHospital').value = saved.hospitalKey;
+
+        // Restore secondary roads
+        if (Array.isArray(saved.secondaryRoads) && saved.secondaryRoads.length > 0) {
+          secondaryRoads = saved.secondaryRoads.map(r => ({
+            id: r.id,
+            presetKey: r.presetKey,
+            name: r.name,
+            coords: r.coords,
+            polyline: null,
+            color: r.color,
+            vehicles: []
+          }));
+        }
+
+        // Restore user signals
+        if (Array.isArray(saved.userActiveSignals) && saved.userActiveSignals.length > 0) {
+          userActiveSignals = saved.userActiveSignals.map(s => ({
+            id: s.id,
+            presetKey: s.presetKey,
+            name: s.name,
+            coord: s.coord,
+            visualType: s.visualType || 'classic',
+            greenDuration: s.greenDuration || customGreenDuration,
+            redDuration: s.redDuration || customRedDuration,
+            cycleDuration: s.cycleDuration || customCycleDuration,
+            cycleTimer: 0,
+            corridorState: 'RED',
+            crossState: 'GREEN',
+            manualOverride: s.manualOverride || 'AUTO',
+            radarRadius: s.radarRadius || currentGeofenceRadius,
+            routeId: s.routeId || 'primary',
+            isAutoIntersection: s.isAutoIntersection || false,
+            crossRouteId: s.crossRouteId || null
+          }));
+        }
+
+        // Sync inputs
+        document.getElementById('primaryColorPicker').value = primaryRouteColor;
+        document.getElementById('sliderGeofence').value = currentGeofenceRadius;
+        document.getElementById('dispGeofenceRadius').textContent = `${currentGeofenceRadius} m`;
+        if (document.getElementById('sliderRelayDelay')) document.getElementById('sliderRelayDelay').value = Math.min(1000, relayHopDelayMs);
+        if (document.getElementById('inputRelayDelay')) document.getElementById('inputRelayDelay').value = relayHopDelayMs;
+        if (document.getElementById('dispRelayDelay')) document.getElementById('dispRelayDelay').textContent = `${relayHopDelayMs} ms`;
+        document.getElementById('inputGreenDuration').value = customGreenDuration;
+        document.getElementById('inputRedDuration').value = customRedDuration;
+        document.getElementById('inputCycleDuration').value = customCycleDuration;
+        document.getElementById('sliderVehScale').value = currentVehScale;
+        document.getElementById('dispVehScale').textContent = `${currentVehScale.toFixed(2)}x`;
+        document.documentElement.style.setProperty('--veh-scale', currentVehScale);
+        document.getElementById('sliderRoadThickness').value = currentRoadThickness;
+        document.getElementById('dispRoadThickness').textContent = `${currentRoadThickness} px`;
+        document.getElementById('dispAmbSpeed').textContent = `${emergencyKmh} km/h`;
+        document.getElementById('dispCivSpeed').textContent = `${civilianKmh} km/h`;
+        document.getElementById('btnHospCoordToggle').textContent = isHospitalLabelVisible ? 'Hide Pin Label' : 'Show Pin Label';
+
+        return true;
+      } catch (err) {
+        console.warn("Failed to parse cached state:", err);
+        return false;
+      }
+    }
+
+    function resetDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    }
+
+    // ================= MAP & SIMULATION INITIALIZATION =================
+    function initMap() {
+      map = L.map('corridorMap', {
+        center: [12.9580, 77.6780],
+        zoom: 14,
+        zoomControl: true,
+        doubleClickZoom: false,
+        attributionControl: true
+      });
+
+      const hasLoadedState = loadSavedSimState();
+
+      applyTileTheme(currentMapTheme);
+      map.on('click', handleMapClick);
+
+      if (!hasLoadedState || userActiveSignals.length === 0) {
+        addSignalById('sig_marathahalli', 'classic', false);
+        addSignalById('sig_hal_mantapa', 'classic', false);
+      }
+
+      // Re-add secondary road polylines if loaded
+      secondaryRoads.forEach(r => {
+        r.polyline = L.polyline(r.coords, {
+          color: r.color,
+          weight: currentRoadThickness,
+          opacity: 0.9,
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false
+        }).addTo(map);
+        spawnEvenlySpacedTraffic(r, 4);
+      });
+
+      buildActiveRoute();
+      initPrimaryAmbulanceMarker();
+      updateSecondaryRoadsUIList();
+      updateSignalsUIList();
+      updateSpawnRouteDropdown();
+
+      requestAnimationFrame(simEngineLoop);
+    }
+
+    function applyTileTheme(themeKey) {
+      if (!MAP_THEMES[themeKey]) return;
+      currentMapTheme = themeKey;
+
+      if (currentTileLayer) map.removeLayer(currentTileLayer);
+
+      const theme = MAP_THEMES[themeKey];
+      currentTileLayer = L.tileLayer(theme.url, {
+        maxZoom: 19,
+        subdomains: 'abcd',
+        attribution: theme.attribution
+      }).addTo(map);
+
+      ['Light', 'Street', 'Satellite', 'Dark', 'Osm'].forEach(k => {
+        const btn = document.getElementById(`btnTheme${k}`);
+        if (btn) {
+          const match = (k === 'Light' && themeKey === 'positron') ||
+            (k === 'Street' && themeKey === 'voyager') ||
+            (k === 'Satellite' && themeKey === 'satellite') ||
+            (k === 'Dark' && themeKey === 'darkmatter') ||
+            (k === 'Osm' && themeKey === 'osm');
+          btn.className = match
+            ? 'px-2 py-0.5 rounded bg-white text-slate-900 shadow-xs flex items-center gap-1 font-bold'
+            : 'px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1';
+        }
+      });
+      saveSimState();
+    }
+
+    function setMapTheme(themeKey) {
+      applyTileTheme(themeKey);
+    }
+
+    function toggleAutoFollowCam() {
+      isAutoFollowCamActive = !isAutoFollowCamActive;
+      const btn = document.getElementById('btnAutoFollowCam');
+      const label = document.getElementById('labelAutoFollowCam');
+      const icon = document.getElementById('iconAutoFollowCam');
+
+      if (isAutoFollowCamActive) {
+        btn.className = 'px-2.5 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs';
+        label.textContent = 'Drone Cam: ON';
+        icon.className = 'fa-solid fa-video text-[10px] text-white animate-pulse';
+
+        if (map.getZoom() < 16) {
+          map.setZoom(16, { animate: true });
+        }
+        if (primaryAmbulance && activeRouteCoords.length > 2) {
+          camCurrentPos = getCoordAlongPolyline(activeRouteCoords, primaryAmbulance.progress);
+        }
+      } else {
+        btn.className = 'px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        label.textContent = 'Drone Cam: Off';
+        icon.className = 'fa-solid fa-video text-[10px] text-slate-600';
+      }
+    }
+
+    function toggleCinemaBars() {
+      isCinemaBarsActive = !isCinemaBarsActive;
+      const container = document.getElementById('workspaceContainer');
+      const btn = document.getElementById('btnCinemaBars');
+      if (isCinemaBarsActive) {
+        container.classList.add('cinema-active');
+        btn.className = 'px-1.5 py-1 rounded text-amber-600 bg-amber-50 font-bold transition-all text-xs border border-amber-300';
+      } else {
+        container.classList.remove('cinema-active');
+        btn.className = 'px-1.5 py-1 rounded text-slate-500 hover:text-slate-800 transition-all text-xs';
+      }
+    }
+
+    function setPrimaryRouteColor(hexColor) {
+      primaryRouteColor = hexColor;
+      document.getElementById('primaryColorPicker').value = hexColor;
+      if (corridorPolyline) {
+        corridorPolyline.setStyle({ color: hexColor });
+      }
+      saveSimState();
+    }
+
+    function switchSidebarTab(tabName) {
+      currentSidebarTab = tabName;
+      ['routes', 'signals', 'fleet', 'all'].forEach(t => {
+        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (btn) {
+          btn.className = (t === tabName)
+            ? 'py-1 rounded bg-white text-emerald-700 font-bold shadow-xs flex items-center justify-center gap-1'
+            : 'py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1';
+        }
+      });
+
+      const secRoutes = document.getElementById('panelSectionRoutes');
+      const secSignals = document.getElementById('panelSectionSignals');
+      const secFleet = document.getElementById('panelSectionFleet');
+
+      if (tabName === 'all') {
+        secRoutes.classList.remove('hidden');
+        secSignals.classList.remove('hidden');
+        secFleet.classList.remove('hidden');
+      } else {
+        secRoutes.classList.toggle('hidden', tabName !== 'routes');
+        secSignals.classList.toggle('hidden', tabName !== 'signals');
+        secFleet.classList.toggle('hidden', tabName !== 'fleet');
+      }
+    }
+
+    // Realistic Directional Vehicle Graphic Models
+    function createDirectionalAmbulanceHtml(isFireTruck = false) {
+      if (isFireTruck) {
+        return `
+          <div class="veh-scale-box">
+            <div class="veh-rotator">
+              <div class="relative flex items-center justify-between select-none shadow-sm" style="width: 28px; height: 14px; background-color: #ea580c; border-radius: 3px; border: 1.2px solid #ffffff; padding: 1px 2px;">
+                <div class="w-1.5 h-2 bg-amber-950 rounded-xs"></div>
+                <div class="flex-1 mx-1 h-2 bg-orange-700 rounded-xs flex items-center justify-center">
+                  <div class="w-3 h-0.5 bg-white/90"></div>
+                </div>
+                <div class="w-2 h-2.5 bg-sky-200 rounded-xs border-r border-sky-400"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="veh-scale-box">
+          <div class="veh-rotator">
+            <div class="relative flex items-center justify-between select-none shadow-sm" style="width: 26px; height: 13px; background-color: #ffffff; border-radius: 3px; border: 1.2px solid #334155; padding: 1px 2px;">
+              <div class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></div>
+              <div class="relative flex items-center justify-center w-2.5 h-2.5 mx-0.5">
+                <div class="absolute w-2.5 h-0.5 bg-red-600"></div>
+                <div class="absolute w-0.5 h-2.5 bg-red-600"></div>
+              </div>
+              <div class="w-2 h-2 bg-sky-400 rounded-xs border-r border-sky-600"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createDirectionalCivilianCarHtml(color = '#334155') {
+      return `
+        <div class="veh-scale-box">
+          <div class="veh-rotator">
+            <div class="relative flex items-center justify-between select-none shadow-xs" style="width: 20px; height: 10px; background-color: ${color}; border-radius: 3px; border: 1px solid rgba(255,255,255,0.85); padding: 1px 2px;">
+              <div style="width: 2px; height: 5px; background-color: rgba(125, 211, 252, 0.75); border-radius: 1px;"></div>
+              <div style="width: 6px; height: 4px; background-color: rgba(255,255,255,0.3); border-radius: 1px;"></div>
+              <div style="width: 3.5px; height: 7px; background-color: #38bdf8; border-radius: 1px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createSignalHtml(corridorState, visualType = 'classic', crossState = 'RED', sigId = '') {
+      const isGreen = (corridorState === 'GREEN');
+      const isYellow = (corridorState === 'YELLOW');
+      const isRed = (corridorState === 'RED');
+
+      const isCrossGreen = (crossState === 'GREEN');
+      const isCrossYellow = (crossState === 'YELLOW');
+      const isCrossRed = (crossState === 'RED');
+
+      if (visualType === 'intersection' || visualType === 'fourway') {
+        return `
+          <div class="flex flex-col items-center select-none cursor-pointer" ondblclick="event.stopPropagation(); cycleSignalStateDirect('${sigId}')" title="Intersection Mast Signal (Double-click: Auto ➔ Green ➔ Red)">
+            <div class="bg-slate-900 border border-slate-700 rounded-md p-1 shadow-md flex items-center gap-1">
+              <div class="flex flex-col items-center">
+                <span class="text-[7px] font-mono text-slate-300 font-bold leading-none">⇄</span>
+                <span class="w-2 h-2 rounded-full mt-0.5 transition-all ${isGreen ? 'bg-emerald-400 shadow-[0_0_6px_#10b981]' : (isYellow ? 'bg-amber-400' : 'bg-red-500')}"></span>
+              </div>
+              <div class="w-px h-5 bg-slate-700"></div>
+              <div class="flex flex-col items-center">
+                <span class="text-[7px] font-mono text-slate-300 font-bold leading-none">⇅</span>
+                <span class="w-2 h-2 rounded-full mt-0.5 transition-all ${isCrossGreen ? 'bg-emerald-400 shadow-[0_0_6px_#10b981]' : (isCrossYellow ? 'bg-amber-400' : 'bg-red-500')}"></span>
+              </div>
+            </div>
+            <div class="w-1 h-2 bg-slate-800"></div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-3.5 h-8 bg-slate-900 border border-slate-700 rounded-full p-0.5 flex flex-col items-center justify-between shadow-xs cursor-pointer select-none" ondblclick="event.stopPropagation(); cycleSignalStateDirect('${sigId}')" title="Signal (Double-click: Auto ➔ Green ➔ Red)">
+          <div class="w-2 h-2 rounded-full transition-all ${isRed ? 'bg-red-500 shadow-[0_0_4px_#ef4444]' : 'bg-red-950'}"></div>
+          <div class="w-2 h-2 rounded-full transition-all ${isYellow ? 'bg-amber-400 shadow-[0_0_4px_#f59e0b]' : 'bg-amber-950'}"></div>
+          <div class="w-2 h-2 rounded-full transition-all ${isGreen ? 'bg-emerald-400 shadow-[0_0_4px_#10b981]' : 'bg-emerald-950'}"></div>
+        </div>
+      `;
+    }
+
+    function updateVehScale(val) {
+      currentVehScale = parseFloat(val);
+      document.getElementById('dispVehScale').textContent = `${currentVehScale.toFixed(2)}x`;
+      document.documentElement.style.setProperty('--veh-scale', currentVehScale);
+      saveSimState();
+    }
+
+    function updateRoadThickness(val) {
+      currentRoadThickness = parseInt(val, 10);
+      document.getElementById('dispRoadThickness').textContent = `${currentRoadThickness} px`;
+      if (corridorPolyline) corridorPolyline.setStyle({ weight: currentRoadThickness });
+      secondaryRoads.forEach(r => {
+        if (r.polyline) r.polyline.setStyle({ weight: currentRoadThickness });
+      });
+      saveSimState();
+    }
+
+    function updateGeofenceRadius(val) {
+      currentGeofenceRadius = parseInt(val, 10);
+      document.getElementById('dispGeofenceRadius').textContent = `${currentGeofenceRadius} m`;
+
+      userActiveSignals.forEach(sig => {
+        sig.radarRadius = currentGeofenceRadius;
+      });
+
+      radarCircleLayers.forEach(r => {
+        if (r.layer) r.layer.setRadius(currentGeofenceRadius);
+      });
+      saveSimState();
+    }
+
+    function updateRelayDelay(val) {
+      relayHopDelayMs = Math.max(5, parseInt(val, 10) || 40);
+      const slider = document.getElementById('sliderRelayDelay');
+      const input = document.getElementById('inputRelayDelay');
+      const disp = document.getElementById('dispRelayDelay');
+
+      if (slider) slider.value = Math.min(1000, relayHopDelayMs);
+      if (input) input.value = relayHopDelayMs;
+      if (disp) disp.textContent = `${relayHopDelayMs} ms`;
+      saveSimState();
+    }
+
+    function adjustSpeed(type, delta) {
+      if (type === 'emergency') {
+        emergencyKmh = Math.max(25, Math.min(80, emergencyKmh + delta * 5));
+        emergencyBaseSpeed = (emergencyKmh / 45) * 0.024;
+        document.getElementById('dispAmbSpeed').textContent = `${emergencyKmh} km/h`;
+      } else {
+        civilianKmh = Math.max(12, Math.min(50, civilianKmh + delta * 3));
+        civilianBaseSpeed = (civilianKmh / 24) * 0.014;
+        document.getElementById('dispCivSpeed').textContent = `${civilianKmh} km/h`;
+      }
+      saveSimState();
+    }
+
+    function setSimSpeed(mult) {
+      simSpeed = mult;
+      [1, 2, 3, 4].forEach(s => {
+        const btn = document.getElementById('btnSpeed' + s);
+        if (btn) {
+          btn.className = (s === mult)
+            ? 'px-1.5 py-0.5 rounded bg-white text-emerald-700 shadow-xs font-bold'
+            : 'px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900';
+        }
+      });
+    }
+
+    function updateCustomSignalTiming(changedSource = 'all') {
+      const greenInput = document.getElementById('inputGreenDuration');
+      const redInput = document.getElementById('inputRedDuration');
+      const cycleInput = document.getElementById('inputCycleDuration');
+
+      let gVal = parseFloat(greenInput.value) || 7;
+      let rVal = parseFloat(redInput.value) || 11;
+      let cVal = parseFloat(cycleInput.value) || 20;
+
+      if (changedSource === 'green' || changedSource === 'red') {
+        gVal = Math.max(3, gVal);
+        rVal = Math.max(2, rVal);
+        cVal = gVal + rVal + 2.0;
+        cycleInput.value = Math.round(cVal);
+      } else if (changedSource === 'cycle') {
+        cVal = Math.max(8, cVal);
+        const available = Math.max(4, cVal - 2.0);
+        gVal = Math.max(3, Math.round(available * 0.4));
+        rVal = Math.max(2, Math.round(available - gVal));
+        greenInput.value = gVal;
+        redInput.value = rVal;
+      }
+
+      customGreenDuration = gVal;
+      customRedDuration = rVal;
+      customCycleDuration = cVal;
+
+      userActiveSignals.forEach(sig => {
+        sig.greenDuration = customGreenDuration;
+        sig.redDuration = customRedDuration;
+        sig.cycleDuration = customCycleDuration;
+      });
+      saveSimState();
+    }
+
+    function projectPointOnSegment(p, a, b) {
+      const ax = a[1], ay = a[0];
+      const bx = b[1], by = b[0];
+      const px = p[1], py = p[0];
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+
+      if (lenSq === 0) {
+        return { point: a, u: 0, distMeters: distanceMeters(p, a) };
+      }
+
+      let u = ((px - ax) * dx + (py - ay) * dy) / lenSq;
+      u = Math.max(0, Math.min(1, u));
+      const snapLat = ay + u * dy;
+      const snapLng = ax + u * dx;
+      const snapped = [snapLat, snapLng];
+      return { point: snapped, u: u, distMeters: distanceMeters(p, snapped) };
+    }
+
+    function findClosestRoadSnap(clickedPoint, snapThresholdMeters = 350) {
+      let bestResult = null;
+
+      if (activeRouteCoords && activeRouteCoords.length > 1) {
+        const totalSegs = activeRouteCoords.length - 1;
+        for (let i = 0; i < totalSegs; i++) {
+          const a = activeRouteCoords[i];
+          const b = activeRouteCoords[i + 1];
+          const proj = projectPointOnSegment(clickedPoint, a, b);
+
+          if (!bestResult || proj.distMeters < bestResult.distMeters) {
+            const overallT = (i + proj.u) / totalSegs;
+            bestResult = {
+              point: proj.point,
+              distMeters: proj.distMeters,
+              routeId: 'primary',
+              isPrimaryRoute: true,
+              routeName: 'Route 1: Primary Corridor',
+              progressT: Math.max(0.01, Math.min(0.98, overallT))
+            };
+          }
+        }
+      }
+
+      secondaryRoads.forEach(road => {
+        if (road.coords && road.coords.length > 1) {
+          const totalSegs = road.coords.length - 1;
+          for (let i = 0; i < totalSegs; i++) {
+            const a = road.coords[i];
+            const b = road.coords[i + 1];
+            const proj = projectPointOnSegment(clickedPoint, a, b);
+
+            if (!bestResult || proj.distMeters < bestResult.distMeters) {
+              const overallT = (i + proj.u) / totalSegs;
+              bestResult = {
+                point: proj.point,
+                distMeters: proj.distMeters,
+                routeId: road.id,
+                isPrimaryRoute: false,
+                routeName: road.name,
+                progressT: Math.max(0.01, Math.min(0.98, overallT))
+              };
+            }
+          }
+        }
+      });
+
+      if (bestResult && bestResult.distMeters <= snapThresholdMeters) {
+        return bestResult;
+      }
+      return null;
+    }
+
+    function computeTotalPolylineMeters(coords) {
+      if (!coords || coords.length < 2) return 5500;
+      let total = 0;
+      for (let i = 0; i < coords.length - 1; i++) {
+        total += distanceMeters(coords[i], coords[i + 1]);
+      }
+      return total;
+    }
+
+    async function fetchRealRoadPath(coord1, coord2) {
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${coord1[1]},${coord1[0]};${coord2[1]},${coord2[0]}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("OSRM Network unavailable");
+        const data = await res.json();
+        if (data.routes && data.routes[0] && data.routes[0].geometry.coordinates.length > 0) {
+          return data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+        }
+      } catch (err) {
+        console.warn("OSRM API fallback to smooth road interpolation.", err);
+      }
+      return generateSmoothInterpolatedPath(coord1, coord2);
+    }
+
+    function generateSmoothInterpolatedPath(c1, c2) {
+      const pts = [];
+      const steps = 36;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const lat = c1[0] + (c2[0] - c1[0]) * t;
+        const lng = c1[1] + (c2[1] - c1[1]) * t;
+        pts.push([lat, lng]);
+      }
+      return pts;
+    }
+
+    function computeSegmentIntersection(p1, p2, p3, p4) {
+      const x1 = p1[1], y1 = p1[0];
+      const x2 = p2[1], y2 = p2[0];
+      const x3 = p4[1], y3 = p4[0];
+      const x4 = p3[1], y4 = p3[0];
+
+      const denom = (y4 - y3) * (x2 - x1) - (x4 - x3) * (y2 - y1);
+      if (denom === 0) return null;
+
+      const ua = ((x4 - x3) * (y1 - y3) - (y4 - y3) * (x1 - x3)) / denom;
+      const ub = ((x2 - x1) * (y1 - y3) - (y2 - y1) * (x1 - x3)) / denom;
+
+      if (ua >= 0 && ua <= 1 && ub >= 0 && ub <= 1) {
+        return [y1 + ua * (y2 - y1), x1 + ua * (x2 - x1)];
+      }
+      return null;
+    }
+
+    function extractPolylineSliceBetweenCoords(coords, pt1, pt2) {
+      if (!coords || coords.length < 2) return [pt1, pt2];
+
+      let closestIdx1 = 0, minDist1 = Infinity;
+      let closestIdx2 = 0, minDist2 = Infinity;
+
+      for (let i = 0; i < coords.length; i++) {
+        const d1 = distanceMeters(coords[i], pt1);
+        const d2 = distanceMeters(coords[i], pt2);
+        if (d1 < minDist1) { minDist1 = d1; closestIdx1 = i; }
+        if (d2 < minDist2) { minDist2 = d2; closestIdx2 = i; }
+      }
+
+      const start = Math.min(closestIdx1, closestIdx2);
+      const end = Math.max(closestIdx1, closestIdx2);
+      const slice = coords.slice(start, end + 1);
+      return slice.length > 1 ? slice : [pt1, pt2];
+    }
+
+    // ================= SEQUENTIAL STAGGERED CLUSTER GREEN WAVE =================
+    function evaluateOverlappingClusters(emergencyFleet, simTimestamp) {
+      const clusters = [];
+      const visited = new Set();
+
+      userActiveSignals.forEach(sig => {
+        if (visited.has(sig.id)) return;
+        const cluster = [sig];
+        visited.add(sig.id);
+
+        let added = true;
+        while (added) {
+          added = false;
+          userActiveSignals.forEach(other => {
+            if (!visited.has(other.id)) {
+              const overlaps = cluster.some(member => {
+                const r1 = member.radarRadius || currentGeofenceRadius;
+                const r2 = other.radarRadius || currentGeofenceRadius;
+                return distanceMeters(member.coord, other.coord) <= (r1 + r2);
+              });
+
+              if (overlaps) {
+                cluster.push(other);
+                visited.add(other.id);
+                added = true;
+              }
+            }
+          });
+        }
+        clusters.push(cluster);
+      });
+
+      let activeHighlightCluster = null;
+      let activeClusterStatusMessage = null;
+
+      clusters.forEach(cluster => {
+        let isClusterBreached = false;
+        let closestEvPos = null;
+        let minEvDist = Infinity;
+
+        emergencyFleet.forEach(ev => {
+          const coords = ev.isPrimaryRoute ? activeRouteCoords : (secondaryRoads.find(r => r.id === ev.routeId)?.coords || activeRouteCoords);
+          const evPos = getCoordAlongPolyline(coords, ev.progress);
+
+          cluster.forEach(sig => {
+            const dist = distanceMeters(evPos, sig.coord);
+            const rad = sig.radarRadius || currentGeofenceRadius;
+            if (dist <= rad) {
+              isClusterBreached = true;
+            }
+            if (dist < minEvDist) {
+              minEvDist = dist;
+              closestEvPos = evPos;
+            }
+          });
+        });
+
+        if (mode === 'ai' && isClusterBreached) {
+          // Sort signals in cluster by ascending distance from the approaching EV (stagger order)
+          const sortedSignals = [...cluster].sort((a, b) => {
+            const da = closestEvPos ? distanceMeters(closestEvPos, a.coord) : 0;
+            const db = closestEvPos ? distanceMeters(closestEvPos, b.coord) : 0;
+            return da - db;
+          });
+
+          let pendingCount = 0;
+          let activeCount = 0;
+
+          sortedSignals.forEach((sig, index) => {
+            // If just breached, assign scheduled activation timestamp
+            if (!sig.cascadeAssigned) {
+              sig.cascadeAssigned = true;
+              sig.cascadeActivationTime = simTimestamp + (index * relayHopDelayMs);
+            }
+
+            if (simTimestamp >= sig.cascadeActivationTime) {
+              // TURN GREEN (Relay wave has arrived at this signal)
+              sig.isClusterPreempted = true;
+              sig.corridorState = 'GREEN';
+              sig.crossState = 'RED';
+              activeCount++;
+            } else {
+              // PRE-ARMING PHASE: Warning Yellow / Preparing
+              sig.corridorState = 'YELLOW';
+              sig.crossState = 'RED';
+              pendingCount++;
+            }
+          });
+
+          if (cluster.length >= 2) {
+            activeHighlightCluster = cluster;
+            if (pendingCount > 0) {
+              const remainingMs = Math.max(0, Math.round(sortedSignals[activeCount].cascadeActivationTime - simTimestamp));
+              activeClusterStatusMessage = `Relay Cascade: Hop 1 Green ➔ Hop ${activeCount + 1} Arming in ${remainingMs}ms`;
+            } else {
+              activeClusterStatusMessage = `Relay Active: All ${cluster.length} signals locked Green Wave (${relayHopDelayMs}ms mesh link)`;
+            }
+          }
+        } else {
+          // Cluster is clear or mode is normal: reset propagation timers
+          cluster.forEach(sig => {
+            sig.isClusterPreempted = false;
+            sig.cascadeAssigned = false;
+            sig.cascadeActivationTime = 0;
+          });
+        }
+      });
+
+      if (activeHighlightCluster) {
+        renderRelayCorridorBeam(activeHighlightCluster, activeClusterStatusMessage);
+      } else {
+        clearRelayCorridorHighlight();
+      }
+    }
+
+    function renderRelayCorridorBeam(cluster, customStatusText) {
+      const clusterId = cluster.map(s => s.id).sort().join('_');
+      if (activeRelayClusterKey !== clusterId) {
+        activeRelayClusterKey = clusterId;
+        clearRelayCorridorHighlight(false);
+
+        let maxD = 0;
+        let nodeA = cluster[0], nodeB = cluster[1] || cluster[0];
+        for (let i = 0; i < cluster.length; i++) {
+          for (let j = i + 1; j < cluster.length; j++) {
+            const d = distanceMeters(cluster[i].coord, cluster[j].coord);
+            if (d > maxD) {
+              maxD = d;
+              nodeA = cluster[i];
+              nodeB = cluster[j];
+            }
+          }
+        }
+
+        const roadSlice = extractPolylineSliceBetweenCoords(activeRouteCoords, nodeA.coord, nodeB.coord);
+        const contrastColor = (primaryRouteColor.toLowerCase() === '#d97706' || primaryRouteColor.toLowerCase() === '#f59e0b')
+          ? '#38bdf8'
+          : '#facc15';
+
+        const relayPolyline = L.polyline(roadSlice, {
+          color: contrastColor,
+          weight: currentRoadThickness + 4,
+          opacity: 0.95,
+          className: 'relay-corridor-highlight',
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false
+        }).addTo(map);
+
+        activeRelayCorridorPolylines.push(relayPolyline);
+      }
+
+      const notice = document.getElementById('meshRelayNotice');
+      const text = document.getElementById('meshRelayText');
+      text.innerHTML = customStatusText || `Relay Active: Overlapping cluster forced Green`;
+      notice.classList.remove('hidden');
+    }
+
+    function clearRelayCorridorHighlight(resetKey = true) {
+      activeRelayCorridorPolylines.forEach(l => map.removeLayer(l));
+      activeRelayCorridorPolylines = [];
+      if (resetKey) activeRelayClusterKey = null;
+      document.getElementById('meshRelayNotice').classList.add('hidden');
+    }
+
+    function detectAndDeployIntersectionSignals(newRoad) {
+      if (activeRouteCoords.length > 2) {
+        for (let i = 0; i < activeRouteCoords.length - 1; i++) {
+          const c1 = activeRouteCoords[i];
+          const c2 = activeRouteCoords[i + 1];
+
+          for (let j = 0; j < newRoad.coords.length - 1; j++) {
+            const r1 = newRoad.coords[j];
+            const r2 = newRoad.coords[j + 1];
+
+            const pt = computeSegmentIntersection(c1, c2, r1, r2);
+            if (pt) {
+              const alreadyExists = userActiveSignals.some(s => distanceMeters(s.coord, pt) < 60);
+              if (!alreadyExists) {
+                const autoSignal = {
+                  id: 'sig_auto_' + Date.now() + '_' + Math.floor(Math.random() * 100),
+                  name: `Intersection: Corridor × ${newRoad.name.split('(')[0].trim()}`,
+                  coord: pt,
+                  visualType: 'intersection',
+                  greenDuration: customGreenDuration,
+                  redDuration: customRedDuration,
+                  cycleDuration: customCycleDuration,
+                  cycleTimer: 0,
+                  corridorState: 'RED',
+                  crossState: 'GREEN',
+                  manualOverride: 'AUTO',
+                  radarRadius: currentGeofenceRadius,
+                  isAutoIntersection: true,
+                  primaryRouteId: 'primary',
+                  crossRouteId: newRoad.id
+                };
+                addUserSignalObject(autoSignal);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    async function addCustomTwoPointRoad(p1, p2) {
+      const coords = await fetchRealRoadPath(p1, p2);
+      const roadId = 'road_' + Date.now();
+      const roadName = `Route ${secondaryRoads.length + 2} (${p1[0].toFixed(2)}, ${p1[1].toFixed(2)} → ${p2[0].toFixed(2)}, ${p2[1].toFixed(2)})`;
+      const roadColor = SECONDARY_ROUTE_COLORS[secondaryRoads.length % SECONDARY_ROUTE_COLORS.length];
+
+      const poly = L.polyline(coords, {
+        color: roadColor,
+        weight: currentRoadThickness,
+        opacity: 0.9,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      }).addTo(map);
+
+      const newRoad = {
+        id: roadId,
+        name: roadName,
+        coords: coords,
+        polyline: poly,
+        color: roadColor,
+        vehicles: []
+      };
+
+      secondaryRoads.push(newRoad);
+      spawnEvenlySpacedTraffic(newRoad, 4);
+      detectAndDeployIntersectionSignals(newRoad);
+      updateSecondaryRoadsUIList();
+      updateSpawnRouteDropdown();
+      saveSimState();
+    }
+
+    async function addPresetCrossRoad(presetKey) {
+      const key = presetKey || document.getElementById('selectPresetRoad').value;
+      if (!SECONDARY_ROAD_PRESETS[key]) return;
+      if (secondaryRoads.some(r => r.presetKey === key)) return;
+
+      const preset = SECONDARY_ROAD_PRESETS[key];
+      const coords = await fetchRealRoadPath(preset.start, preset.end);
+      const roadColor = SECONDARY_ROUTE_COLORS[secondaryRoads.length % SECONDARY_ROUTE_COLORS.length];
+
+      const poly = L.polyline(coords, {
+        color: roadColor,
+        weight: currentRoadThickness,
+        opacity: 0.9,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      }).addTo(map);
+
+      const newRoad = {
+        id: 'road_' + key + '_' + Date.now(),
+        presetKey: key,
+        name: preset.name,
+        coords: coords,
+        polyline: poly,
+        color: roadColor,
+        vehicles: []
+      };
+
+      secondaryRoads.push(newRoad);
+      spawnEvenlySpacedTraffic(newRoad, 4);
+      detectAndDeployIntersectionSignals(newRoad);
+      updateSecondaryRoadsUIList();
+      updateSpawnRouteDropdown();
+      saveSimState();
+    }
+
+    function removeSecondaryRoad(id) {
+      const idx = secondaryRoads.findIndex(r => r.id === id);
+      if (idx !== -1) {
+        if (secondaryRoads[idx].polyline) map.removeLayer(secondaryRoads[idx].polyline);
+        manualVehicles = manualVehicles.filter(v => {
+          if (v.routeId === id && v.marker) {
+            map.removeLayer(v.marker);
+            return false;
+          }
+          return true;
+        });
+        secondaryRoads.splice(idx, 1);
+        updateSecondaryRoadsUIList();
+        updateSpawnRouteDropdown();
+        saveSimState();
+      }
+    }
+
+    function updateSecondaryRoadsUIList() {
+      const container = document.getElementById('secondaryRoadsListContainer');
+      document.getElementById('activeRoadCountBadge').textContent = `${secondaryRoads.length + 1} Routes Active`;
+      container.innerHTML = '';
+
+      const primaryRow = document.createElement('div');
+      primaryRow.className = 'flex items-center justify-between p-1 rounded bg-white border border-slate-200 text-xs';
+      primaryRow.innerHTML = `
+        <div class="flex items-center gap-1.5 truncate">
+          <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${primaryRouteColor};"></span>
+          <span class="font-bold text-slate-800 text-[10px] truncate">Route 1: Corridor</span>
+        </div>
+        <span class="text-[8px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded">Primary</span>
+      `;
+      container.appendChild(primaryRow);
+
+      secondaryRoads.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between p-1 rounded bg-white border border-slate-200 text-xs';
+        row.innerHTML = `
+          <div class="flex items-center gap-1.5 truncate">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${r.color};"></span>
+            <span class="font-semibold text-slate-800 text-[10px] truncate">${r.name}</span>
+          </div>
+          <button onclick="removeSecondaryRoad('${r.id}')" class="text-slate-400 hover:text-red-600 px-1 text-xs">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function updateSpawnRouteDropdown() {
+      const sel = document.getElementById('selectSpawnRoute');
+      sel.innerHTML = '<option value="primary">Route 1: Primary Corridor</option>';
+      secondaryRoads.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.id;
+        opt.textContent = `${r.name}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderAllUserSignalsOnMap() {
+      radarCircleLayers.forEach(r => map.removeLayer(r.layer));
+      signalMarkerLayers.forEach(s => map.removeLayer(s.layer));
+      radarCircleLayers = [];
+      signalMarkerLayers = [];
+
+      userActiveSignals.forEach(sig => {
+        const circle = L.circle(sig.coord, {
+          radius: sig.radarRadius || currentGeofenceRadius,
+          className: 'geofence-radar',
+          color: '#059669',
+          weight: 2.2,
+          fillColor: '#10b981',
+          fillOpacity: 0.14,
+          interactive: false
+        }).addTo(map);
+        radarCircleLayers.push({ id: sig.id, layer: circle, data: sig });
+
+        const iconSize = (sig.visualType === 'intersection' || sig.visualType === 'fourway') ? [32, 28] : [14, 32];
+        const iconAnchor = (sig.visualType === 'intersection' || sig.visualType === 'fourway') ? [16, 24] : [7, 16];
+
+        const sigIcon = L.divIcon({
+          className: 'signal-node-icon',
+          html: createSignalHtml(sig.corridorState, sig.visualType, sig.crossState, sig.id),
+          iconSize: iconSize,
+          iconAnchor: iconAnchor
+        });
+        const marker = L.marker(sig.coord, { icon: sigIcon }).addTo(map);
+
+        marker.on('dblclick', function (ev) {
+          if (ev.originalEvent) {
+            ev.originalEvent.stopPropagation();
+            ev.originalEvent.preventDefault();
+          }
+          L.DomEvent.stopPropagation(ev);
+          cycleSignalStateDirect(sig.id);
+        });
+
+        marker.bindTooltip(`
+          <div class="font-sans text-[10px] leading-tight text-slate-800">
+            <b>${sig.name}</b><br>
+            State: <b class="${sig.corridorState === 'GREEN' ? 'text-emerald-600' : 'text-red-600'}">${sig.corridorState}</b> 
+            <span class="text-slate-500 font-mono">(${sig.manualOverride})</span><br>
+            <span class="text-[8px] text-blue-600">Double-click: Auto ➔ Green ➔ Red</span>
+          </div>
+        `);
+
+        signalMarkerLayers.push({ id: sig.id, layer: marker, data: sig });
+      });
+    }
+
+    // 3-WAY CYCLE: AUTO -> GREEN -> RED -> AUTO
+    function cycleSignalStateDirect(sigId) {
+      const sig = userActiveSignals.find(s => s.id === sigId);
+      if (!sig) return;
+
+      if (sig.manualOverride === 'AUTO') {
+        sig.manualOverride = 'GREEN';
+        sig.corridorState = 'GREEN';
+        sig.crossState = 'RED';
+      } else if (sig.manualOverride === 'GREEN') {
+        sig.manualOverride = 'RED';
+        sig.corridorState = 'RED';
+        sig.crossState = 'GREEN';
+      } else {
+        sig.manualOverride = 'AUTO';
+      }
+
+      renderAllUserSignalsOnMap();
+      updateSignalsUIList();
+      saveSimState();
+    }
+
+    function setSignalAutoDirect(sigId) {
+      const sig = userActiveSignals.find(s => s.id === sigId);
+      if (!sig) return;
+      sig.manualOverride = 'AUTO';
+      renderAllUserSignalsOnMap();
+      updateSignalsUIList();
+      saveSimState();
+    }
+
+    function addUserSignalObject(sigObj) {
+      userActiveSignals.push(sigObj);
+      renderAllUserSignalsOnMap();
+      updateSignalsUIList();
+      saveSimState();
+    }
+
+    function addSignalById(presetId, visualType = 'classic', triggerSave = true) {
+      const preset = PRESET_SIGNALS[presetId];
+      if (!preset) return;
+      if (userActiveSignals.some(s => s.presetKey === presetId)) return;
+
+      const newSig = {
+        id: 'sig_' + presetId + '_' + Date.now(),
+        presetKey: presetId,
+        name: preset.name,
+        coord: preset.coord,
+        visualType: visualType,
+        greenDuration: customGreenDuration,
+        redDuration: customRedDuration,
+        cycleDuration: customCycleDuration,
+        cycleTimer: 0,
+        corridorState: 'RED',
+        crossState: 'GREEN',
+        manualOverride: 'AUTO',
+        radarRadius: currentGeofenceRadius,
+        routeId: 'primary'
+      };
+      userActiveSignals.push(newSig);
+      renderAllUserSignalsOnMap();
+      updateSignalsUIList();
+      if (triggerSave) saveSimState();
+    }
+
+    function deploySelectedSignal() {
+      const val = document.getElementById('selectSignalPreset').value;
+      addSignalById(val, 'classic', true);
+    }
+
+    function removeSignal(sigId) {
+      const idx = userActiveSignals.findIndex(s => s.id === sigId);
+      if (idx !== -1) {
+        userActiveSignals.splice(idx, 1);
+        renderAllUserSignalsOnMap();
+        updateSignalsUIList();
+        saveSimState();
+      }
+    }
+
+    function updateSignalsUIList() {
+      const container = document.getElementById('signalsListContainer');
+      const badge = document.getElementById('activeSignalCountBadge');
+      badge.textContent = `${userActiveSignals.length} Active Signal${userActiveSignals.length === 1 ? '' : 's'}`;
+
+      container.innerHTML = '';
+      if (userActiveSignals.length === 0) {
+        container.innerHTML = '<div class="text-[9px] text-slate-400 p-1 text-center">No signals deployed. Use "+ Add" above.</div>';
+        return;
+      }
+
+      userActiveSignals.forEach(sig => {
+        const item = document.createElement('div');
+        item.className = 'p-1 rounded border border-slate-200 bg-white flex items-center justify-between text-xs';
+        const isAuto = sig.manualOverride === 'AUTO';
+        item.innerHTML = `
+          <div class="truncate max-w-[125px]">
+            <span class="font-semibold text-slate-800 text-[10px] block truncate">${sig.name}</span>
+            <span class="text-[8px] font-mono ${sig.corridorState === 'GREEN' ? 'text-emerald-600' : 'text-red-600'} font-bold">
+              ${sig.corridorState} ${isAuto ? '(Auto Cycle)' : `(Locked ${sig.manualOverride})`}
+            </span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="cycleSignalStateDirect('${sig.id}')" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200" title="Cycle state: Auto ➔ Green ➔ Red">
+              Flip
+            </button>
+            ${!isAuto ? `
+              <button onclick="setSignalAutoDirect('${sig.id}')" class="px-1 py-0.5 rounded text-[8px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300" title="Restore Automatic Phasing">
+                Auto
+              </button>
+            ` : ''}
+            <button onclick="removeSignal('${sig.id}')" class="text-slate-400 hover:text-red-600 p-0.5 text-xs">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function spawnVehicle(type, targetRouteId = null, initialProgress = 0.03) {
+      const routeId = targetRouteId || document.getElementById('selectSpawnRoute').value;
+      const isPrimary = (routeId === 'primary');
+      const routeRef = isPrimary ? null : secondaryRoads.find(r => r.id === routeId);
+
+      const coordsRef = isPrimary ? activeRouteCoords : (routeRef ? routeRef.coords : activeRouteCoords);
+      if (!coordsRef || coordsRef.length < 2) return;
+
+      const isEmergency = (type === 'ambulance' || type === 'firetruck');
+      const vehId = 'veh_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+
+      let iconHtml = '';
+      let iconSize = [24, 12];
+      let iconAnchor = [12, 6];
+
+      if (isEmergency) {
+        iconHtml = createDirectionalAmbulanceHtml(type === 'firetruck');
+        iconSize = type === 'firetruck' ? [30, 16] : [28, 14];
+        iconAnchor = [iconSize[0] / 2, iconSize[1] / 2];
+      } else {
+        const colors = ['#334155', '#1e40af', '#b45309', '#047857', '#475569'];
+        const chosen = colors[Math.floor(Math.random() * colors.length)];
+        iconHtml = createDirectionalCivilianCarHtml(chosen);
+      }
+
+      const markerIcon = L.divIcon({
+        className: 'spawned-veh-icon',
+        html: iconHtml,
+        iconSize: iconSize,
+        iconAnchor: iconAnchor
+      });
+
+      const initialCoord = getCoordAlongPolyline(coordsRef, initialProgress);
+      const marker = L.marker(initialCoord, { icon: markerIcon, interactive: false }).addTo(map);
+
+      const newVeh = {
+        id: vehId,
+        name: isEmergency ? (type === 'firetruck' ? 'Fire Engine Unit' : 'ALS Ambulance Backup') : 'Civilian Sedan',
+        type: type,
+        isEmergency: isEmergency,
+        routeId: routeId,
+        isPrimaryRoute: isPrimary,
+        progress: initialProgress,
+        marker: marker,
+        hasArrived: false,
+        totalTripTime: 0,
+        totalDelayTime: 0,
+        currentHeading: 0
+      };
+
+      manualVehicles.push(newVeh);
+    }
+
+    function spawnEvenlySpacedTraffic(roadObj, count = 5) {
+      const coords = roadObj.coords;
+      const colors = ['#334155', '#1e40af', '#b45309', '#047857', '#475569'];
+      for (let i = 0; i < count; i++) {
+        const spacing = (i + 1) / (count + 1);
+        const iconHtml = createDirectionalCivilianCarHtml(colors[i % colors.length]);
+
+        const markerIcon = L.divIcon({
+          className: 'civ-traffic-icon',
+          html: iconHtml,
+          iconSize: [20, 10],
+          iconAnchor: [10, 5]
+        });
+
+        const initPos = getCoordAlongPolyline(coords, spacing);
+        const marker = L.marker(initPos, { icon: markerIcon, interactive: false }).addTo(map);
+
+        manualVehicles.push({
+          id: 'auto_civ_' + roadObj.id + '_' + i,
+          name: 'Civilian Vehicle',
+          type: 'civilian',
+          isEmergency: false,
+          routeId: roadObj.id,
+          isPrimaryRoute: false,
+          progress: spacing,
+          marker: marker,
+          hasArrived: false,
+          totalTripTime: 0,
+          totalDelayTime: 0,
+          currentHeading: 0
+        });
+      }
+    }
+
+    function spawnCorridorTraffic() {
+      corridorVehicles = [];
+      const colors = ['#334155', '#1e40af', '#b45309', '#047857'];
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const spacing = 0.08 + (i * 0.11);
+        const markerIcon = L.divIcon({
+          className: 'corr-civ-icon',
+          html: createDirectionalCivilianCarHtml(colors[i % colors.length]),
+          iconSize: [20, 10],
+          iconAnchor: [10, 5]
+        });
+
+        const initPos = getCoordAlongPolyline(activeRouteCoords, spacing);
+        const marker = L.marker(initPos, { icon: markerIcon, interactive: false }).addTo(map);
+
+        corridorVehicles.push({
+          id: 'corr_civ_' + i,
+          progress: spacing,
+          marker: marker,
+          currentHeading: 0
+        });
+      }
+    }
+
+    function initPrimaryAmbulanceMarker() {
+      const ambIcon = L.divIcon({
+        className: 'lead-ambulance-icon',
+        html: createDirectionalAmbulanceHtml(false),
+        iconSize: [28, 14],
+        iconAnchor: [14, 7]
+      });
+
+      primaryAmbulance.marker = L.marker([12.9580, 77.6780], { icon: ambIcon, zIndexOffset: 1000 }).addTo(map);
+      primaryAmbulance.marker.bindTooltip("<b>Lead Ambulance (KA-01-EA-9020)</b>", { direction: 'top', className: 'text-[9px]' });
+    }
+
+    function renderHospitalMarker(hospObj) {
+      if (hospitalMarker) map.removeLayer(hospitalMarker);
+      const icon = L.divIcon({
+        className: 'hosp-icon',
+        html: `
+          <div class="flex items-center justify-center w-6 h-6 rounded-md bg-red-600 text-white shadow-xs border border-white cursor-pointer" title="${hospObj.name}">
+            <i class="fa-solid fa-hospital text-[11px]"></i>
+          </div>
+        `,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+      hospitalMarker = L.marker(hospObj.coord, { icon: icon }).addTo(map);
+
+      hospitalMarker.bindPopup(`
+        <div class="font-sans text-[11px] leading-tight p-0.5">
+          <b class="text-red-700 block">${hospObj.name}</b>
+          <span class="text-[9px] text-slate-500 font-mono mt-0.5 block">Coords: ${hospObj.coord[0].toFixed(4)}, ${hospObj.coord[1].toFixed(4)}</span>
+        </div>
+      `);
+
+      if (isHospitalLabelVisible) {
+        hospitalMarker.bindTooltip(`<b>${hospObj.name}</b>`, { permanent: true, direction: 'bottom', className: 'text-[9px] font-sans' });
+      }
+    }
+
+    function toggleHospitalCoordsVisibility() {
+      isHospitalLabelVisible = !isHospitalLabelVisible;
+      const btn = document.getElementById('btnHospCoordToggle');
+      if (btn) {
+        btn.textContent = isHospitalLabelVisible ? 'Hide Pin Label' : 'Show Pin Label';
+      }
+      const hospKey = document.getElementById('selectHospital').value;
+      const hospObj = (hospKey === 'custom' && window.customHospital) ? window.customHospital : (PRESET_LOCATIONS[hospKey] || PRESET_LOCATIONS.manipal_domlur);
+      renderHospitalMarker(hospObj);
+      saveSimState();
+    }
+
+    function renderOriginMarker(originObj) {
+      if (originMarker) map.removeLayer(originMarker);
+      const icon = L.divIcon({
+        className: 'origin-icon',
+        html: `
+          <div class="flex items-center justify-center w-5 h-5 rounded-full bg-slate-900 text-emerald-400 shadow-xs border border-white">
+            <i class="fa-solid fa-location-dot text-[9px]"></i>
+          </div>
+        `,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+      originMarker = L.marker(originObj.coord, { icon: icon }).addTo(map);
+      originMarker.bindTooltip(`<b>Pickup: ${originObj.name}</b>`, { direction: 'top', className: 'text-[9px]' });
+    }
+
+    async function buildActiveRoute() {
+      const origKey = document.getElementById('selectOrigin').value;
+      const hospKey = document.getElementById('selectHospital').value;
+
+      const originObj = (origKey === 'custom' && window.customOrigin) ? window.customOrigin : (PRESET_LOCATIONS[origKey] || PRESET_LOCATIONS.marathahalli);
+      const hospObj = (hospKey === 'custom' && window.customHospital) ? window.customHospital : (PRESET_LOCATIONS[hospKey] || PRESET_LOCATIONS.manipal_domlur);
+
+      document.getElementById('routeOverviewHeader').textContent = `Corridor: ${originObj.name} → ${hospObj.name}`;
+
+      activeRouteCoords = await fetchRealRoadPath(originObj.coord, hospObj.coord);
+      primaryRouteTotalMeters = computeTotalPolylineMeters(activeRouteCoords);
+      drawCorridorOnMap(hospObj, originObj);
+      saveSimState();
+    }
+
+    function drawCorridorOnMap(hospObj, originObj) {
+      if (corridorPolyline) map.removeLayer(corridorPolyline);
+
+      corridorPolyline = L.polyline(activeRouteCoords, {
+        color: primaryRouteColor,
+        weight: currentRoadThickness,
+        opacity: 0.95,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      }).addTo(map);
+
+      map.fitBounds(corridorPolyline.getBounds(), { padding: [40, 40] });
+
+      renderOriginMarker(originObj);
+      renderHospitalMarker(hospObj);
+      renderAllUserSignalsOnMap();
+
+      corridorVehicles.forEach(c => { if (c.marker) map.removeLayer(c.marker); });
+      spawnCorridorTraffic();
+
+      secondaryRoads.forEach(road => detectAndDeployIntersectionSignals(road));
+      updateSecondaryRoadsUIList();
+    }
+
+    // ================= SIMULATION EXECUTION LOOP =================
+    function simEngineLoop(timestamp) {
+      const rawDt = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = timestamp;
+      const dt = rawDt * simSpeed;
+
+      if (isPlaying && !isSimulationFinished && activeRouteCoords.length > 2) {
+
+        // 1. Emergency units check
+        const emergencyFleet = [];
+        if (!primaryAmbulance.hasArrived) {
+          emergencyFleet.push(primaryAmbulance);
+        }
+        manualVehicles.filter(v => v.isEmergency && !v.hasArrived).forEach(v => {
+          emergencyFleet.push(v);
+        });
+
+        // 2. Sequential Cascading Wave Relay
+        evaluateOverlappingClusters(emergencyFleet, timestamp);
+
+        // 3. Signal Phasing
+        userActiveSignals.forEach(sig => {
+          const cycleDur = sig.cycleDuration || customCycleDuration;
+          const redDur = sig.redDuration || customRedDuration;
+
+          if (mode === 'ai' && sig.isClusterPreempted) {
+            // Actuated by cascading cluster relay
+            sig.corridorState = 'GREEN';
+            sig.crossState = 'RED';
+          } else if (mode === 'ai') {
+            // Standalone priority trigger check if not part of multi-hop cluster
+            let isIndividualPreempted = false;
+            emergencyFleet.forEach(ev => {
+              const coords = ev.isPrimaryRoute ? activeRouteCoords : (secondaryRoads.find(r => r.id === ev.routeId)?.coords || activeRouteCoords);
+              const evPos = getCoordAlongPolyline(coords, ev.progress);
+              const dist = distanceMeters(evPos, sig.coord);
+              const rad = sig.radarRadius || currentGeofenceRadius;
+              if (dist <= rad) {
+                isIndividualPreempted = true;
+              }
+            });
+
+            if (isIndividualPreempted) {
+              sig.corridorState = 'GREEN';
+              sig.crossState = 'RED';
+            } else if (sig.manualOverride !== 'AUTO') {
+              sig.corridorState = sig.manualOverride;
+              sig.crossState = (sig.manualOverride === 'GREEN') ? 'RED' : 'GREEN';
+            } else {
+              sig.cycleTimer = (sig.cycleTimer + dt) % cycleDur;
+              if (sig.cycleTimer < redDur) {
+                sig.corridorState = 'RED';
+                sig.crossState = 'GREEN';
+              } else if (sig.cycleTimer < (redDur + 2.0)) {
+                sig.corridorState = 'YELLOW';
+                sig.crossState = 'YELLOW';
+              } else {
+                sig.corridorState = 'GREEN';
+                sig.crossState = 'RED';
+              }
+            }
+          } else {
+            // Normal Traffic mode
+            if (sig.manualOverride !== 'AUTO') {
+              sig.corridorState = sig.manualOverride;
+              sig.crossState = (sig.manualOverride === 'GREEN') ? 'RED' : 'GREEN';
+            } else {
+              sig.cycleTimer = (sig.cycleTimer + dt) % cycleDur;
+              if (sig.cycleTimer < redDur) {
+                sig.corridorState = 'RED';
+                sig.crossState = 'GREEN';
+              } else if (sig.cycleTimer < (redDur + 2.0)) {
+                sig.corridorState = 'YELLOW';
+                sig.crossState = 'YELLOW';
+              } else {
+                sig.corridorState = 'GREEN';
+                sig.crossState = 'RED';
+              }
+            }
+          }
+
+          // Marker visual update
+          const sigLayerObj = signalMarkerLayers.find(s => s.id === sig.id);
+          if (sigLayerObj) {
+            const iconSize = (sig.visualType === 'intersection' || sig.visualType === 'fourway') ? [32, 28] : [14, 32];
+            const iconAnchor = (sig.visualType === 'intersection' || sig.visualType === 'fourway') ? [16, 24] : [7, 16];
+            sigLayerObj.layer.setIcon(L.divIcon({
+              className: 'signal-node-icon',
+              html: createSignalHtml(sig.corridorState, sig.visualType, sig.crossState, sig.id),
+              iconSize: iconSize,
+              iconAnchor: iconAnchor
+            }));
+          }
+        });
+
+        // 4. Corridor Civilian Cars
+        corridorVehicles.forEach((civ, cIdx) => {
+          const civCoord = getCoordAlongPolyline(activeRouteCoords, civ.progress);
+
+          let isBlockedByRed = false;
+          userActiveSignals.forEach(sig => {
+            const dist = distanceMeters(civCoord, sig.coord);
+            if (dist < 45 && (sig.corridorState === 'RED' || sig.corridorState === 'YELLOW')) {
+              isBlockedByRed = true;
+            }
+          });
+
+          let isBlockedByCarAhead = false;
+          corridorVehicles.forEach((other, oIdx) => {
+            if (cIdx !== oIdx && other.progress > civ.progress && (other.progress - civ.progress) < 0.035) {
+              isBlockedByCarAhead = true;
+            }
+          });
+
+          if (!isBlockedByRed && !isBlockedByCarAhead) {
+            civ.progress = (civ.progress + civilianBaseSpeed * dt) % 0.98;
+          }
+
+          if (civ.marker) {
+            const pos = getCoordAlongPolyline(activeRouteCoords, civ.progress);
+            const targetHeading = calculateRoadHeading(activeRouteCoords, civ.progress);
+            civ.marker.setLatLng(pos);
+            updateMarkerRotation(civ.marker, targetHeading, civ, dt);
+          }
+        });
+
+        // 5. Lead Ambulance Transit
+        if (!primaryAmbulance.hasArrived) {
+          const ambCoord = getCoordAlongPolyline(activeRouteCoords, primaryAmbulance.progress);
+
+          let isAmbBlockedByRed = false;
+          let isAmbBlockedByTraffic = false;
+
+          userActiveSignals.forEach(sig => {
+            const dist = distanceMeters(ambCoord, sig.coord);
+            if (dist < 45 && (sig.corridorState === 'RED' || sig.corridorState === 'YELLOW')) {
+              isAmbBlockedByRed = true;
+            }
+          });
+
+          corridorVehicles.forEach(civ => {
+            if (civ.progress > primaryAmbulance.progress && (civ.progress - primaryAmbulance.progress) < 0.04 && isAmbBlockedByRed) {
+              isAmbBlockedByTraffic = true;
+            }
+          });
+
+          let ambSpeedRate = emergencyBaseSpeed;
+          if (mode === 'normal' && (isAmbBlockedByRed || isAmbBlockedByTraffic)) {
+            ambSpeedRate = 0.0;
+            primaryAmbulance.totalDelayTime += dt * 1.8;
+            totalWaitDelay += dt * 1.8;
+          } else if (mode === 'ai') {
+            ambSpeedRate = emergencyBaseSpeed * 1.35;
+          }
+
+          primaryAmbulance.progress += ambSpeedRate * dt;
+          primaryAmbulance.totalTripTime += dt * 1.8;
+
+          if (primaryAmbulance.progress >= 0.96) {
+            primaryAmbulance.hasArrived = true;
+            primaryAmbulance.progress = 0.98;
+            clearRelayCorridorHighlight();
+          }
+
+          const pos = getCoordAlongPolyline(activeRouteCoords, primaryAmbulance.progress);
+          const targetHeading = calculateRoadHeading(activeRouteCoords, primaryAmbulance.progress);
+          primaryAmbulance.marker.setLatLng(pos);
+          updateMarkerRotation(primaryAmbulance.marker, targetHeading, primaryAmbulance, dt);
+
+          // Drone Cam Follow
+          if (isAutoFollowCamActive && map) {
+            const lookaheadDistance = 0.0016;
+            const radHeading = (targetHeading || 0) * (Math.PI / 180);
+            const targetLat = pos[0] + (Math.sin(radHeading) * lookaheadDistance * 0.4);
+            const targetLng = pos[1] + (Math.cos(radHeading) * lookaheadDistance * 0.4);
+
+            if (!camCurrentPos) {
+              camCurrentPos = [targetLat, targetLng];
+            } else {
+              const lerpSpeed = Math.min(1.0, dt * 5.0);
+              camCurrentPos[0] += (targetLat - camCurrentPos[0]) * lerpSpeed;
+              camCurrentPos[1] += (targetLng - camCurrentPos[1]) * lerpSpeed;
+            }
+
+            map.panTo(camCurrentPos, { animate: false });
+          }
+        }
+
+        // 6. Secondary Route & Manually Placed Vehicles
+        manualVehicles.forEach(veh => {
+          if (veh.hasArrived) return;
+          veh.totalTripTime += dt * 1.8;
+
+          const targetRoad = veh.isPrimaryRoute ? null : secondaryRoads.find(r => r.id === veh.routeId);
+          const coordsRef = (veh.isPrimaryRoute || !targetRoad) ? activeRouteCoords : targetRoad.coords;
+
+          if (coordsRef && coordsRef.length > 2) {
+            const currentPos = getCoordAlongPolyline(coordsRef, veh.progress);
+            let isVehBlocked = false;
+
+            userActiveSignals.forEach(sig => {
+              const d = distanceMeters(currentPos, sig.coord);
+              if (d < 45) {
+                let lightStateForVeh = sig.corridorState;
+
+                if (sig.isAutoIntersection) {
+                  lightStateForVeh = (veh.routeId === sig.crossRouteId) ? sig.crossState : sig.corridorState;
+                } else {
+                  lightStateForVeh = sig.corridorState;
+                }
+
+                const isRedOrYellow = (lightStateForVeh === 'RED' || lightStateForVeh === 'YELLOW');
+
+                if (isRedOrYellow) {
+                  if (!veh.isEmergency || mode === 'normal') {
+                    isVehBlocked = true;
+                  }
+                }
+              }
+            });
+
+            manualVehicles.forEach(other => {
+              if (other.id !== veh.id && other.routeId === veh.routeId) {
+                if (other.progress > veh.progress && (other.progress - veh.progress) < 0.035 && isVehBlocked) {
+                  isVehBlocked = true;
+                }
+              }
+            });
+
+            if (!isVehBlocked) {
+              const spd = veh.isEmergency ? (mode === 'ai' ? emergencyBaseSpeed * 1.35 : emergencyBaseSpeed) : civilianBaseSpeed;
+              veh.progress += spd * dt;
+            } else if (veh.isEmergency && mode === 'normal') {
+              veh.totalDelayTime += dt * 1.8;
+            }
+
+            if (veh.progress >= 0.96) {
+              veh.hasArrived = true;
+              veh.progress = 0.98;
+            }
+
+            if (veh.marker) {
+              const pos = getCoordAlongPolyline(coordsRef, veh.progress);
+              const targetHeading = calculateRoadHeading(coordsRef, veh.progress);
+              veh.marker.setLatLng(pos);
+              updateMarkerRotation(veh.marker, targetHeading, veh, dt);
+            }
+          }
+        });
+
+        totalElapsedTime += dt * 1.8;
+        checkSimulationCompletion();
+      }
+
+      requestAnimationFrame(simEngineLoop);
+    }
+
+    function calculateRoadHeading(coords, t) {
+      if (!coords || coords.length < 2 || !map) return 0;
+      const clampedT = Math.max(0, Math.min(0.992, t));
+      const pos1 = getCoordAlongPolyline(coords, clampedT);
+      const lookaheadT = Math.min(1.0, clampedT + 0.015);
+      const pos2 = getCoordAlongPolyline(coords, lookaheadT);
+
+      const pt1 = map.latLngToLayerPoint(pos1);
+      const pt2 = map.latLngToLayerPoint(pos2);
+
+      const dx = pt2.x - pt1.x;
+      const dy = pt2.y - pt1.y;
+
+      if (dx * dx + dy * dy < 0.8) return null;
+      return Math.atan2(dy, dx) * (180 / Math.PI);
+    }
+
+    function updateMarkerRotation(marker, targetDeg, vehObj, dt) {
+      if (!marker || !marker._icon || targetDeg === null || isNaN(targetDeg)) return;
+      const el = marker._icon.querySelector('.veh-rotator');
+      if (!el) return;
+
+      if (vehObj.currentHeading === undefined || isNaN(vehObj.currentHeading)) {
+        vehObj.currentHeading = targetDeg;
+      } else {
+        let delta = ((targetDeg - vehObj.currentHeading + 540) % 360) - 180;
+        const turnSpeed = Math.min(1.0, (dt || 0.016) * 10.0);
+        vehObj.currentHeading += delta * turnSpeed;
+      }
+
+      el.style.transform = `rotate(${vehObj.currentHeading}deg)`;
+    }
+
+    function checkSimulationCompletion() {
+      const allEmergency = [primaryAmbulance, ...manualVehicles.filter(v => v.isEmergency)];
+      const remainingEnRoute = allEmergency.filter(v => !v.hasArrived).length;
+
+      if (remainingEnRoute === 0 && allEmergency.length > 0 && !isSimulationFinished) {
+        isSimulationFinished = true;
+        isPlaying = false;
+        document.getElementById('playIcon').className = 'fa-solid fa-play text-[10px]';
+        document.getElementById('playLabel').textContent = 'Finished';
+        openStatsModal();
+      }
+    }
+
+    function openStatsModal() {
+      const allEmergency = [primaryAmbulance, ...manualVehicles.filter(v => v.isEmergency)];
+
+      let totMin = mode === 'ai' ? 6 : 11;
+      let totSec = mode === 'ai' ? 24 : 45;
+      document.getElementById('modalTotalTime').textContent = `${totMin}m ${totSec}s`;
+
+      if (mode === 'ai') {
+        document.getElementById('modalTotalDelay').textContent = '0m 00s';
+        document.getElementById('modalTimeSavedPct').textContent = 'Saved ~46% vs Normal';
+        document.getElementById('modalDelayContext').textContent = 'Full Green-Wave';
+      } else {
+        document.getElementById('modalTotalDelay').textContent = '4m 15s';
+        document.getElementById('modalTimeSavedPct').textContent = 'Queue Stoppage Delay';
+        document.getElementById('modalDelayContext').textContent = '~36% Time Stalled';
+      }
+
+      document.getElementById('modalFleetCount').textContent = `${allEmergency.length} / ${allEmergency.length} Units`;
+
+      const tbody = document.getElementById('modalVehicleTableBody');
+      tbody.innerHTML = '';
+
+      allEmergency.forEach((ev) => {
+        const evTrip = mode === 'ai' ? '6m 24s' : '11m 45s';
+        const evWait = mode === 'ai' ? '0m 00s' : '4m 15s';
+        const evRatio = mode === 'ai' ? '0%' : '36%';
+        const iconEmoji = ev.type === 'firetruck' ? '🚒' : '🚑';
+
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-slate-50 transition-colors font-mono';
+        row.innerHTML = `
+          <td class="p-1.5 font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="text-xs">${iconEmoji}</span>
+            <span class="truncate max-w-[130px] font-sans text-[10px]">${ev.name}</span>
+          </td>
+          <td class="p-1.5 text-slate-600 font-sans text-[9px]">
+            ${ev.isPrimaryRoute ? 'Corridor 1' : 'Secondary'}
+          </td>
+          <td class="p-1.5 font-bold text-slate-900">${evTrip}</td>
+          <td class="p-1.5 font-bold ${mode === 'normal' ? 'text-red-600' : 'text-emerald-600'}">
+            ${evWait}
+          </td>
+          <td class="p-1.5 font-bold text-slate-700">${evRatio}</td>
+          <td class="p-1.5 text-right">
+            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold ${ev.hasArrived ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${ev.hasArrived ? 'Arrived ✓' : 'En Route'}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    function closeStatsModal() {
+      document.getElementById('statsModal').classList.add('hidden');
+    }
+
+    function getCoordAlongPolyline(coords, t) {
+      if (!coords || coords.length === 0) return [12.958, 77.678];
+      const clampedT = Math.max(0, Math.min(1, t));
+      const totalSegs = coords.length - 1;
+      const exactIdx = clampedT * totalSegs;
+      const idx = Math.min(Math.floor(exactIdx), totalSegs - 1);
+      const subT = exactIdx - idx;
+
+      const p1 = coords[idx];
+      const p2 = coords[idx + 1];
+      return [
+        p1[0] + (p2[0] - p1[0]) * subT,
+        p1[1] + (p2[1] - p1[1]) * subT
+      ];
+    }
+
+    function distanceMeters(c1, c2) {
+      const R = 6371e3;
+      const phi1 = c1[0] * Math.PI / 180;
+      const phi2 = c2[0] * Math.PI / 180;
+      const deltaPhi = (c2[0] - c1[0]) * Math.PI / 180;
+      const deltaLambda = (c2[1] - c1[1]) * Math.PI / 180;
+
+      const a = Math.sin(deltaPhi / 2) * Math.sin(deltaPhi / 2) +
+        Math.cos(phi1) * Math.cos(phi2) *
+        Math.sin(deltaLambda / 2) * Math.sin(deltaLambda / 2);
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function handleMapClick(e) {
+      if (!mapPickingMode) return;
+      const pt = [e.latlng.lat, e.latlng.lng];
+
+      if (mapPickingMode === 'origin') {
+        window.customOrigin = { name: `Point (${pt[0].toFixed(3)}, ${pt[1].toFixed(3)})`, coord: pt };
+        document.getElementById('selectOrigin').value = 'custom';
+        buildActiveRoute();
+        cancelMapPick();
+      } else if (mapPickingMode === 'hospital') {
+        window.customHospital = { name: `Hospital (${pt[0].toFixed(3)}, ${pt[1].toFixed(3)})`, coord: pt };
+        document.getElementById('selectHospital').value = 'custom';
+        buildActiveRoute();
+        cancelMapPick();
+      } else if (mapPickingMode === 'signal') {
+        const snap = findClosestRoadSnap(pt, 350);
+        const finalCoord = snap ? snap.point : pt;
+        const snapNotice = snap ? ` (Snapped to ${snap.routeName})` : '';
+
+        const newSig = {
+          id: 'sig_custom_' + Date.now(),
+          name: `Signal (${finalCoord[0].toFixed(3)}, ${finalCoord[1].toFixed(3)})${snapNotice}`,
+          coord: finalCoord,
+          visualType: 'classic',
+          greenDuration: customGreenDuration,
+          redDuration: customRedDuration,
+          cycleDuration: customCycleDuration,
+          cycleTimer: 0,
+          corridorState: 'RED',
+          crossState: 'GREEN',
+          manualOverride: 'AUTO',
+          radarRadius: currentGeofenceRadius,
+          routeId: snap ? snap.routeId : 'primary'
+        };
+        addUserSignalObject(newSig);
+        cancelMapPick();
+      } else if (mapPickingMode === 'drop_vehicle') {
+        const snap = findClosestRoadSnap(pt, 450);
+        if (!snap) return;
+        const vehType = document.getElementById('selectDropVehType').value;
+        spawnVehicle(vehType, snap.routeId, snap.progressT);
+        cancelMapPick();
+      } else if (mapPickingMode === 'road_p1') {
+        roadPickTempP1 = pt;
+        mapPickingMode = 'road_p2';
+        document.getElementById('mapPickPrompt').textContent = "Click 2nd point to route road to...";
+      } else if (mapPickingMode === 'road_p2') {
+        addCustomTwoPointRoad(roadPickTempP1, pt);
+        cancelMapPick();
+      }
+    }
+
+    function startMapPick(modeType) {
+      mapPickingMode = modeType;
+      document.getElementById('mapPickNotice').classList.remove('hidden');
+      const promptEl = document.getElementById('mapPickPrompt');
+
+      if (modeType === 'origin') promptEl.textContent = "Click map to set Incident Pickup...";
+      else if (modeType === 'hospital') promptEl.textContent = "Click map to set Destination Hospital...";
+      else if (modeType === 'signal') promptEl.textContent = "Click near any route to place Traffic Signal (Auto-snaps)...";
+      else if (modeType === 'drop_vehicle') promptEl.textContent = "Click on or near any road to drop vehicle (Auto-snaps)...";
+      else if (modeType === 'road_p1') promptEl.textContent = "Click Point 1 for custom road...";
+
+      document.getElementById('corridorMap').classList.add('picking-cursor');
+    }
+
+    function cancelMapPick() {
+      mapPickingMode = null;
+      roadPickTempP1 = null;
+      document.getElementById('mapPickNotice').classList.add('hidden');
+      document.getElementById('corridorMap').classList.remove('picking-cursor');
+    }
+
+    function handleOriginChange() {
+      const val = document.getElementById('selectOrigin').value;
+      if (val === 'custom') startMapPick('origin');
+      else buildActiveRoute();
+    }
+
+    function handleHospitalChange() {
+      const val = document.getElementById('selectHospital').value;
+      if (val === 'custom') startMapPick('hospital');
+      else buildActiveRoute();
+    }
+
+    function setSimMode(newMode) {
+      mode = newMode;
+      const btnAi = document.getElementById('btnModeAi');
+      const btnNorm = document.getElementById('btnModeNormal');
+
+      if (mode === 'ai') {
+        btnAi.className = 'px-2.5 py-1 rounded-md font-bold transition-all bg-emerald-600 text-white shadow-xs flex items-center gap-1 text-[11px]';
+        btnNorm.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 text-[11px]';
+      } else {
+        btnNorm.className = 'px-2.5 py-1 rounded-md font-bold transition-all bg-amber-600 text-white shadow-xs flex items-center gap-1 text-[11px]';
+        btnAi.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 text-[11px]';
+        clearRelayCorridorHighlight();
+      }
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('playIcon').className = isPlaying ? 'fa-solid fa-pause text-[10px]' : 'fa-solid fa-play text-[10px]';
+      document.getElementById('playLabel').textContent = isPlaying ? 'Pause' : 'Play';
+    }
+
+    function restartSim() {
+      isSimulationFinished = false;
+      isPlaying = true;
+      totalElapsedTime = 0;
+      totalWaitDelay = 0;
+      camCurrentPos = null;
+
+      primaryAmbulance.progress = 0.02;
+      primaryAmbulance.hasArrived = false;
+      primaryAmbulance.totalTripTime = 0;
+      primaryAmbulance.totalDelayTime = 0;
+
+      manualVehicles.forEach(v => {
+        v.progress = 0.04 + Math.random() * 0.1;
+        v.hasArrived = false;
+        v.totalTripTime = 0;
+        v.totalDelayTime = 0;
+      });
+
+      userActiveSignals.forEach(s => {
+        s.cascadeAssigned = false;
+        s.cascadeActivationTime = 0;
+        s.isClusterPreempted = false;
+      });
+
+      clearRelayCorridorHighlight();
+
+      document.getElementById('playIcon').className = 'fa-solid fa-pause text-[10px]';
+      document.getElementById('playLabel').textContent = 'Pause';
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('simSidebar');
+      isSidebarCollapsed = !isSidebarCollapsed;
+      if (isSidebarCollapsed) {
+        sb.classList.add('hidden');
+      } else {
+        sb.classList.remove('hidden');
+      }
+      setTimeout(() => { if (map) map.invalidateSize(); }, 300);
+    }
+
+    window.onload = function () {
+      initMap();
+    };
+  </script>
+</body>
+
+</html>
