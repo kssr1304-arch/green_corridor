@@ -513,9 +513,14 @@
     let audioContext = null;
     let isDrawerExpanded = false;
 
-    // Cache to eliminate map flicker on repeated packet arrivals
+    // Cache, AbortController & 3-Second Settle Engine
     let lastPlottedCoordKey = '';
-    let mapRouteDebounceTimer = null;
+    let pendingCandidateKey = '';
+    let routeSettleTimer = null;
+    let settleCountdownInterval = null;
+    let activeRouteAbortController = null;
+    let lastRouteCommitTimestamp = 0;
+    const ROUTE_SETTLE_MS = 3000;
     let lastChimeTimestamp = 0;
 
     // Inter-Dashboard Live Synchronization
@@ -593,71 +598,122 @@
       }).addTo(rxMiniMap);
     }
 
-    // Flicker-Free Map Trajectory Render (Debounced & Cached)
-    async function updateReceiverMapPath(locText, destText) {
-      let orig = BENGALURU_COORDS.marathahalli;
-      let dest = BENGALURU_COORDS.manipal_domlur;
-
-      const l = (locText || '').toLowerCase();
-      const d = (destText || '').toLowerCase();
-
-      for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
-        if (l.includes(k) || l.includes(k.split('_')[0])) { orig = coord; break; }
+    function parseCoordPair(str) {
+      if (!str) return null;
+      const parts = str.split(',').map(s => parseFloat(s.trim()));
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        if (parts[0] >= -90 && parts[0] <= 90 && parts[1] >= -180 && parts[1] <= 180) {
+          return [parts[0], parts[1]];
+        }
       }
-      for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
-        if (d.includes(k) || d.includes(k.split('_')[0])) { dest = coord; break; }
+      return null;
+    }
+
+    // 3-Second Settle & Commit Route Trajectory Render
+    function updateReceiverMapPath(locText, destText, originCoordsStr, destCoordsStr) {
+      let orig = parseCoordPair(originCoordsStr);
+      let dest = parseCoordPair(destCoordsStr);
+
+      // Fallback to local landmark lookup only if decimal coords were not transmitted
+      if (!orig) {
+        orig = BENGALURU_COORDS.marathahalli;
+        const l = (locText || '').toLowerCase();
+        for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
+          if (l.includes(k) || l.includes(k.split('_')[0])) { orig = coord; break; }
+        }
+      }
+      if (!dest) {
+        dest = BENGALURU_COORDS.manipal_domlur;
+        const d = (destText || '').toLowerCase();
+        for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
+          if (d.includes(k) || d.includes(k.split('_')[0])) { dest = coord; break; }
+        }
       }
 
-      const coordKey = `${orig[0]},${orig[1]}->${dest[0]},${dest[1]}`;
+      const coordKey = `${orig[0].toFixed(4)},${orig[1].toFixed(4)}->${dest[0].toFixed(4)},${dest[1].toFixed(4)}`;
+
+      // 1. If identical to currently rendered route, ignore
       if (coordKey === lastPlottedCoordKey) {
         return;
       }
 
-      clearTimeout(mapRouteDebounceTimer);
-      mapRouteDebounceTimer = setTimeout(async () => {
-        try {
-          const url = `https://router.project-osrm.org/route/v1/driving/${orig[1]},${orig[0]};${dest[1]},${dest[0]}?overview=full&geometries=geojson`;
-          const res = await fetch(url);
-          const data = await res.json();
+      // 2. Place endpoint markers immediately for instantaneous visual feedback
+      const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+      if (!rxVehicleMarker) {
+        rxVehicleMarker = L.circleMarker(orig, { radius: 5, color: themeAccent, fillColor: themeAccent, fillOpacity: 1 }).addTo(rxMiniMap);
+      } else {
+        rxVehicleMarker.setLatLng(orig);
+      }
+      if (!rxHospitalMarker) {
+        rxHospitalMarker = L.circleMarker(dest, { radius: 6, color: '#ef4444', fillColor: '#ef4444', fillOpacity: 1 }).addTo(rxMiniMap);
+      } else {
+        rxHospitalMarker.setLatLng(dest);
+      }
 
-          if (data.routes && data.routes[0]) {
-            const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-            const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+      // 3. If the candidate route changed during the 3-second settle window, restart the 3s clock
+      if (coordKey !== pendingCandidateKey) {
+        pendingCandidateKey = coordKey;
+        clearTimeout(routeSettleTimer);
+        clearInterval(settleCountdownInterval);
 
-            if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
-            if (rxVehicleMarker) rxMiniMap.removeLayer(rxVehicleMarker);
-            if (rxHospitalMarker) rxMiniMap.removeLayer(rxHospitalMarker);
+        let secondsRemaining = 3;
+        const mapStatusEl = document.getElementById('rxMapStatus');
+        if (mapStatusEl) mapStatusEl.textContent = `SETTLING ${secondsRemaining}s`;
 
-            rxRoutePolyline = L.polyline(coords, {
-              color: themeAccent,
-              weight: 4,
-              opacity: 0.9,
-              lineCap: 'round',
-              lineJoin: 'round'
-            }).addTo(rxMiniMap);
-
-            rxVehicleMarker = L.circleMarker(orig, {
-              radius: 5,
-              color: themeAccent,
-              fillColor: themeAccent,
-              fillOpacity: 1
-            }).addTo(rxMiniMap);
-
-            rxHospitalMarker = L.circleMarker(dest, {
-              radius: 6,
-              color: '#ef4444',
-              fillColor: '#ef4444',
-              fillOpacity: 1
-            }).addTo(rxMiniMap);
-
-            lastPlottedCoordKey = coordKey;
-            rxMiniMap.fitBounds(rxRoutePolyline.getBounds(), { padding: [20, 20], maxZoom: 14 });
-            document.getElementById('rxMapStatus').textContent = 'ROUTE ACTIVE';
+        settleCountdownInterval = setInterval(() => {
+          secondsRemaining--;
+          if (secondsRemaining > 0 && mapStatusEl) {
+            mapStatusEl.textContent = `SETTLING ${secondsRemaining}s`;
+          } else {
+            clearInterval(settleCountdownInterval);
           }
-        } catch (e) {
-          document.getElementById('rxMapStatus').textContent = 'RADAR LINK';
+        }, 1000);
+
+        routeSettleTimer = setTimeout(() => {
+          executeRouteCommit(orig, dest, coordKey);
+        }, ROUTE_SETTLE_MS);
+      }
+    }
+
+    async function executeRouteCommit(orig, dest, coordKey) {
+      const mapStatusEl = document.getElementById('rxMapStatus');
+      if (mapStatusEl) mapStatusEl.textContent = 'ROUTING...';
+
+      // Cancel any ongoing network fetch to eliminate out-of-order responses
+      if (activeRouteAbortController) {
+        activeRouteAbortController.abort();
+      }
+      activeRouteAbortController = new AbortController();
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${orig[1]},${orig[0]};${dest[1]},${dest[0]}?overview=full&geometries=geojson`;
+        const res = await fetch(url, { signal: activeRouteAbortController.signal });
+        const data = await res.json();
+
+        if (data.routes && data.routes[0]) {
+          const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+          const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+
+          if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
+
+          rxRoutePolyline = L.polyline(coords, {
+            color: themeAccent,
+            weight: 4,
+            opacity: 0.9,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(rxMiniMap);
+
+          lastPlottedCoordKey = coordKey;
+          lastRouteCommitTimestamp = Date.now();
+          rxMiniMap.fitBounds(rxRoutePolyline.getBounds(), { padding: [20, 20], maxZoom: 14 });
+          if (mapStatusEl) mapStatusEl.textContent = 'ROUTE ACTIVE';
         }
-      }, 300);
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          if (mapStatusEl) mapStatusEl.textContent = 'RADAR LINK';
+        }
+      }
     }
 
     async function toggleRxConnection() {
@@ -828,7 +884,9 @@
       }
 
       if (data.location && data.destination) {
-        updateReceiverMapPath(data.location, data.destination);
+        const oCoords = data.origin_coords || data.originCoord || '';
+        const dCoords = data.dest_coords || data.destCoord || '';
+        updateReceiverMapPath(data.location, data.destination, oCoords, dCoords);
       }
 
       if (!isStuck) {

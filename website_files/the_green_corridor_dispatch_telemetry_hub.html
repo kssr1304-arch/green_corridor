@@ -572,6 +572,12 @@
     let isTerminalExpanded = true;
     let autoTxDebounceTimer = null;
 
+    // 3-Second Settle & AbortController Engine
+    let activeRouteAbortController = null;
+    let settleCountdownInterval = null;
+    let lastPlottedCoordKey = '';
+    const ROUTE_SETTLE_MS = 3000;
+
     // Inter-Dashboard Live Sync Channel
     const v2xChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('green_corridor_v2x') : null;
 
@@ -579,6 +585,8 @@
       return {
         location: document.getElementById('inputLocation').value.trim(),
         destination: document.getElementById('inputDestination').value.trim(),
+        origin_coords: document.getElementById('inputOriginCoords').value.trim(),
+        dest_coords: document.getElementById('inputDestCoords').value.trim(),
         scale: document.getElementById('inputScale').value.trim(),
         criticality: document.getElementById('inputCriticality').value.trim(),
         status: document.getElementById('inputStatus').value.trim(),
@@ -722,11 +730,94 @@
       }
 
       if (changed) {
+        // Move pins instantly for direct responsiveness
+        const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+        if (originMarker) originMarker.setLatLng(currentOriginCoord);
+        if (destMarker) destMarker.setLatLng(currentDestCoord);
+
+        // Broadcast current coordinates immediately across tabs & USB
+        broadcastLiveSync();
+
+        // Start / Reset 3-Second Route Settle Clock
         clearTimeout(routeUpdateTimer);
+        clearInterval(settleCountdownInterval);
+
+        let secondsRemaining = 3;
+        const statusEl = document.getElementById('mapStatusText');
+        if (statusEl) statusEl.textContent = `SETTLING ${secondsRemaining}s`;
+
+        settleCountdownInterval = setInterval(() => {
+          secondsRemaining--;
+          if (secondsRemaining > 0 && statusEl) {
+            statusEl.textContent = `SETTLING ${secondsRemaining}s`;
+          } else {
+            clearInterval(settleCountdownInterval);
+          }
+        }, 1000);
+
         routeUpdateTimer = setTimeout(() => {
           calculateAndDrawRoute();
+        }, ROUTE_SETTLE_MS);
+      }
+    }
+
+    async function calculateAndDrawRoute() {
+      const coordKey = `${currentOriginCoord[0].toFixed(4)},${currentOriginCoord[1].toFixed(4)}->${currentDestCoord[0].toFixed(4)},${currentDestCoord[1].toFixed(4)}`;
+      if (coordKey === lastPlottedCoordKey && routePolyline) {
+        document.getElementById('mapStatusText').textContent = 'OSRM FILED';
+        return;
+      }
+
+      document.getElementById('mapStatusText').textContent = 'ROUTING...';
+
+      // Terminate any in-flight request before launching new calculation
+      if (activeRouteAbortController) {
+        activeRouteAbortController.abort();
+      }
+      activeRouteAbortController = new AbortController();
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${currentOriginCoord[1]},${currentOriginCoord[0]};${currentDestCoord[1]},${currentDestCoord[0]}?overview=full&geometries=geojson`;
+        const res = await fetch(url, { signal: activeRouteAbortController.signal });
+        const data = await res.json();
+
+        if (data.routes && data.routes[0]) {
+          const route = data.routes[0];
+          const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+          const distKm = (route.distance / 1000).toFixed(1);
+          const etaMin = Math.round(route.duration / 60);
+
+          document.getElementById('dispOsrmDistance').textContent = `${distKm} km`;
+          document.getElementById('dispOsrmEta').textContent = `${etaMin} min`;
+          document.getElementById('dispOsrmPoints').textContent = `${coords.length} nodes`;
+
+          const currentStatusVal = document.getElementById('inputStatus').value;
+          if (!currentStatusVal.includes('STUCK')) {
+            document.getElementById('inputStatus').value = `In Transit (OSRM ${distKm}km • ETA ${etaMin}m)`;
+          }
+          document.getElementById('mapStatusText').textContent = 'OSRM FILED';
+
+          const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+
+          if (routePolyline) miniMap.removeLayer(routePolyline);
+
+          routePolyline = L.polyline(coords, {
+            color: themeAccent,
+            weight: 4,
+            opacity: 0.9,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(miniMap);
+
+          lastPlottedCoordKey = coordKey;
+          miniMap.fitBounds(routePolyline.getBounds(), { padding: [20, 20] });
           broadcastLiveSync();
-        }, 400);
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.warn("OSRM calculation fallback:", err);
+          document.getElementById('mapStatusText').textContent = 'DIRECT LINK';
+        }
       }
     }
 
