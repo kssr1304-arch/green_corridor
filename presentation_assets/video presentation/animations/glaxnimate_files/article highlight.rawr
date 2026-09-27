@@ -1,0 +1,723 @@
+{
+    "assets": {
+        "__type__": "Assets",
+        "colors": {
+            "__type__": "NamedColorList",
+            "name": "",
+            "uuid": "80fbe724-8eb4-4130-951e-0133732d4144",
+            "values": [
+            ]
+        },
+        "compositions": {
+            "__type__": "CompositionList",
+            "name": "",
+            "uuid": "445c3323-3322-47e6-9fa2-f8bd77b4d79e",
+            "values": [
+                {
+                    "__type__": "Composition",
+                    "animation": {
+                        "__type__": "AnimationContainer",
+                        "first_frame": 0,
+                        "last_frame": 31
+                    },
+                    "fps": 60,
+                    "group_color": "#00000000",
+                    "height": 1080,
+                    "locked": false,
+                    "name": "Composition",
+                    "shapes": [
+                        {
+                            "__type__": "Layer",
+                            "animation": {
+                                "__type__": "AnimationContainer",
+                                "first_frame": 0,
+                                "last_frame": 180
+                            },
+                            "auto_orient": false,
+                            "group_color": "#00000000",
+                            "locked": false,
+                            "mask": {
+                                "__type__": "MaskSettings",
+                                "inverted": false,
+                                "mask": "NoMask"
+                            },
+                            "name": "Animatic",
+                            "opacity": {
+                                "value": 1
+                            },
+                            "parent": null,
+                            "render": true,
+                            "shapes": [
+                                {
+                                    "__type__": "PreCompLayer",
+                                    "composition": "8138037f-27e4-4266-b23f-96fce6802b85",
+                                    "group_color": "#00000000",
+                                    "locked": false,
+                                    "name": "2p1 Image",
+                                    "opacity": {
+                                        "value": 1
+                                    },
+                                    "size": {
+                                        "height": 240,
+                                        "width": 778
+                                    },
+                                    "timing": {
+                                        "__type__": "StretchableTime",
+                                        "start_time": 0,
+                                        "stretch": 1
+                                    },
+                                    "transform": {
+                                        "__type__": "Transform",
+                                        "anchor_point": {
+                                            "value": {
+                                                "x": 0,
+                                                "y": 0
+                                            }
+                                        },
+                                        "position": {
+                                            "value": {
+                                                "x": 111.76222222222259,
+                                                "y": 224.30629629629635
+                                            }
+                                        },
+                                        "rotation": {
+                                            "value": 0
+                                        },
+                                        "scale": {
+                                            "value": {
+                                                "x": 2,
+                                                "y": 2
+                                            }
+                                        }
+                                    },
+                                    "uuid": "65e09b6c-d283-4b98-9b48-636cbe8de263",
+                                    "visible": true
+                                },
+                                {
+                                    "__type__": "Group",
+                                    "auto_orient": false,
+                                    "group_color": "#00000000",
+                                    "locked": false,
+                                    "name": "Top Highlight Box B",
+                                    "opacity": {
+                                        "value": 0.5
+                                    },
+                                    "shapes": [
+                                        {
+                                            "__type__": "Fill",
+                                            "color": {
+                                                "value": "#7a0000"
+                                            },
+                                            "fill_rule": "NonZero",
+                                            "group_color": "#00000000",
+                                            "locked": false,
+                                            "name": "Fill 2",
+                                            "opacity": {
+                                                "value": 1
+                                            },
+                                            "use": null,
+                                            "uuid": "b31b7dcb-3dd0-41c0-a938-2a5dad2ae3d4",
+                                            "visible": true
+                                        },
+                                        {
+                                            "__type__": "Rect",
+                                            "group_color": "#00000000",
+                                            "locked": false,
+                                            "name": "Rect 3",
+                                            "position": {
+                                                "keyframes": [
+                                                    {
+                                                        "after": {
+                                                            "x": 1,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0,
+                                                            "y": 0
+                                                        },
+                                                        "point_type": 0,
+                                                        "tan_in": {
+                                                            "x": 1210.8800564328203,
+                                                            "y": 491.2169365807407
+                                                        },
+                                                        "tan_out": {
+                                                            "x": 1210.8800564328203,
+                                                            "y": 491.2169365807407
+                                                        },
+                                                        "time": 0,
+                                                        "value": {
+                                                            "x": 1210.8800564328203,
+                                                            "y": 491.2169365807407
+                                                        }
+                                                    },
+                                                    {
+                                                        "after": {
+                                                            "x": 1,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0.33333333333333337,
+                                                            "y": 0.39130434782608703
+                                                        },
+                                                        "point_type": 0,
+                                                        "tan_in": {
+                                                            "x": 1515.7614785038165,
+                                                            "y": 491.2169365807407
+                                                        },
+                                                        "tan_out": {
+                                                            "x": 1515.7614785038165,
+                                                            "y": 491.2169365807407
+                                                        },
+                                                        "time": 23,
+                                                        "value": {
+                                                            "x": 1515.7614785038165,
+                                                            "y": 491.2169365807407
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "reversed": false,
+                                            "rounded": {
+                                                "value": 14.321075439453125
+                                            },
+                                            "size": {
+                                                "keyframes": [
+                                                    {
+                                                        "after": {
+                                                            "x": 1,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0,
+                                                            "y": 0
+                                                        },
+                                                        "time": 0,
+                                                        "value": {
+                                                            "height": 71.56999999999994,
+                                                            "width": 0
+                                                        }
+                                                    },
+                                                    {
+                                                        "after": {
+                                                            "x": 1,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0.33333333333333337,
+                                                            "y": 0.39130434782608703
+                                                        },
+                                                        "time": 23,
+                                                        "value": {
+                                                            "height": 71.56999999999994,
+                                                            "width": 609.7628441419924
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "uuid": "f5cd71b3-d2a5-41ec-bb87-f6ef833c513a",
+                                            "visible": true
+                                        }
+                                    ],
+                                    "transform": {
+                                        "__type__": "Transform",
+                                        "anchor_point": {
+                                            "value": {
+                                                "x": 680.8772148148146,
+                                                "y": 398.59810370370377
+                                            }
+                                        },
+                                        "position": {
+                                            "value": {
+                                                "x": 295.1250370370369,
+                                                "y": 399.3869629629631
+                                            }
+                                        },
+                                        "rotation": {
+                                            "value": 0
+                                        },
+                                        "scale": {
+                                            "value": {
+                                                "x": 1,
+                                                "y": 1
+                                            }
+                                        }
+                                    },
+                                    "uuid": "e0d11c04-7a21-49b8-ac7b-42f6a78cccec",
+                                    "visible": true
+                                },
+                                {
+                                    "__type__": "Group",
+                                    "auto_orient": false,
+                                    "group_color": "#00000000",
+                                    "locked": false,
+                                    "name": "Bottom Highlight Box A",
+                                    "opacity": {
+                                        "value": 0.5
+                                    },
+                                    "shapes": [
+                                        {
+                                            "__type__": "Fill",
+                                            "color": {
+                                                "value": "#ff0000"
+                                            },
+                                            "fill_rule": "NonZero",
+                                            "group_color": "#00000000",
+                                            "locked": false,
+                                            "name": "Fill 1",
+                                            "opacity": {
+                                                "value": 1
+                                            },
+                                            "use": null,
+                                            "uuid": "8a94dd41-c9e8-4cd3-b921-65b462c4a457",
+                                            "visible": true
+                                        },
+                                        {
+                                            "__type__": "Rect",
+                                            "group_color": "#00000000",
+                                            "locked": false,
+                                            "name": "Rect 2",
+                                            "position": {
+                                                "keyframes": [
+                                                    {
+                                                        "after": {
+                                                            "x": 0.6666666666666666,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0.3333333333333333,
+                                                            "y": 0
+                                                        },
+                                                        "point_type": 0,
+                                                        "tan_in": {
+                                                            "x": 530.03,
+                                                            "y": 390.87
+                                                        },
+                                                        "tan_out": {
+                                                            "x": 530.03,
+                                                            "y": 390.87
+                                                        },
+                                                        "time": 3,
+                                                        "value": {
+                                                            "x": 530.03,
+                                                            "y": 390.87
+                                                        }
+                                                    },
+                                                    {
+                                                        "point_type": 0,
+                                                        "tan_in": {
+                                                            "x": 1113.1,
+                                                            "y": 390.87
+                                                        },
+                                                        "tan_out": {
+                                                            "x": 1113.1,
+                                                            "y": 390.87
+                                                        },
+                                                        "time": 31,
+                                                        "value": {
+                                                            "x": 1113.1,
+                                                            "y": 390.87
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "reversed": false,
+                                            "rounded": {
+                                                "value": 14.321075439453125
+                                            },
+                                            "size": {
+                                                "keyframes": [
+                                                    {
+                                                        "after": {
+                                                            "x": 0.6666666666666666,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0.3333333333333333,
+                                                            "y": 0
+                                                        },
+                                                        "time": 3,
+                                                        "value": {
+                                                            "height": 71.57,
+                                                            "width": 0
+                                                        }
+                                                    },
+                                                    {
+                                                        "time": 31,
+                                                        "value": {
+                                                            "height": 71.57,
+                                                            "width": 1172.135023407411
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "uuid": "2cfb1c8b-aa38-4781-b9cf-336642b0fea1",
+                                            "visible": true
+                                        }
+                                    ],
+                                    "transform": {
+                                        "__type__": "Transform",
+                                        "anchor_point": {
+                                            "value": {
+                                                "x": 680.8772148148146,
+                                                "y": 398.59810370370377
+                                            }
+                                        },
+                                        "position": {
+                                            "value": {
+                                                "x": 295.1250370370369,
+                                                "y": 399.3869629629631
+                                            }
+                                        },
+                                        "rotation": {
+                                            "value": 0
+                                        },
+                                        "scale": {
+                                            "value": {
+                                                "x": 1,
+                                                "y": 1
+                                            }
+                                        }
+                                    },
+                                    "uuid": "06c12c7f-1a18-4682-b3bc-ba48c19d29a9",
+                                    "visible": true
+                                },
+                                {
+                                    "__type__": "Group",
+                                    "auto_orient": false,
+                                    "group_color": "#00000000",
+                                    "locked": false,
+                                    "name": "Top Highlight Box A",
+                                    "opacity": {
+                                        "value": 0.5
+                                    },
+                                    "shapes": [
+                                        {
+                                            "__type__": "Fill",
+                                            "color": {
+                                                "value": "#ff0000"
+                                            },
+                                            "fill_rule": "NonZero",
+                                            "group_color": "#00000000",
+                                            "locked": false,
+                                            "name": "Fill",
+                                            "opacity": {
+                                                "value": 1
+                                            },
+                                            "use": null,
+                                            "uuid": "340785e3-1d4f-4609-b74c-c96a9726dc68",
+                                            "visible": true
+                                        },
+                                        {
+                                            "__type__": "Rect",
+                                            "group_color": "#00000000",
+                                            "locked": false,
+                                            "name": "Rect 1",
+                                            "position": {
+                                                "keyframes": [
+                                                    {
+                                                        "after": {
+                                                            "x": 0.6666666666666666,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0.3333333333333333,
+                                                            "y": 0
+                                                        },
+                                                        "point_type": 0,
+                                                        "tan_in": {
+                                                            "x": 1320.5428616296297,
+                                                            "y": 337.12513007407404
+                                                        },
+                                                        "tan_out": {
+                                                            "x": 1320.5428616296297,
+                                                            "y": 337.12513007407404
+                                                        },
+                                                        "time": 0,
+                                                        "value": {
+                                                            "x": 1320.5428616296297,
+                                                            "y": 337.12513007407404
+                                                        }
+                                                    },
+                                                    {
+                                                        "point_type": 0,
+                                                        "tan_in": {
+                                                            "x": 1641.856149368888,
+                                                            "y": 337.63
+                                                        },
+                                                        "tan_out": {
+                                                            "x": 1641.856149368888,
+                                                            "y": 337.63
+                                                        },
+                                                        "time": 15,
+                                                        "value": {
+                                                            "x": 1641.856149368888,
+                                                            "y": 337.63
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "reversed": false,
+                                            "rounded": {
+                                                "value": 14.321075439453125
+                                            },
+                                            "size": {
+                                                "keyframes": [
+                                                    {
+                                                        "after": {
+                                                            "x": 0.6666666666666666,
+                                                            "y": 1
+                                                        },
+                                                        "before": {
+                                                            "x": 0.3333333333333333,
+                                                            "y": 0
+                                                        },
+                                                        "time": 0,
+                                                        "value": {
+                                                            "height": 71.57,
+                                                            "width": 0
+                                                        }
+                                                    },
+                                                    {
+                                                        "time": 15,
+                                                        "value": {
+                                                            "height": 71.56740740740747,
+                                                            "width": 643.3693357748136
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            "uuid": "3329ad79-6545-4fe3-8b01-cae5457f975e",
+                                            "visible": true
+                                        }
+                                    ],
+                                    "transform": {
+                                        "__type__": "Transform",
+                                        "anchor_point": {
+                                            "value": {
+                                                "x": 680.8772148148146,
+                                                "y": 398.59810370370377
+                                            }
+                                        },
+                                        "position": {
+                                            "value": {
+                                                "x": 295.1250370370369,
+                                                "y": 399.3869629629631
+                                            }
+                                        },
+                                        "rotation": {
+                                            "value": 0
+                                        },
+                                        "scale": {
+                                            "value": {
+                                                "x": 1,
+                                                "y": 1
+                                            }
+                                        }
+                                    },
+                                    "uuid": "3d6922d0-0939-4ccd-8e1a-8d929a9f7567",
+                                    "visible": true
+                                }
+                            ],
+                            "transform": {
+                                "__type__": "Transform",
+                                "anchor_point": {
+                                    "value": {
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                },
+                                "position": {
+                                    "value": {
+                                        "x": 0,
+                                        "y": 0
+                                    }
+                                },
+                                "rotation": {
+                                    "value": 0
+                                },
+                                "scale": {
+                                    "value": {
+                                        "x": 1,
+                                        "y": 1
+                                    }
+                                }
+                            },
+                            "uuid": "9cb24e3d-68c1-487d-ae0f-88505f14c303",
+                            "visible": true
+                        }
+                    ],
+                    "uuid": "95a8bce3-757c-4929-8283-25d69971e987",
+                    "visible": true,
+                    "width": 1920
+                },
+                {
+                    "__type__": "Composition",
+                    "animation": {
+                        "__type__": "AnimationContainer",
+                        "first_frame": 0,
+                        "last_frame": 180
+                    },
+                    "fps": 60,
+                    "group_color": "#00000000",
+                    "height": 240,
+                    "locked": false,
+                    "name": "",
+                    "shapes": [
+                        {
+                            "__type__": "Image",
+                            "group_color": "#00000000",
+                            "image": "2ad4a895-e71c-4b51-81d7-bfa80cd28783",
+                            "locked": false,
+                            "name": "2p1",
+                            "transform": {
+                                "__type__": "Transform",
+                                "anchor_point": {
+                                    "value": {
+                                        "x": 389,
+                                        "y": 120
+                                    }
+                                },
+                                "position": {
+                                    "value": {
+                                        "x": 389,
+                                        "y": 120
+                                    }
+                                },
+                                "rotation": {
+                                    "value": 0
+                                },
+                                "scale": {
+                                    "value": {
+                                        "x": 1,
+                                        "y": 1
+                                    }
+                                }
+                            },
+                            "uuid": "35ebbae2-c1c4-4af7-b7a5-5977b51f0dc0",
+                            "visible": true
+                        }
+                    ],
+                    "uuid": "b435e36c-b983-40ef-9144-4a26f4bc077d",
+                    "visible": true,
+                    "width": 778
+                },
+                {
+                    "__type__": "Composition",
+                    "animation": {
+                        "__type__": "AnimationContainer",
+                        "first_frame": 0,
+                        "last_frame": 180
+                    },
+                    "fps": 60,
+                    "group_color": "#00000000",
+                    "height": 240,
+                    "locked": false,
+                    "name": "",
+                    "shapes": [
+                        {
+                            "__type__": "Image",
+                            "group_color": "#00000000",
+                            "image": "0ceca7bb-494a-4f6b-9b71-16d3f3bcecd5",
+                            "locked": false,
+                            "name": "2p1",
+                            "transform": {
+                                "__type__": "Transform",
+                                "anchor_point": {
+                                    "value": {
+                                        "x": 389,
+                                        "y": 120
+                                    }
+                                },
+                                "position": {
+                                    "value": {
+                                        "x": 389,
+                                        "y": 120
+                                    }
+                                },
+                                "rotation": {
+                                    "value": 0
+                                },
+                                "scale": {
+                                    "value": {
+                                        "x": 1,
+                                        "y": 1
+                                    }
+                                }
+                            },
+                            "uuid": "a69a38fc-ff20-4df0-8218-07ffe683191c",
+                            "visible": true
+                        }
+                    ],
+                    "uuid": "8138037f-27e4-4266-b23f-96fce6802b85",
+                    "visible": true,
+                    "width": 778
+                }
+            ]
+        },
+        "fonts": {
+            "__type__": "FontList",
+            "name": "",
+            "uuid": "0db81456-48b6-46fd-ae79-955660567c46",
+            "values": [
+            ]
+        },
+        "gradient_colors": {
+            "__type__": "GradientColorsList",
+            "name": "",
+            "uuid": "4af68df5-5ed6-4b69-9b6b-6475d7111986",
+            "values": [
+            ]
+        },
+        "gradients": {
+            "__type__": "GradientList",
+            "name": "",
+            "uuid": "8b1d7f65-6452-4d57-bcc9-307a26871e26",
+            "values": [
+            ]
+        },
+        "images": {
+            "__type__": "BitmapList",
+            "name": "",
+            "uuid": "58ffd165-bd15-484a-a448-cba7e6a9d965",
+            "values": [
+                {
+                    "__type__": "Bitmap",
+                    "data": "",
+                    "filename": "/home/aryan/aryans_stuf/projects/Green Corridor Project/presentation_assets/video presentation/news articles/2p1.png",
+                    "format": "png",
+                    "height": 240,
+                    "name": "",
+                    "url": "",
+                    "uuid": "2ad4a895-e71c-4b51-81d7-bfa80cd28783",
+                    "width": 778
+                },
+                {
+                    "__type__": "Bitmap",
+                    "data": "",
+                    "filename": "/home/aryan/aryans_stuf/projects/Green Corridor Project/presentation_assets/video presentation/news articles/2p1.png",
+                    "format": "png",
+                    "height": 240,
+                    "name": "",
+                    "url": "",
+                    "uuid": "0ceca7bb-494a-4f6b-9b71-16d3f3bcecd5",
+                    "width": 778
+                }
+            ]
+        },
+        "name": "",
+        "uuid": "1409636f-15fe-4c95-aa4e-fa0e5af9ba47"
+    },
+    "format": {
+        "format_version": 8,
+        "generator": "Glaxnimate",
+        "generator_version": "0.6.0+-git-"
+    },
+    "info": {
+        "author": "",
+        "description": "",
+        "keywords": [
+        ]
+    },
+    "metadata": {
+    }
+}

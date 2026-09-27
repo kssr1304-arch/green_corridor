@@ -1,0 +1,49 @@
+<svg height="1080" inkscape:export-xdpi="96" inkscape:export-ydpi="96" style="fill:none;stroke:none;" version="1.1" viewBox="0 0 1920 1080" width="1920" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:osb="http://www.openswatchbook.org/uri/2009/osb" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Composition</title>
+    <defs>
+        <clipPath clipPathUnits="userSpaceOnUse" id="clip_PreCompLayer_65e09b6cd2834b989b48636cbe8de263">
+            <rect height="240" width="778" x="0" y="0"/>
+        </clipPath>
+    </defs>
+    <sodipodi:namedview bordercolor="#666666" borderlayer="true" inkscape:document-units="px" inkscape:pagecheckerboard="true" pagecolor="#ffffff"/>
+    <metadata>
+        <rdf:RDF>
+            <cc:Work>
+                <dc:format>image/svg+xml</dc:format>
+                <dc:type rdf:resource="http://purl.org/dc/dcmitype/MovingImage"/>
+                <dc:title>Composition</dc:title>
+            </cc:Work>
+        </rdf:RDF>
+    </metadata>
+    <g id="Composition_95a8bce3757c4929828325d69971e987" inkscape:groupmode="layer" inkscape:label="Composition">
+        <g id="Layer_9cb24e3d68c1487dae0f88505f14c303" inkscape:groupmode="layer" inkscape:label="Animatic" opacity="1" transform="matrix(1, 0, 0, 1, 0, 0)">
+            <g id="PreCompLayer_65e09b6cd2834b989b48636cbe8de263" inkscape:groupmode="layer" inkscape:label="2p1 Image" opacity="1" transform="matrix(2, 0, 0, 2, 111.762, 224.306)">
+                <image height="240" transform="matrix(1, 0, 0, 1, 0, 0)" width="778" x="0" xlink:href="file:///home/aryan/aryans_stuf/projects/Green Corridor Project/presentation_assets/video presentation/news articles/2p1.png" y="0"/>
+            </g>
+            <g fill="#7a0000" fill-opacity="1" id="Fill_b31b7dcb3dd041c0a9382a5dad2ae3d4" inkscape:label="Top Highlight Box B" opacity="0.5" transform="matrix(1, 0, 0, 1, -385.752, 0.788859)">
+                <rect height="71.57" ry="14.321075439453125" style="stroke:none;" width="0" x="1210.88" y="455.432">
+                    <animate attributeName="x" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.000000 0.000000 1.000000 1.000000; 0.333333 0.391304 1.000000 1.000000" keyTimes="0.000000; 0.741935; 1" repeatCount="indefinite" values="1210.88; 1210.88; 1210.88"/>
+                    <animate attributeName="y" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.000000 0.000000 1.000000 1.000000; 0.333333 0.391304 1.000000 1.000000" keyTimes="0.000000; 0.741935; 1" repeatCount="indefinite" values="455.432; 455.432; 455.432"/>
+                    <animate attributeName="width" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.000000 0.000000 1.000000 1.000000; 0.333333 0.391304 1.000000 1.000000" keyTimes="0.000000; 0.741935; 1" repeatCount="indefinite" values="0; 609.763; 609.763"/>
+                    <animate attributeName="height" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.000000 0.000000 1.000000 1.000000; 0.333333 0.391304 1.000000 1.000000" keyTimes="0.000000; 0.741935; 1" repeatCount="indefinite" values="71.57; 71.57; 71.57"/>
+                </rect>
+            </g>
+            <g fill="#ff0000" fill-opacity="1" id="Fill_8a94dd41c9e84cd3b92165b462c4a457" inkscape:label="Bottom Highlight Box A" opacity="0.5" transform="matrix(1, 0, 0, 1, -385.752, 0.788859)">
+                <rect height="71.57" ry="14.321075439453125" style="stroke:none;" width="0" x="530.03" y="355.085">
+                    <animate attributeName="x" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0 0 1 1; 0.333333 0.000000 0.666667 1.000000" keyTimes="0; 0.096774; 1.000000" repeatCount="indefinite" values="530.03; 530.03; 527.032"/>
+                    <animate attributeName="y" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0 0 1 1; 0.333333 0.000000 0.666667 1.000000" keyTimes="0; 0.096774; 1.000000" repeatCount="indefinite" values="355.085; 355.085; 355.085"/>
+                    <animate attributeName="width" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0 0 1 1; 0.333333 0.000000 0.666667 1.000000" keyTimes="0; 0.096774; 1.000000" repeatCount="indefinite" values="0; 0; 1172.14"/>
+                    <animate attributeName="height" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0 0 1 1; 0.333333 0.000000 0.666667 1.000000" keyTimes="0; 0.096774; 1.000000" repeatCount="indefinite" values="71.57; 71.57; 71.57"/>
+                </rect>
+            </g>
+            <g fill="#ff0000" fill-opacity="1" id="Fill_340785e31d4f4609b74cc96a9726dc68" inkscape:label="Top Highlight Box A" opacity="0.5" transform="matrix(1, 0, 0, 1, -385.752, 0.788859)">
+                <rect height="71.57" ry="14.321075439453125" style="stroke:none;" width="0" x="1320.54" y="301.34">
+                    <animate attributeName="x" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.333333 0.000000 0.666667 1.000000; 0.000000 0.000000 1.000000 1.000000" keyTimes="0.000000; 0.483871; 1" repeatCount="indefinite" values="1320.54; 1320.17; 1320.17"/>
+                    <animate attributeName="y" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.333333 0.000000 0.666667 1.000000; 0.000000 0.000000 1.000000 1.000000" keyTimes="0.000000; 0.483871; 1" repeatCount="indefinite" values="301.34; 301.846; 301.846"/>
+                    <animate attributeName="width" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.333333 0.000000 0.666667 1.000000; 0.000000 0.000000 1.000000 1.000000" keyTimes="0.000000; 0.483871; 1" repeatCount="indefinite" values="0; 643.369; 643.369"/>
+                    <animate attributeName="height" begin="0.000000" calcMode="spline" dur="0.516667" keySplines="0.333333 0.000000 0.666667 1.000000; 0.000000 0.000000 1.000000 1.000000" keyTimes="0.000000; 0.483871; 1" repeatCount="indefinite" values="71.57; 71.5674; 71.5674"/>
+                </rect>
+            </g>
+        </g>
+    </g>
+</svg>
