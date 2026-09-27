@@ -24,13 +24,15 @@
 RF24 radio(NRF_CE_PIN, NRF_CSN_PIN);
 const uint8_t rfPipe[5] = {'G', 'C', 'O', 'R', '1'};
 
+// Compact 32-byte framed RF packet structure
 struct FramedRfPacket {
-  uint8_t field_id;      // 1=Loc, 2=Dest, 3=Scale, 4=Crit, 5=Status, 6=SOS, 7=Coords
+  uint8_t field_id;      // 1=Loc, 2=Dest, 3=Scale, 4=Crit, 5=Status, 6=SOS, 7=OriginCoords, 8=DestCoords
   uint8_t is_emergency;  // 1 = Emergency Active, 2 = Stuck Alert, 0 = Normal
   uint16_t packet_seq;
   char text_payload[28];
 };
 
+// Telemetry state cache
 String ambLocation    = "Marathahalli Multiplex, Bengaluru";
 String ambDestination = "Manipal Hospital, Old Airport Rd";
 String ambScale       = "Scale 4 (Code Red Priority)";
@@ -39,6 +41,7 @@ String ambStatus      = "In Transit - Approaching Corridor Wave";
 String ambSos         = "EMERGENCY SOS ACTIVE";
 bool isStuck          = false;
 
+// Coordinates cache for OSM Trajectory
 float originLat = 12.9562;
 float originLng = 77.7011;
 float destLat   = 12.9582;
@@ -47,21 +50,28 @@ float destLng   = 77.6485;
 uint16_t seqCounter = 0;
 String serialRxBuffer = "";
 unsigned long lastBeaconTime = 0;
-const unsigned long BEACON_INTERVAL_MS = 250;
+const unsigned long BEACON_INTERVAL_MS = 250; // Continuous ~4Hz beacon
 bool radioOnline = false;
 
-void parseCoordinateString(const String& str, float& lat, float& lng) {
+// Robust parsing of manual decimal coordinate inputs (handles spaces and arbitrary decimal places)
+void parseCoordinateString(String str, float& lat, float& lng) {
+  str.trim();
   int comma = str.indexOf(',');
   if (comma > 0) {
-    float parsedLat = str.substring(0, comma).toFloat();
-    float parsedLng = str.substring(comma + 1).toFloat();
-    if (parsedLat != 0.0f && parsedLng != 0.0f) {
-      lat = parsedLat;
-      lng = parsedLng;
+    String sLat = str.substring(0, comma);
+    String sLng = str.substring(comma + 1);
+    sLat.trim();
+    sLng.trim();
+    float pLat = sLat.toFloat();
+    float pLng = sLng.toFloat();
+    if (pLat >= -90.0f && pLat <= 90.0f && pLng >= -180.0f && pLng <= 180.0f && (pLat != 0.0f || pLng != 0.0f)) {
+      lat = pLat;
+      lng = pLng;
     }
   }
 }
 
+// Resolve known landmark coordinates for OSM trajectory fallback
 void resolveCoordinates(const String& loc, const String& dest) {
   String l = loc;  l.toLowerCase();
   String d = dest; d.toLowerCase();
@@ -114,6 +124,7 @@ void broadcastAllRfFields() {
   seqCounter++;
   digitalWrite(STATUS_LED_PIN, HIGH);
 
+  // Broadcast text fields
   sendRfFrame(1, ambLocation);
   sendRfFrame(2, ambDestination);
   sendRfFrame(3, ambScale);
@@ -121,10 +132,12 @@ void broadcastAllRfFields() {
   sendRfFrame(5, ambStatus);
   sendRfFrame(6, ambSos);
 
-  // Field 7: Formatted OSM Coordinates
-  char coordsBuf[28];
-  snprintf(coordsBuf, sizeof(coordsBuf), "%.4f,%.4f;%.4f,%.4f", originLat, originLng, destLat, destLng);
-  sendRfFrame(7, String(coordsBuf));
+  // Transmit origin and destination coordinates in dedicated fields (eliminates truncation)
+  char oBuf[28], dBuf[28];
+  snprintf(oBuf, sizeof(oBuf), "%.5f,%.5f", originLat, originLng);
+  snprintf(dBuf, sizeof(dBuf), "%.5f,%.5f", destLat, destLng);
+  sendRfFrame(7, String(oBuf)); // Field 7: Origin GPS Coordinates
+  sendRfFrame(8, String(dBuf)); // Field 8: Destination ER Coordinates
 
   digitalWrite(STATUS_LED_PIN, LOW);
 }
@@ -166,6 +179,7 @@ void setup() {
 }
 
 void loop() {
+  // Read incoming JSON string from Laptop 1 via USB Serial
   while (Serial.available() > 0) {
     char c = Serial.read();
     if (c == '\n' || c == '\r') {
@@ -189,6 +203,7 @@ void loop() {
         if (st.length() > 0)   ambStatus = st;
         if (so.length() > 0)   ambSos = so;
 
+        // Prioritize manual decimal coordinate inputs
         if (oCoords.length() > 0) {
           parseCoordinateString(oCoords, originLat, originLng);
         } else {
@@ -201,7 +216,7 @@ void loop() {
 
         isStuck = (json.indexOf("\"is_stuck\":true") >= 0) || (st.indexOf("STUCK") >= 0);
 
-        Serial.printf("[TX-ACK] #%u | %s -> %s | Origin: %.4f,%.4f | Dest: %.4f,%.4f\n",
+        Serial.printf("[TX-ACK] #%u | %s -> %s | Origin: %.5f,%.5f | Dest: %.5f,%.5f\n",
                       seqCounter + 1, ambLocation.c_str(), ambDestination.c_str(),
                       originLat, originLng, destLat, destLng);
 
@@ -212,6 +227,7 @@ void loop() {
     }
   }
 
+  // Periodic heartbeat broadcast over nRF24
   unsigned long now = millis();
   if (now - lastBeaconTime >= BEACON_INTERVAL_MS) {
     lastBeaconTime = now;

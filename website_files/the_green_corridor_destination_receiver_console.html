@@ -529,7 +529,6 @@
 
     let rxMiniMap = null;
     let rxRoutePolyline = null;
-    let rxPreviewLine = null;
     let rxVehicleMarker = null;
     let rxHospitalMarker = null;
 
@@ -640,14 +639,14 @@
       if (Array.isArray(input) && input.length === 2) {
         const lat = parseFloat(input[0]);
         const lng = parseFloat(input[1]);
-        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 && (lat !== 0 || lng !== 0)) {
           return [lat, lng];
         }
       }
       if (typeof input === 'object' && input.lat !== undefined && input.lng !== undefined) {
         const lat = parseFloat(input.lat);
         const lng = parseFloat(input.lng);
-        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+        if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 && (lat !== 0 || lng !== 0)) {
           return [lat, lng];
         }
       }
@@ -655,7 +654,8 @@
       const str = input.trim();
       const parts = str.split(',').map(s => parseFloat(s.trim()));
       if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
-        if (parts[0] >= -90 && parts[0] <= 90 && parts[1] >= -180 && parts[1] <= 180) {
+        // Guard against truncated longitudes (e.g., exactly 77.0 when input was 77.6485)
+        if (parts[0] >= -90 && parts[0] <= 90 && parts[1] >= -180 && parts[1] <= 180 && (parts[0] !== 0 || parts[1] !== 0)) {
           return [parts[0], parts[1]];
         }
       }
@@ -706,10 +706,15 @@
     async function updateReceiverMapPath(locText, destText, originCoordsStr, destCoordsStr) {
       if (!rxMiniMap) initRxMiniMap();
 
-      let orig = parseCoordPair(originCoordsStr) || lookupBengaluruCoord(locText);
-      let dest = parseCoordPair(destCoordsStr) || lookupBengaluruCoord(destText);
+      // Prioritize explicit decimal coordinates sent from the transmitter
+      let orig = parseCoordPair(originCoordsStr);
+      let dest = parseCoordPair(destCoordsStr);
 
-      // If either location is a new place not in offline database, resolve online asynchronously
+      // Only fallback to text lookup if no manual coordinates were transmitted
+      if (!orig) orig = lookupBengaluruCoord(locText);
+      if (!dest) dest = lookupBengaluruCoord(destText);
+
+      // If either location is still unresolved, perform an online search
       if (!orig && locText) {
         orig = await geocodePlaceOnline(locText);
       }
@@ -725,7 +730,7 @@
 
       const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
 
-      // 0ms instant marker snapping
+      // Snap origin and hospital markers immediately
       if (!rxVehicleMarker) {
         rxVehicleMarker = L.circleMarker(orig, { radius: 6, color: themeAccent, fillColor: themeAccent, fillOpacity: 1 }).addTo(rxMiniMap);
       } else {
@@ -748,22 +753,14 @@
 
       const coordKey = `${orig[0].toFixed(4)},${orig[1].toFixed(4)}->${dest[0].toFixed(4)},${dest[1].toFixed(4)}`;
 
-      // Immediate visual connection line (0ms feedback)
-      if (!rxPreviewLine) {
-        rxPreviewLine = L.polyline([orig, dest], { color: themeAccent, weight: 2, dashArray: '4, 4', opacity: 0.5 }).addTo(rxMiniMap);
-      } else {
-        rxPreviewLine.setLatLngs([orig, dest]);
-        rxPreviewLine.setStyle({ color: themeAccent });
-      }
-
-      // If already plotted, no need to query OSRM again
+      // If route is already plotted for these exact points, skip re-querying
       if (coordKey === lastPlottedCoordKey && rxRoutePolyline) {
         const mapStatusEl = document.getElementById('rxMapStatus');
         if (mapStatusEl) mapStatusEl.textContent = 'ROUTE ACTIVE';
         return;
       }
 
-      // Clean, unblocked debounce to fetch turn-by-turn road trajectory
+      // Clean unblocked debounce to fetch turn-by-turn road trajectory
       clearTimeout(routeDebounceTimer);
       const mapStatusEl = document.getElementById('rxMapStatus');
       if (mapStatusEl) mapStatusEl.textContent = 'ROUTING...';
@@ -787,7 +784,6 @@
           const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
           const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
 
-          if (rxPreviewLine) { rxMiniMap.removeLayer(rxPreviewLine); rxPreviewLine = null; }
           if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
 
           rxRoutePolyline = L.polyline(coords, {
@@ -818,11 +814,11 @@
 
       if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
 
+      // Clean solid connection without any dotted lines
       rxRoutePolyline = L.polyline([orig, dest], {
         color: themeAccent,
         weight: 3,
-        dashArray: '6, 6',
-        opacity: 0.8
+        opacity: 0.85
       }).addTo(rxMiniMap);
 
       lastPlottedCoordKey = coordKey;
@@ -952,8 +948,8 @@
 
       if (!oCoords && data.coords && typeof data.coords === 'string' && data.coords.includes(';')) {
         const parts = data.coords.split(';');
-        oCoords = parts[0];
-        dCoords = parts[1];
+        oCoords = parts[0].trim();
+        dCoords = parts[1].trim();
       }
 
       const sosEl = document.getElementById('dispSos');
