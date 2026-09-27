@@ -3,21 +3,19 @@
  * Project: THE GREEN CORRIDOR — Physical Signal, OLED, Buzzer & Gateway (ESP32 #2)
  * Target Hardware: ESP32 Dev Module + nRF24L01 + 0.96" SSD1306 OLED + Buzzer
  *
- * Conflict-Free Pinout:
- *   - OLED SCL   -> GPIO 22 (Hardware I2C0 Clock)
- *   - OLED SDA   -> GPIO 21 (Hardware I2C0 Data)
- *   - OLED VCC   -> 3.3V (or 5V)
+ * Conflict-Free Pinout ("D" Labels):
+ *   - OLED SCL   -> D22 (Hardware I2C0 Clock)
+ *   - OLED SDA   -> D21 (Hardware I2C0 Data)
+ *   - OLED VCC   -> 3.3V or VIN
  *   - OLED GND   -> GND
- *
- *   - nRF24 CE   -> GPIO 4
- *   - nRF24 CSN  -> GPIO 5
- *   - nRF24 SCK  -> GPIO 18 (Hardware VSPI)
- *   - nRF24 MISO -> GPIO 19 (Hardware VSPI)
- *   - nRF24 MOSI -> GPIO 23 (Hardware VSPI)
- *   - nRF24 VCC  -> 3.3V (If raw module) OR 5V/VIN (If using black socket adapter)
+ *   - nRF24 CE   -> D4
+ *   - nRF24 CSN  -> D5
+ *   - nRF24 SCK  -> D18 (Hardware VSPI)
+ *   - nRF24 MISO -> D19 (Hardware VSPI)
+ *   - nRF24 MOSI -> D23 (Hardware VSPI)
+ *   - nRF24 VCC  -> VIN (5V) if black adapter board, or 3.3V (+10uF cap) if bare
  *   - nRF24 GND  -> GND
- *
- *   - Buzzer (+) -> GPIO 25 (Clean general output pin, zero strapping issues)
+ *   - Buzzer (+) -> D25
  *   - Buzzer (-) -> GND
  * ==================================================================================
  */
@@ -44,17 +42,18 @@ RF24 radio(NRF_CE_PIN, NRF_CSN_PIN);
 const uint8_t rfPipe[5] = {'G', 'C', 'O', 'R', '1'};
 
 // Wi-Fi Hotspot Credentials
-const char* wifiSSID = "Excitel_SIVAJAY_2.4Ghz";
-const char* wifiPass = "Good4$all"; // Set to your phone hotspot password
+const char* wifiSSID = "Prasanth's Pixel";
+const char* wifiPass = "12345678";
 
 WiFiUDP udp;
 const unsigned int UDP_BROADCAST_PORT = 8888;
 
 struct FramedRfPacket {
-  uint8_t field_id;      // 1=Loc, 2=Dest, 3=Scale, 4=Crit, 5=Status, 6=SOS, 7=Coords
+  uint8_t field_id;      // 1=Loc, 2=Dest, 3=Scale, 4=Crit, 5=Status, 6=SOS, 7=OriginCoords, 8=DestCoords
+  uint8_t chunk_idx;     // 0 or 1
   uint8_t is_emergency;  // 1 = Emergency Active, 2 = Stuck Alert, 0 = Normal
   uint16_t packet_seq;
-  char text_payload[28];
+  char text_payload[26];
 };
 
 enum SignalState {
@@ -70,34 +69,31 @@ bool isStuckAlert    = false;
 bool radioOnline     = false;
 bool oledReady       = false;
 
-String ambLocation    = "Awaiting Ambulance...";
-String ambDestination = "Manipal Hospital, Old Airport Rd";
-String ambScale       = "Scale 4 (Code Red Priority)";
-String ambCriticality = "Critical - Severe Trauma / Cardiac";
-String ambStatus      = "In Transit";
-String ambSos         = "STANDBY";
-String osmCoordsStr   = "12.9562,77.7011;12.9582,77.6485";
+String ambLocation     = "Awaiting Ambulance...";
+String ambDestination  = "Manipal Hospital, Old Airport Rd";
+String ambOriginCoords = "12.9562, 77.7011";
+String ambDestCoords   = "12.9582, 77.6485";
+String ambScale        = "Scale 4 (Code Red Priority)";
+String ambCriticality  = "Critical - Severe Trauma / Cardiac";
+String ambStatus       = "In Transit";
+String ambSos          = "STANDBY";
 
 uint16_t lastPacketSeq = 0;
 unsigned long lastPacketRecvTime = 0;
-const unsigned long TIMEOUT_MS = 2200; // Auto-restore to RED when vehicle departs tabletop
+const unsigned long TIMEOUT_MS = 2200;
 
-// Normal traffic light cycle timer when idle
 unsigned long lastCycleTick = 0;
-uint8_t normalCycleIndex = 0; // 0=RED, 1=YELLOW, 2=GREEN
+uint8_t normalCycleIndex = 0;
 
-// Acoustic siren modulator
 unsigned long lastSirenToggle = 0;
 bool sirenState = false;
 
-// Render strictly the traffic signal state on the OLED
 void renderOledTrafficSignal() {
   if (!oledReady) return;
 
   display.clearDisplay();
 
   if (!radioOnline) {
-    // Hardware Warning Screen
     display.fillRect(0, 0, 128, 14, SSD1306_WHITE);
     display.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
     display.setTextSize(1);
@@ -110,15 +106,12 @@ void renderOledTrafficSignal() {
     display.setCursor(4, 32);
     display.print(F("Check: 18,19,23,4,5"));
     display.setCursor(4, 46);
-    display.print(F("Power: 3.3V / GND"));
+    display.print(F("Power: 5V/VIN or 3V3"));
     display.display();
     return;
   }
 
   if (currentSignal == SIG_STUCK) {
-    // ==========================================
-    // STUCK OVERRIDE: OUTSIDE GEOFENCE
-    // ==========================================
     display.fillRect(0, 0, 128, 14, SSD1306_WHITE);
     display.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
     display.setTextSize(1);
@@ -136,45 +129,36 @@ void renderOledTrafficSignal() {
     display.print(F("POLICE CLEARANCE REQ"));
 
   } else if (currentSignal == SIG_GREEN && emergencyActive) {
-    // ==========================================
-    // EMERGENCY AMBULANCE APPROACH: SOLID GREEN
-    // ==========================================
     display.fillRect(0, 0, 128, 14, SSD1306_WHITE);
     display.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
     display.setTextSize(1);
     display.setCursor(8, 3);
     display.print(F(">> GREEN CORRIDOR <<"));
 
-    // Bold Green Signal Box
     display.fillRect(4, 18, 120, 32, SSD1306_WHITE);
     display.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
     display.setTextSize(2);
     display.setCursor(16, 26);
     display.print(F("GO GREEN"));
 
-    // Bottom Directional Action Indicator
     display.setTextColor(SSD1306_WHITE);
     display.setTextSize(1);
     display.setCursor(10, 54);
     display.print(F(">>> CLEAR ARTERY >>>"));
 
   } else {
-    // ==========================================
-    // NORMAL ROUTINE INTERSECTION FLOW
-    // ==========================================
     display.drawRect(0, 0, 128, 14, SSD1306_WHITE);
     display.setTextColor(SSD1306_WHITE);
     display.setTextSize(1);
     display.setCursor(12, 3);
     display.print(F("JUNCTION SIGNAL"));
 
-    // Graphic 3-Lamp Traffic Light Housing on Left
     display.drawRoundRect(10, 18, 22, 44, 4, SSD1306_WHITE);
 
     if (currentSignal == SIG_RED) {
-      display.fillCircle(21, 25, 4, SSD1306_WHITE);   // RED SOLID
-      display.drawCircle(21, 37, 4, SSD1306_WHITE);   // Yellow Hollow
-      display.drawCircle(21, 49, 4, SSD1306_WHITE);   // Green Hollow
+      display.fillCircle(21, 25, 4, SSD1306_WHITE);
+      display.drawCircle(21, 37, 4, SSD1306_WHITE);
+      display.drawCircle(21, 49, 4, SSD1306_WHITE);
 
       display.setCursor(42, 24);
       display.setTextSize(2);
@@ -184,9 +168,9 @@ void renderOledTrafficSignal() {
       display.print(F("SIGNAL: RED"));
 
     } else if (currentSignal == SIG_YELLOW) {
-      display.drawCircle(21, 25, 4, SSD1306_WHITE);   // Red Hollow
-      display.fillCircle(21, 37, 4, SSD1306_WHITE);   // YELLOW SOLID
-      display.drawCircle(21, 49, 4, SSD1306_WHITE);   // Green Hollow
+      display.drawCircle(21, 25, 4, SSD1306_WHITE);
+      display.fillCircle(21, 37, 4, SSD1306_WHITE);
+      display.drawCircle(21, 49, 4, SSD1306_WHITE);
 
       display.setCursor(42, 24);
       display.setTextSize(2);
@@ -196,9 +180,9 @@ void renderOledTrafficSignal() {
       display.print(F("SIGNAL: YELLOW"));
 
     } else {
-      display.drawCircle(21, 25, 4, SSD1306_WHITE);   // Red Hollow
-      display.drawCircle(21, 37, 4, SSD1306_WHITE);   // Yellow Hollow
-      display.fillCircle(21, 49, 4, SSD1306_WHITE);   // GREEN SOLID
+      display.drawCircle(21, 25, 4, SSD1306_WHITE);
+      display.drawCircle(21, 37, 4, SSD1306_WHITE);
+      display.fillCircle(21, 49, 4, SSD1306_WHITE);
 
       display.setCursor(42, 24);
       display.setTextSize(2);
@@ -212,24 +196,28 @@ void renderOledTrafficSignal() {
   display.display();
 }
 
+void reassemblePayloadChunk(uint8_t fieldId, uint8_t chunkIdx, const char* text) {
+  String chunk = String(text);
+  switch (fieldId) {
+    case 1: if (chunkIdx == 0) ambLocation = chunk; else ambLocation += chunk; break;
+    case 2: if (chunkIdx == 0) ambDestination = chunk; else ambDestination += chunk; break;
+    case 3: if (chunkIdx == 0) ambScale = chunk; else ambScale += chunk; break;
+    case 4: if (chunkIdx == 0) ambCriticality = chunk; else ambCriticality += chunk; break;
+    case 5: if (chunkIdx == 0) ambStatus = chunk; else ambStatus += chunk; break;
+    case 6: if (chunkIdx == 0) ambSos = chunk; else ambSos += chunk; break;
+    case 7: if (chunkIdx == 0) ambOriginCoords = chunk; else ambOriginCoords += chunk; break;
+    case 8: if (chunkIdx == 0) ambDestCoords = chunk; else ambDestCoords += chunk; break;
+  }
+}
+
 void broadcastWifiTelemetry() {
   if (WiFi.status() != WL_CONNECTED) return;
-
-  float oLat = 12.9562, oLng = 77.7011, dLat = 12.9582, dLng = 77.6485;
-  int semi = osmCoordsStr.indexOf(';');
-  if (semi > 0) {
-    String p1 = osmCoordsStr.substring(0, semi);
-    String p2 = osmCoordsStr.substring(semi + 1);
-    int c1 = p1.indexOf(','), c2 = p2.indexOf(',');
-    if (c1 > 0) { oLat = p1.substring(0, c1).toFloat(); oLng = p1.substring(c1 + 1).toFloat(); }
-    if (c2 > 0) { dLat = p2.substring(0, c2).toFloat(); dLng = p2.substring(c2 + 1).toFloat(); }
-  }
 
   String json = "{";
   json += "\"origin\":\"" + ambLocation + "\",";
   json += "\"destination\":\"" + ambDestination + "\",";
-  json += "\"origin_coords\":[" + String(oLat, 4) + "," + String(oLng, 4) + "],";
-  json += "\"dest_coords\":[" + String(dLat, 4) + "," + String(dLng, 4) + "],";
+  json += "\"origin_coords\":\"" + ambOriginCoords + "\",";
+  json += "\"dest_coords\":\"" + ambDestCoords + "\",";
   json += "\"signal\":\"" + String(emergencyActive ? "GREEN" : (currentSignal == SIG_RED ? "RED" : "YELLOW")) + "\",";
   json += "\"emergency\":" + String(emergencyActive ? "true" : "false") + ",";
   json += "\"is_stuck\":" + String(isStuckAlert ? "true" : "false") + ",";
@@ -258,36 +246,27 @@ void setup() {
   Serial.println(F(" THE GREEN CORRIDOR — SIGNAL UNIT & RECEIVER (ESP32 #2)     "));
   Serial.println(F("============================================================"));
 
-  // 1. Initialize dedicated hardware I2C on GPIO 21 (SDA) and GPIO 22 (SCL)
   Wire.begin(21, 22);
   Wire.setClock(400000);
 
-  if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+  if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C) || display.begin(SSD1306_SWITCHCAPVCC, 0x3D)) {
     oledReady = true;
-    Serial.println(F("[SUCCESS] 0.96\" SSD1306 OLED initialized at 0x3C!"));
-  } else if (display.begin(SSD1306_SWITCHCAPVCC, 0x3D)) {
-    oledReady = true;
-    Serial.println(F("[SUCCESS] 0.96\" SSD1306 OLED initialized at 0x3D!"));
+    Serial.println(F("[SUCCESS] 0.96\" SSD1306 OLED initialized!"));
   } else {
-    Serial.println(F("[WARN] OLED not detected. Verify 21 (SDA) and 22 (SCL)."));
+    Serial.println(F("[WARN] OLED not detected on 21 (SDA), 22 (SCL)."));
   }
 
-  // 2. Initialize nRF24 on dedicated Hardware VSPI (Pins 18, 19, 23, CE: 4, CSN: 5)
   SPI.begin(18, 19, 23);
-  SPI.setFrequency(4000000); // 4 MHz stable SPI clock
+  SPI.setFrequency(4000000);
   pinMode(NRF_CSN_PIN, OUTPUT);
   digitalWrite(NRF_CSN_PIN, HIGH);
   pinMode(NRF_CE_PIN, OUTPUT);
   digitalWrite(NRF_CE_PIN, LOW);
 
-  // Attempt multi-pass radio initialization
   for (int attempt = 1; attempt <= 3; attempt++) {
-    Serial.printf("[nRF24] Probe attempt %d/3 on ESP32 #2...\n", attempt);
     if (radio.begin()) {
-      if (radio.isChipConnected()) {
-        radioOnline = true;
-        break;
-      }
+      radioOnline = true;
+      break;
     }
     delay(100);
   }
@@ -299,34 +278,26 @@ void setup() {
     radio.setAutoAck(false);
     radio.openReadingPipe(1, rfPipe);
     radio.startListening();
-    Serial.println(F("[SUCCESS] nRF24 receiver active on Channel 88 (PA: MIN)!"));
+    Serial.println(F("[SUCCESS] nRF24 receiver active on Channel 88 @ RF24_PA_MIN!"));
   } else {
-    Serial.println(F("[FAIL] nRF24 radio.begin() returned FALSE on ESP32 #2!"));
-    Serial.println(F("  -> Check SPI: SCK=18, MISO=19, MOSI=23, CE=4, CSN=5."));
-    Serial.println(F("  -> If using black socket adapter: connect VCC to 5V/VIN!"));
-    Serial.println(F("  -> If using bare module: connect VCC to 3.3V + 10-100uF capacitor."));
+    Serial.println(F("[FAIL] nRF24 radio.begin() failed on ESP32 #2!"));
   }
 
-  // Power-on buzzer chirp
   digitalWrite(BUZZER_PIN, HIGH);
   delay(60);
   digitalWrite(BUZZER_PIN, LOW);
 
-  // 3. Connect to Wi-Fi Hotspot
-  Serial.printf("[WiFi] Connecting to hotspot: %s\n", wifiSSID);
   WiFi.mode(WIFI_STA);
   WiFi.begin(wifiSSID, wifiPass);
 
   unsigned long startWait = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - startWait < 5000) {
+  while (WiFi.status() != WL_CONNECTED && millis() - startWait < 4000) {
     delay(200);
     Serial.print(F("."));
   }
 
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.println(F("\n[WiFi] Connected to hotspot successfully!"));
-    Serial.print(F("[WiFi] Signal Gateway IP: "));
-    Serial.println(WiFi.localIP());
+    Serial.println(F("\n[WiFi] Connected to hotspot!"));
     udp.begin(UDP_BROADCAST_PORT);
   } else {
     Serial.println(F("\n[WiFi] Hotspot offline. Continuing with tabletop RF link."));
@@ -336,7 +307,6 @@ void setup() {
 }
 
 void loop() {
-  // 1. Process incoming RF packets ONLY if radio initialized successfully
   if (radioOnline) {
     while (radio.available()) {
       FramedRfPacket pkt;
@@ -346,18 +316,7 @@ void loop() {
       lastPacketSeq = pkt.packet_seq;
       digitalWrite(STATUS_LED_PIN, HIGH);
 
-      String payload = String(pkt.text_payload);
-      payload.trim();
-
-      switch (pkt.field_id) {
-        case 1: if (payload.length() > 0) ambLocation = payload; break;
-        case 2: if (payload.length() > 0) ambDestination = payload; break;
-        case 3: if (payload.length() > 0) ambScale = payload; break;
-        case 4: if (payload.length() > 0) ambCriticality = payload; break;
-        case 5: if (payload.length() > 0) ambStatus = payload; break;
-        case 6: if (payload.length() > 0) ambSos = payload; break;
-        case 7: if (payload.length() > 0) osmCoordsStr = payload; break;
-      }
+      reassemblePayloadChunk(pkt.field_id, pkt.chunk_idx, pkt.text_payload);
 
       if (pkt.is_emergency > 0) {
         isStuckAlert = (pkt.is_emergency == 2);
@@ -370,30 +329,29 @@ void loop() {
 
       renderOledTrafficSignal();
 
-      // Forward JSON over USB Serial to Laptop 2 (receiver_dashboard.html)
-      Serial.printf("{\"location\":\"%s\",\"destination\":\"%s\",\"scale\":\"%s\",\"criticality\":\"%s\",\"status\":\"%s\",\"sos\":\"%s\",\"is_stuck\":%s,\"seq\":%u}\n",
-                    ambLocation.c_str(), ambDestination.c_str(), ambScale.c_str(),
-                    ambCriticality.c_str(), ambStatus.c_str(), ambSos.c_str(),
+      // Output complete JSON INCLUDING origin_coords and dest_coords to Laptop 2
+      Serial.printf("{\"location\":\"%s\",\"destination\":\"%s\",\"origin_coords\":\"%s\",\"dest_coords\":\"%s\",\"scale\":\"%s\",\"criticality\":\"%s\",\"status\":\"%s\",\"sos\":\"%s\",\"is_stuck\":%s,\"seq\":%u}\n",
+                    ambLocation.c_str(), ambDestination.c_str(),
+                    ambOriginCoords.c_str(), ambDestCoords.c_str(),
+                    ambScale.c_str(), ambCriticality.c_str(),
+                    ambStatus.c_str(), ambSos.c_str(),
                     isStuckAlert ? "true" : "false", lastPacketSeq);
 
-      // Relay OSM start and finish points over Wi-Fi UDP
       broadcastWifiTelemetry();
       digitalWrite(STATUS_LED_PIN, LOW);
     }
   }
 
-  // 2. Tabletop Perimeter Auto-Restore: Restores signal when ambulance departs
   if (emergencyActive && (millis() - lastPacketRecvTime > TIMEOUT_MS)) {
     emergencyActive = false;
     isStuckAlert = false;
     currentSignal = SIG_RED;
     digitalWrite(BUZZER_PIN, LOW);
-    Serial.println(F("[RESTORED] Ambulance left tabletop proximity. Signal set back to RED."));
+    Serial.println(F("[RESTORED] Ambulance left proximity. Signal set to RED."));
     renderOledTrafficSignal();
     broadcastWifiTelemetry();
   }
 
-  // 3. Normal Traffic Cycling when idle
   if (!emergencyActive) {
     digitalWrite(BUZZER_PIN, LOW);
     unsigned long now = millis();
@@ -407,7 +365,6 @@ void loop() {
     }
   }
 
-  // 4. Acoustic Siren Buzzer Modulation during Emergency Preemption
   if (emergencyActive && !isStuckAlert) {
     unsigned long now = millis();
     if (now - lastSirenToggle >= 120) {
