@@ -318,93 +318,135 @@
       <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
 
         <!-- Card 1: Ambulance Location -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
-              <span>[FIELD 01]</span>
-              <span class="text-[9px] font-bold">CURRENT POSITION</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border theme-surface opacity-70 font-bold">[FIELD 01]</span>
+                <h3 class="text-xs uppercase font-bold tracking-wide font-sans opacity-80">1. Ambulance Location</h3>
+              </div>
+              <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-accent-border theme-accent shrink-0">CURRENT POSITION</span>
             </div>
-            <span class="text-xs uppercase font-bold opacity-70 block font-sans">1. Ambulance Location</span>
-            <div class="text-xs sm:text-sm font-bold tracking-tight break-words leading-relaxed py-0.5 font-sans" id="dispLocation">
-              Awaiting incoming packet...
+            <div class="py-2.5">
+              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans break-words" id="dispLocation">
+                Awaiting incoming packet...
+              </div>
             </div>
           </div>
-          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Originating intersection or GPS landmark</div>
+          <div class="pt-2 border-t theme-surface flex items-center justify-between text-[10px] opacity-60 font-sans">
+            <span>Originating intersection or GPS landmark</span>
+            <span id="dispLocationCoords" class="font-mono font-bold opacity-90 theme-accent">--</span>
+          </div>
         </div>
 
         <!-- Card 2: Destination Hospital -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
-              <span>[FIELD 02]</span>
-              <span class="text-[9px] font-bold">RECEIVING NODE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border theme-surface opacity-70 font-bold">[FIELD 02]</span>
+                <h3 class="text-xs uppercase font-bold tracking-wide font-sans opacity-80">2. Destination Hospital</h3>
+              </div>
+              <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-accent-border theme-accent shrink-0">RECEIVING NODE</span>
             </div>
-            <span class="text-xs uppercase font-bold opacity-70 block font-sans">2. Destination Hospital</span>
-            <div class="text-xs sm:text-sm font-bold tracking-tight break-words leading-relaxed py-0.5 font-sans" id="dispDestination">
-              Awaiting incoming packet...
+            <div class="py-2.5">
+              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans break-words" id="dispDestination">
+                Awaiting incoming packet...
+              </div>
             </div>
           </div>
-          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Designated emergency medical facility</div>
+          <div class="pt-2 border-t theme-surface flex items-center justify-between text-[10px] opacity-60 font-sans">
+            <span>Designated emergency medical facility</span>
+            <span id="dispDestCoords" class="font-mono font-bold opacity-90 theme-accent">--</span>
+          </div>
         </div>
 
         <!-- Card 3: Emergency Scale -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
-              <span>[FIELD 03]</span>
-              <span class="text-[9px] font-bold">PRIORITY CODE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border theme-surface opacity-70 font-bold">[FIELD 03]</span>
+                <h3 class="text-xs uppercase font-bold tracking-wide font-sans opacity-80">3. Emergency Scale</h3>
+              </div>
+              <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">PRIORITY CODE</span>
             </div>
-            <span class="text-xs uppercase font-bold opacity-70 block font-sans">3. Emergency Scale</span>
-            <div class="text-xs sm:text-sm font-bold theme-scale-text break-words leading-relaxed py-0.5 font-sans" id="dispScale">
-              Awaiting incoming packet...
+            <div class="py-2.5">
+              <div class="text-sm sm:text-base font-extrabold theme-scale-text tracking-tight leading-snug font-sans break-words" id="dispScale">
+                Awaiting incoming packet...
+              </div>
             </div>
           </div>
-          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Triage dispatch priority categorization</div>
+          <div class="pt-2 border-t theme-surface flex items-center justify-between text-[10px] opacity-60 font-sans">
+            <span>Triage dispatch priority categorization</span>
+            <span id="dispScaleBadge" class="font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border theme-surface">--</span>
+          </div>
         </div>
 
         <!-- Card 4: Criticality -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
-              <span>[FIELD 04]</span>
-              <span class="text-[9px] font-bold">PATIENT URGENCY</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border theme-surface opacity-70 font-bold">[FIELD 04]</span>
+                <h3 class="text-xs uppercase font-bold tracking-wide font-sans opacity-80">4. Criticality</h3>
+              </div>
+              <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">PATIENT URGENCY</span>
             </div>
-            <span class="text-xs uppercase font-bold opacity-70 block font-sans">4. Criticality</span>
-            <div class="text-xs sm:text-sm font-bold theme-crit-text break-words leading-relaxed py-0.5 font-sans" id="dispCriticality">
-              Awaiting incoming packet...
+            <div class="py-2.5">
+              <div class="text-sm sm:text-base font-extrabold theme-crit-text tracking-tight leading-snug font-sans break-words" id="dispCriticality">
+                Awaiting incoming packet...
+              </div>
             </div>
           </div>
-          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Clinical urgency evaluation</div>
+          <div class="pt-2 border-t theme-surface flex items-center justify-between text-[10px] opacity-60 font-sans">
+            <span>Clinical urgency evaluation</span>
+            <span id="dispCritBadge" class="font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border theme-surface">--</span>
+          </div>
         </div>
 
         <!-- Card 5: Current Status -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
-              <span>[FIELD 05]</span>
-              <span class="text-[9px] font-bold">DISPATCH STAGE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border theme-surface opacity-70 font-bold">[FIELD 05]</span>
+                <h3 class="text-xs uppercase font-bold tracking-wide font-sans opacity-80">5. Current Status</h3>
+              </div>
+              <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">DISPATCH STAGE</span>
             </div>
-            <span class="text-xs uppercase font-bold opacity-70 block font-sans">5. Current Status</span>
-            <div class="text-xs sm:text-sm font-bold theme-status-text break-words leading-relaxed py-0.5 font-sans" id="dispStatus">
-              Awaiting incoming packet...
+            <div class="py-2.5">
+              <div class="text-sm sm:text-base font-extrabold theme-status-text tracking-tight leading-snug font-sans break-words" id="dispStatus">
+                Awaiting incoming packet...
+              </div>
             </div>
           </div>
-          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Active mission trajectory and transit progress</div>
+          <div class="pt-2 border-t theme-surface flex items-center justify-between text-[10px] opacity-60 font-sans">
+            <span>Active mission trajectory and transit progress</span>
+            <span id="dispStatusEta" class="font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border theme-surface">--</span>
+          </div>
         </div>
 
         <!-- Card 6: SOS Status -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
-          <div class="space-y-1">
-            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
-              <span>[FIELD 06]</span>
-              <span class="text-[9px] font-bold">PREEMPTION STROBE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border theme-surface opacity-70 font-bold">[FIELD 06]</span>
+                <h3 class="text-xs uppercase font-bold tracking-wide font-sans opacity-80">6. SOS Status</h3>
+              </div>
+              <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">PREEMPTION STROBE</span>
             </div>
-            <span class="text-xs uppercase font-bold opacity-70 block font-sans">6. SOS Status</span>
-            <div class="text-xs sm:text-sm font-bold py-0.5 font-sans" id="dispSos">
-              <span class="opacity-50">STANDBY</span>
+            <div class="py-2.5">
+              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans" id="dispSos">
+                <span class="opacity-50">STANDBY</span>
+              </div>
             </div>
           </div>
-          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Emergency flasher / priority beacon state</div>
+          <div class="pt-2 border-t theme-surface flex items-center justify-between text-[10px] opacity-60 font-sans">
+            <span>Emergency flasher / priority beacon state</span>
+            <span id="dispSosWaveBadge" class="font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border theme-surface">NORMAL FLOW</span>
+          </div>
         </div>
 
       </div>
@@ -714,13 +756,40 @@
 
       if (data.location) document.getElementById('dispLocation').textContent = data.location;
       if (data.destination) document.getElementById('dispDestination').textContent = data.destination;
-      if (data.scale) document.getElementById('dispScale').textContent = data.scale;
-      if (data.criticality) document.getElementById('dispCriticality').textContent = data.criticality;
-      if (data.status) document.getElementById('dispStatus').textContent = data.status;
+      if (data.scale) {
+        document.getElementById('dispScale').textContent = data.scale;
+        const scaleBadge = document.getElementById('dispScaleBadge');
+        if (scaleBadge) scaleBadge.textContent = data.scale.split('(')[0].trim();
+      }
+      if (data.criticality) {
+        document.getElementById('dispCriticality').textContent = data.criticality;
+        const critBadge = document.getElementById('dispCritBadge');
+        if (critBadge) critBadge.textContent = data.criticality.split('-')[0].trim();
+      }
+      if (data.status) {
+        document.getElementById('dispStatus').textContent = data.status;
+        const etaBadge = document.getElementById('dispStatusEta');
+        if (etaBadge) {
+          const match = data.status.match(/ETA\s*([0-9]+m)/i);
+          etaBadge.textContent = match ? match[0] : 'IN TRANSIT';
+        }
+      }
+
+      if (data.origin_coords || data.originCoord) {
+        const c = data.origin_coords || data.originCoord;
+        const el = document.getElementById('dispLocationCoords');
+        if (el) el.textContent = `GPS: ${c}`;
+      }
+      if (data.dest_coords || data.destCoord) {
+        const c = data.dest_coords || data.destCoord;
+        const el = document.getElementById('dispDestCoords');
+        if (el) el.textContent = `ER: ${c}`;
+      }
 
       const sosEl = document.getElementById('dispSos');
       const sosBanner = document.getElementById('sosBanner');
       const stuckBanner = document.getElementById('stuckAlertBanner');
+      const waveBadge = document.getElementById('dispSosWaveBadge');
 
       const isStuck = Boolean(data.is_stuck) || (data.status && data.status.toUpperCase().includes('STUCK')) || (data.sos && data.sos.toUpperCase().includes('STUCK'));
 
@@ -729,6 +798,10 @@
         document.getElementById('stuckBannerSubtext').textContent = `Ambulance en-route to ${data.destination || 'Hospital'} is bottlenecked outside geofence perimeter. Upstream police clearance requested.`;
         if (audioChimeEnabled) playChimeThrottled();
         addNotification(`[BOTTLENECK] Ambulance reported stuck outside geofence perimeter. Requesting traffic police escort.`);
+        if (waveBadge) {
+          waveBadge.textContent = 'GRIDLOCK HELD';
+          waveBadge.className = 'font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border border-red-500/40 text-red-500 bg-red-500/10';
+        }
       } else {
         stuckBanner.classList.add('hidden');
       }
@@ -740,9 +813,17 @@
           sosBanner.classList.remove('hidden');
           document.getElementById('bannerSubtext').textContent = `${data.location} -> ${data.destination} • Green Wave Preempt Active`;
           if (audioChimeEnabled && !isStuck) playChimeThrottled();
+          if (waveBadge && !isStuck) {
+            waveBadge.textContent = 'GREEN WAVE ACTIVE';
+            waveBadge.className = 'font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border border-emerald-500/40 text-emerald-500 bg-emerald-500/10';
+          }
         } else {
           sosEl.innerHTML = `<span class="opacity-50 font-bold">${data.sos}</span>`;
           sosBanner.classList.add('hidden');
+          if (waveBadge && !isStuck) {
+            waveBadge.textContent = 'NORMAL FLOW';
+            waveBadge.className = 'font-mono font-bold text-[9px] px-1.5 py-0.5 rounded border theme-surface';
+          }
         }
       }
 
