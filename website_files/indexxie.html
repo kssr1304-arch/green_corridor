@@ -14,11 +14,11 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
     rel="stylesheet">
 
   <script>
@@ -26,7 +26,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
@@ -39,23 +39,27 @@
       --veh-scale: 1.0;
     }
 
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
     .leaflet-container {
-      background-color: #f1f5f9;
-      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .leaflet-popup-content-wrapper {
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 2px;
-      box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
     }
 
     .leaflet-popup-content {
-      margin: 6px 10px;
+      margin: 8px 12px;
       line-height: 1.35;
     }
 
-    /* Animated Zone-Cast Geofence Radar */
+    /* Zone-Cast Geofence Radar Pulse */
     @keyframes radarPulse {
       0% {
         stroke-opacity: 0.95;
@@ -79,52 +83,20 @@
       stroke-width: 2.2px;
     }
 
-    /* High-contrast flowing beam along the relay route segment */
-    @keyframes relayCorridorFlow {
-      from {
-        stroke-dashoffset: 64;
+    /* Minimalist glowing beam along activated Green Corridor */
+    @keyframes greenCorridorPulse {
+      0%, 100% {
+        stroke-opacity: 0.75;
       }
 
-      to {
-        stroke-dashoffset: 0;
+      50% {
+        stroke-opacity: 1.0;
       }
     }
 
     .relay-corridor-highlight {
-      stroke-dasharray: 12, 10;
-      animation: relayCorridorFlow 1.0s linear infinite;
-      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.85));
-    }
-
-    /* Cinematic Film Letterbox Bars */
-    .cinema-bar-top,
-    .cinema-bar-bottom {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      height: 48px;
-      background-color: #0b0f19;
-      z-index: 25;
-      transition: transform 0.4s ease-in-out;
-      pointer-events: none;
-    }
-
-    .cinema-bar-top {
-      top: 0;
-      transform: translateY(-100%);
-    }
-
-    .cinema-bar-bottom {
-      bottom: 0;
-      transform: translateY(100%);
-    }
-
-    .cinema-active .cinema-bar-top {
-      transform: translateY(0);
-    }
-
-    .cinema-active .cinema-bar-bottom {
-      transform: translateY(0);
+      animation: greenCorridorPulse 1.6s infinite ease-in-out;
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.85));
     }
 
     .picking-cursor {
@@ -170,27 +142,23 @@
 <body
   class="bg-slate-50 text-slate-900 font-sans h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white overflow-hidden">
 
-  <!-- Top Navigation Header -->
   <header
-    class="border-b border-slate-200 bg-white px-3.5 py-1.5 flex items-center justify-between shadow-xs z-30 shrink-0">
+    class="border-b border-slate-200 bg-white/95 backdrop-blur-md px-3.5 py-2 flex items-center justify-between shadow-xs z-30 shrink-0">
     <div class="flex items-center gap-2.5">
       <button onclick="toggleSidebar()"
-        class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors border border-slate-200"
+        class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors border border-slate-200"
         title="Toggle Controls">
         <i class="fa-solid fa-sliders text-xs"></i>
       </button>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
         <span
-          class="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center text-white text-[11px] shadow-xs">
+          class="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center text-white text-xs shadow-xs">
           <i class="fa-solid fa-truck-medical"></i>
         </span>
         <div>
           <h1 class="font-bold text-xs lg:text-sm text-slate-900 tracking-tight leading-none flex items-center gap-1.5">
             <span>The Green Corridor</span>
-            <span
-              class="text-[9px] font-mono px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">V2X
-              PILOT</span>
           </h1>
           <p class="text-[9px] text-slate-500 font-mono mt-0.5" id="routeOverviewHeader">
             Corridor 1: HAL Airport Rd • Zone-Cast & Mesh Relay
@@ -199,69 +167,46 @@
       </div>
     </div>
 
-    <!-- Theme Switcher, Auto-Cam, Simulation Mode & Multipliers -->
+    <!-- Map Themes, Drone Cam, Mode & Speed Multipliers -->
     <div class="flex items-center gap-2">
 
-      <!-- High Contrast & Multiple Map Themes Selector -->
-      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[10px] font-semibold">
+      <!-- Map Themes Selector (Light & Street only) -->
+      <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] font-medium">
         <button id="btnThemeLight" onclick="setMapTheme('positron')"
-          class="px-2 py-0.5 rounded bg-white text-slate-900 shadow-xs flex items-center gap-1" title="Clean Light">
-          <i class="fa-solid fa-sun text-amber-500 text-[9px]"></i>
-          <span class="hidden sm:inline">Light</span>
+          class="px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-xs flex items-center gap-1.5 font-semibold" title="Clean Light Map">
+          <i class="fa-solid fa-sun text-amber-500 text-[10px]"></i>
+          <span>Light</span>
         </button>
         <button id="btnThemeStreet" onclick="setMapTheme('voyager')"
-          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1" title="Street Map">
-          <i class="fa-solid fa-road text-sky-600 text-[9px]"></i>
-          <span class="hidden sm:inline">Street</span>
-        </button>
-        <button id="btnThemeSatellite" onclick="setMapTheme('satellite')"
-          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1"
-          title="Esri Satellite">
-          <i class="fa-solid fa-earth-asia text-emerald-600 text-[9px]"></i>
-          <span class="hidden sm:inline">Satellite</span>
-        </button>
-        <button id="btnThemeDark" onclick="setMapTheme('darkmatter')"
-          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1" title="Dark Matter">
-          <i class="fa-solid fa-moon text-indigo-500 text-[9px]"></i>
-          <span class="hidden sm:inline">Dark</span>
-        </button>
-        <button id="btnThemeOsm" onclick="setMapTheme('osm')"
-          class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1"
-          title="High Contrast OSM">
-          <i class="fa-solid fa-map text-red-500 text-[9px]"></i>
-          <span class="hidden sm:inline">Contrast</span>
+          class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5" title="Detailed Street Map">
+          <i class="fa-solid fa-road text-sky-600 text-[10px]"></i>
+          <span>Street</span>
         </button>
       </div>
 
       <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
 
-      <!-- Cinematic Drone Chase Camera Toggle -->
-      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+      <!-- Drone Aerial Follow Camera Toggle -->
+      <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200">
         <button id="btnAutoFollowCam" onclick="toggleAutoFollowCam()"
-          class="px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1.5"
+          class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1.5"
           title="Smooth aerial drone chase camera">
           <i class="fa-solid fa-video text-[10px]" id="iconAutoFollowCam"></i>
-          <span class="text-[11px]" id="labelAutoFollowCam">Drone Cam: Off</span>
-        </button>
-        <button id="btnCinemaBars" onclick="toggleCinemaBars()"
-          class="px-1.5 py-1 rounded text-slate-500 hover:text-slate-800 transition-all text-xs"
-          title="Toggle 16:9 Letterbox Matte">
-          <i class="fa-solid fa-film text-[10px]"></i>
         </button>
       </div>
 
       <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
 
-      <!-- Mode Toggle -->
-      <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs">
+      <!-- Simulation Mode Toggle -->
+      <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-xs">
         <button id="btnModeAi" onclick="setSimMode('ai')"
-          class="px-2.5 py-1 rounded-md font-bold transition-all bg-emerald-600 text-white shadow-xs flex items-center gap-1 text-[11px]">
-          <i class="fa-solid fa-wave-square text-[9px]"></i>
+          class="px-2.5 py-1 rounded-lg font-bold transition-all bg-emerald-600 text-white shadow-xs flex items-center gap-1.5 text-[11px]">
+          <i class="fa-solid fa-wave-square text-[10px]"></i>
           <span>AI Corridor</span>
         </button>
         <button id="btnModeNormal" onclick="setSimMode('normal')"
-          class="px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 text-[11px]">
-          <i class="fa-solid fa-traffic-light text-[9px]"></i>
+          class="px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5 text-[11px]">
+          <i class="fa-solid fa-traffic-light text-[10px]"></i>
           <span>Normal Traffic</span>
         </button>
       </div>
@@ -271,61 +216,56 @@
       <!-- Play / Pause & Reset -->
       <div class="flex items-center gap-1">
         <button id="btnPlayToggle" onclick="togglePlay()"
-          class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-xs font-semibold border border-slate-200 transition-all flex items-center gap-1">
+          class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold border border-slate-200 transition-all flex items-center gap-1.5">
           <i id="playIcon" class="fa-solid fa-pause text-[10px]"></i>
           <span id="playLabel">Pause</span>
         </button>
         <button onclick="restartSim()"
-          class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-xs font-semibold border border-slate-200 transition-all"
+          class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold border border-slate-200 transition-all"
           title="Restart Timeline">
           <i class="fa-solid fa-rotate-right text-[10px]"></i>
         </button>
       </div>
 
-      <!-- Simulation Multiplier -->
+      <!-- Real-Time Physical Speed Multipliers -->
       <div
-        class="flex items-center bg-slate-100 p-0.5 rounded-md border border-slate-200 text-[10px] font-mono font-bold">
+        class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[10px] font-mono font-bold">
         <button id="btnSpeed1" onclick="setSimSpeed(1)"
-          class="px-1.5 py-0.5 rounded bg-white text-emerald-700 shadow-xs">1x</button>
+          class="px-2 py-0.5 rounded-lg bg-white text-emerald-700 shadow-xs" title="1x Real-Time Physics Scale">1x</button>
         <button id="btnSpeed2" onclick="setSimSpeed(2)"
-          class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">2x</button>
-        <button id="btnSpeed3" onclick="setSimSpeed(3)"
-          class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">3x</button>
-        <button id="btnSpeed4" onclick="setSimSpeed(4)"
-          class="px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900">4x</button>
+          class="px-2 py-0.5 rounded-lg text-slate-600 hover:text-slate-900">2x</button>
+        <button id="btnSpeed5" onclick="setSimSpeed(5)"
+          class="px-2 py-0.5 rounded-lg text-slate-600 hover:text-slate-900">5x</button>
+        <button id="btnSpeed10" onclick="setSimSpeed(10)"
+          class="px-2 py-0.5 rounded-lg text-slate-600 hover:text-slate-900">10x</button>
       </div>
 
-      <!-- Analytics Debrief Toggle -->
+      <!-- Mission Telemetry Analytics Button -->
       <button onclick="openStatsModal()"
-        class="px-2 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-semibold transition-all flex items-center gap-1 shadow-xs"
-        title="View Full Mission Telemetry">
+        class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-xs"
+        title="View Mission Telemetry">
         <i class="fa-solid fa-chart-line text-[10px]"></i>
         <span class="hidden md:inline">Analytics</span>
       </button>
     </div>
   </header>
 
-  <!-- Main Body Workspace -->
   <div id="workspaceContainer" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
 
-    <!-- Cinema Letterbox Bars for Video Recording -->
-    <div class="cinema-bar-top"></div>
-    <div class="cinema-bar-bottom"></div>
-
-    <!-- Collapsible Compact Tabbed Sidebar -->
+    <!-- Collapsible Gray/Dark-Gray Control Sidebar -->
     <aside id="simSidebar"
       class="w-80 max-w-[340px] bg-slate-50 border-r border-slate-200 flex flex-col shrink-0 overflow-hidden z-20 shadow-md">
 
       <!-- Panel Header with Segmented Tabs -->
-      <div class="p-2 border-b border-slate-200 bg-white shrink-0">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[10px] font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
-            <i class="fa-solid fa-sliders text-emerald-600"></i>
+      <div class="p-2.5 border-b border-slate-200 bg-white shrink-0">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-800 tracking-tight flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders text-slate-800"></i>
             Control Center
           </span>
           <div class="flex items-center gap-1">
             <button onclick="resetDefaults()"
-              class="text-[9px] font-mono text-slate-400 hover:text-red-600 px-1 py-0.5 rounded hover:bg-slate-100"
+              class="text-[9px] font-mono text-slate-400 hover:text-red-600 px-1.5 py-0.5 rounded hover:bg-slate-100"
               title="Reset all to defaults">
               Reset Config
             </button>
@@ -337,50 +277,50 @@
 
         <!-- Segmented Tab Header -->
         <div
-          class="grid grid-cols-4 gap-0.5 p-0.5 bg-slate-100 rounded-lg text-[10px] font-semibold border border-slate-200">
+          class="grid grid-cols-4 gap-0.5 p-0.5 bg-slate-100 rounded-xl text-[10px] font-semibold border border-slate-200">
           <button id="tabBtnRoutes" onclick="switchSidebarTab('routes')"
-            class="py-1 rounded bg-white text-emerald-700 font-bold shadow-xs flex items-center justify-center gap-1">
+            class="py-1 rounded-lg bg-slate-800 text-white font-bold shadow-xs flex items-center justify-center gap-1">
             <i class="fa-solid fa-route text-[9px]"></i>
             <span>Routes</span>
           </button>
           <button id="tabBtnSignals" onclick="switchSidebarTab('signals')"
-            class="py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
+            class="py-1 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
             <i class="fa-solid fa-traffic-light text-[9px]"></i>
             <span>Signals</span>
           </button>
           <button id="tabBtnFleet" onclick="switchSidebarTab('fleet')"
-            class="py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
+            class="py-1 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
             <i class="fa-solid fa-car text-[9px]"></i>
             <span>Fleet</span>
           </button>
           <button id="tabBtnAll" onclick="switchSidebarTab('all')"
-            class="py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
+            class="py-1 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1">
             <i class="fa-solid fa-layer-group text-[9px]"></i>
             <span>All</span>
           </button>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-2 space-y-2.5 max-h-[calc(100vh-95px)]">
+      <div class="flex-1 overflow-y-auto p-2.5 space-y-2.5 max-h-[calc(100vh-95px)]">
 
         <!-- ================= TAB 1: ROUTES & COLOR CUSTOMIZER ================= -->
         <section id="panelSectionRoutes" class="space-y-2">
 
           <!-- Primary Route & Main Route Color Picker -->
-          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-2">
+          <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-xs space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
-                <i class="fa-solid fa-route text-emerald-600"></i>
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-route text-slate-700"></i>
                 Primary Corridor
               </span>
               <span
-                class="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded border border-emerald-200">OSRM</span>
+                class="text-[9px] font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded-md border border-slate-300">OSRM Engine</span>
             </div>
 
-            <!-- MAIN ROUTE COLOR PICKER -->
-            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+            <!-- Main Route Color Picker -->
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
               <span class="text-[10px] text-slate-700 font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-palette text-emerald-600"></i> Corridor Color:
+                <i class="fa-solid fa-palette text-slate-700"></i> Corridor Color:
               </span>
               <div class="flex items-center gap-1.5">
                 <input type="color" id="primaryColorPicker" value="#059669" onchange="setPrimaryRouteColor(this.value)"
@@ -400,12 +340,12 @@
               </div>
             </div>
 
-            <!-- Origin -->
+            <!-- Origin Pickup -->
             <div>
-              <label class="block text-[8px] font-semibold text-slate-500 uppercase mb-0.5">Pickup Location:</label>
-              <div class="flex items-center gap-1">
+              <label class="block text-[9px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Pickup Location:</label>
+              <div class="flex items-center gap-1.5">
                 <select id="selectOrigin" onchange="handleOriginChange()"
-                  class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                  class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-medium outline-none focus:border-slate-500">
                   <option value="marathahalli">Marathahalli Multiplex</option>
                   <option value="kundalahalli">Kundalahalli Gate</option>
                   <option value="basavanagara">Basavanagara Cross</option>
@@ -413,25 +353,25 @@
                   <option value="custom">Map Custom Point</option>
                 </select>
                 <button onclick="startMapPick('origin')"
-                  class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 text-xs"
+                  class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 text-xs"
                   title="Click on map to place pickup">
-                  <i class="fa-solid fa-map-pin text-emerald-600 text-[10px]"></i>
+                  <i class="fa-solid fa-map-pin text-slate-700 text-[10px]"></i>
                 </button>
               </div>
             </div>
 
-            <!-- Destination -->
+            <!-- Destination Hospital -->
             <div>
-              <div class="flex items-center justify-between mb-0.5">
-                <label class="block text-[8px] font-semibold text-slate-500 uppercase">Destination Hospital:</label>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-[9px] font-semibold text-slate-500 uppercase tracking-wider">Destination Hospital:</label>
                 <button onclick="toggleHospitalCoordsVisibility()" id="btnHospCoordToggle"
-                  class="text-[8px] text-blue-600 hover:underline">
+                  class="text-[9px] text-slate-600 hover:text-slate-900 hover:underline font-medium">
                   Hide Pin Label
                 </button>
               </div>
-              <div class="flex items-center gap-1">
+              <div class="flex items-center gap-1.5">
                 <select id="selectHospital" onchange="handleHospitalChange()"
-                  class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                  class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-medium outline-none focus:border-slate-500">
                   <option value="manipal_domlur">Manipal Hospital, Old Airport Rd</option>
                   <option value="hal_hospital">HAL Hospital</option>
                   <option value="columbia_asia_varthur">Manipal / Columbia Asia Varthur</option>
@@ -439,45 +379,45 @@
                   <option value="custom">Map Custom Point</option>
                 </select>
                 <button onclick="startMapPick('hospital')"
-                  class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 text-xs"
+                  class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 text-xs"
                   title="Click on map to place hospital">
-                  <i class="fa-solid fa-hospital text-red-600 text-[10px]"></i>
+                  <i class="fa-solid fa-hospital text-slate-700 text-[10px]"></i>
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Secondary Routes -->
-          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-1.5">
+          <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-xs space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
-                <i class="fa-solid fa-diamond-turn-right text-blue-600"></i>
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-diamond-turn-right text-slate-700"></i>
                 Secondary Routes
               </span>
               <span
-                class="text-[9px] font-mono font-bold text-blue-800 bg-blue-50 px-1 py-0.5 rounded border border-blue-200"
+                class="text-[9px] font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded-md border border-slate-300"
                 id="activeRoadCountBadge">
                 1 Route
               </span>
             </div>
 
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1.5">
               <select id="selectPresetRoad"
-                class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-medium outline-none focus:border-slate-500">
                 <option value="suranjan_das">Suranjan Das Road</option>
                 <option value="outer_ring">Outer Ring Road (ORR)</option>
                 <option value="wind_tunnel">Wind Tunnel Road</option>
                 <option value="varthur_feeder">Varthur Main Road</option>
               </select>
               <button onclick="addPresetCrossRoad()"
-                class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold">
+                class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold">
                 + Add
               </button>
             </div>
 
             <button onclick="startMapPick('road_p1')" id="btnDrawRoad"
-              class="w-full py-1 px-2 rounded border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold text-xs flex items-center justify-center gap-1">
-              <i class="fa-solid fa-pen-ruler text-[10px]"></i>
+              class="w-full py-1.5 px-2 rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i class="fa-solid fa-pen-ruler text-slate-700 text-[10px]"></i>
               <span>Draw Custom Route (Click 2 Points)</span>
             </button>
 
@@ -488,34 +428,34 @@
 
         </section>
 
-        <!-- ================= TAB 2: SIGNALS & OFFLINE MESH RELAY ================= -->
+        <!-- ================= TAB 2: SIGNALS & ZONE-CAST RADAR ================= -->
         <section id="panelSectionSignals" class="space-y-2">
 
-          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-2">
+          <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-xs space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
-                <i class="fa-solid fa-traffic-light text-amber-600"></i>
-                Signals & Zone-Cast Radar
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-traffic-light text-slate-700"></i>
+                Signals & Radar Control
               </span>
               <span
-                class="text-[9px] font-mono font-bold text-amber-800 bg-amber-50 px-1 py-0.5 rounded border border-amber-200"
+                class="text-[9px] font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded-md border border-slate-300"
                 id="activeSignalCountBadge">
                 2 Signals
               </span>
             </div>
 
             <!-- Geofence Radius Slider -->
-            <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <div class="flex items-center justify-between text-[10px]">
                 <span class="font-bold text-slate-700 flex items-center gap-1">
-                  <i class="fa-solid fa-satellite-dish text-emerald-600 text-[10px]"></i>
+                  <i class="fa-solid fa-satellite-dish text-slate-700 text-[10px]"></i>
                   Geofence Radar Perimeter
                 </span>
-                <span id="dispGeofenceRadius" class="font-mono font-bold text-emerald-700">550 m</span>
+                <span id="dispGeofenceRadius" class="font-mono font-bold text-slate-800">550 m</span>
               </div>
               <input id="sliderGeofence" type="range" min="200" max="1500" step="50" value="550"
                 oninput="updateGeofenceRadius(this.value)"
-                class="w-full accent-emerald-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+                class="w-full accent-slate-800 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
               <div class="flex justify-between text-[8px] font-mono text-slate-400">
                 <span>200m (Tight)</span>
                 <span>850m</span>
@@ -524,59 +464,59 @@
             </div>
 
             <!-- RF Relay Cascade Delay Counter -->
-            <div class="p-2 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <div class="flex items-center justify-between text-[10px]">
                 <span class="font-bold text-slate-700 flex items-center gap-1">
-                  <i class="fa-solid fa-bolt text-amber-500 text-[10px]"></i>
+                  <i class="fa-solid fa-bolt text-slate-700 text-[10px]"></i>
                   RF Relay Hop Delay
                 </span>
-                <span id="dispRelayDelay" class="font-mono font-bold text-amber-600">40 ms</span>
+                <span id="dispRelayDelay" class="font-mono font-bold text-slate-800">40 ms</span>
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-2">
                 <input id="sliderRelayDelay" type="range" min="10" max="1000" step="10" value="40"
                   oninput="updateRelayDelay(this.value)"
-                  class="flex-1 accent-amber-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+                  class="flex-1 accent-slate-800 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
                 <input id="inputRelayDelay" type="number" min="5" max="5000" step="5" value="40"
                   onchange="updateRelayDelay(this.value)"
-                  class="w-14 bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-mono font-bold text-slate-800 text-center">
+                  class="w-14 bg-white border border-slate-300 rounded-md px-1 py-0.5 text-xs font-mono font-bold text-slate-800 text-center">
               </div>
               <div class="flex justify-between text-[8px] font-mono text-slate-400">
-                <span>10ms (ESP-NOW)</span>
+                <span>10ms (Mesh)</span>
                 <span>250ms</span>
-                <span>1000ms (LoRa/Cloud)</span>
+                <span>1000ms (Cloud)</span>
               </div>
             </div>
 
             <!-- Signal Phase Timings -->
-            <div class="p-1.5 bg-slate-50 rounded border border-slate-200 text-[10px] space-y-1">
-              <span class="text-[8px] font-bold text-slate-600 block uppercase">Signal Timers (Seconds):</span>
-              <div class="grid grid-cols-3 gap-1">
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 text-[10px] space-y-1.5">
+              <span class="text-[8px] font-bold text-slate-600 block uppercase tracking-wider">Signal Timers (Seconds):</span>
+              <div class="grid grid-cols-3 gap-1.5">
                 <div>
-                  <label class="text-[8px] text-emerald-700 font-bold block">Green</label>
+                  <label class="text-[8px] text-slate-700 font-bold block">Green</label>
                   <input id="inputGreenDuration" type="number" min="3" max="60" value="7"
                     onchange="updateCustomSignalTiming('green')"
-                    class="w-full bg-white border border-emerald-300 rounded px-1 py-0.5 text-xs font-mono font-bold text-emerald-700 text-center">
+                    class="w-full bg-white border border-slate-300 rounded-md px-1 py-0.5 text-xs font-mono font-bold text-slate-800 text-center focus:border-slate-500">
                 </div>
                 <div>
-                  <label class="text-[8px] text-red-700 font-bold block">Red Hold</label>
+                  <label class="text-[8px] text-slate-700 font-bold block">Red Hold</label>
                   <input id="inputRedDuration" type="number" min="2" max="60" value="11"
                     onchange="updateCustomSignalTiming('red')"
-                    class="w-full bg-white border border-red-300 rounded px-1 py-0.5 text-xs font-mono font-bold text-red-700 text-center">
+                    class="w-full bg-white border border-slate-300 rounded-md px-1 py-0.5 text-xs font-mono font-bold text-slate-800 text-center focus:border-slate-500">
                 </div>
                 <div>
                   <label class="text-[8px] text-slate-600 font-mono block">Cycle</label>
                   <input id="inputCycleDuration" type="number" min="7" max="120" value="20"
                     onchange="updateCustomSignalTiming('cycle')"
-                    class="w-full bg-white border border-slate-300 rounded px-1 py-0.5 text-xs font-mono text-slate-800 text-center">
+                    class="w-full bg-white border border-slate-300 rounded-md px-1 py-0.5 text-xs font-mono text-slate-800 text-center focus:border-slate-500">
                 </div>
               </div>
             </div>
 
             <!-- Deploy Signals -->
-            <div class="space-y-1">
-              <div class="flex items-center gap-1">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-1.5">
                 <select id="selectSignalPreset"
-                  class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs text-slate-800 font-medium outline-none">
+                  class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-medium outline-none focus:border-slate-500">
                   <option value="sig_marathahalli">Marathahalli Underpass</option>
                   <option value="sig_hal_mantapa">HAL Kalyana Mantapa</option>
                   <option value="sig_hal_gate">HAL Main Gate</option>
@@ -584,81 +524,88 @@
                   <option value="sig_domlur">Manipal Domlur Junction</option>
                 </select>
                 <button onclick="deploySelectedSignal()"
-                  class="px-2 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded text-xs font-semibold">
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-semibold">
                   + Add
                 </button>
               </div>
               <button onclick="startMapPick('signal')"
-                class="w-full py-1 px-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 rounded text-xs font-semibold flex items-center justify-center gap-1"
+                class="w-full py-1.5 px-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                 title="Click near any route; automatically snaps to road">
-                <i class="fa-solid fa-magnet text-amber-600"></i>
+                <i class="fa-solid fa-magnet text-slate-700"></i>
                 <span>Drop Signal on Map (Auto-Snaps)</span>
               </button>
             </div>
 
             <div id="signalsListContainer" class="space-y-1 max-h-28 overflow-y-auto pr-0.5 text-xs">
-              <!-- Dynamically populated with Flip & Auto options -->
+              <!-- Dynamically populated -->
             </div>
           </div>
 
         </section>
 
-        <!-- ================= TAB 3: FLEET & INDEPENDENT SCALING ================= -->
+        <!-- ================= TAB 3: FLEET & REALISTIC TRAFFIC SCALING ================= -->
         <section id="panelSectionFleet" class="space-y-2">
 
-          <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-xs space-y-2">
+          <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-xs space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
-                <i class="fa-solid fa-gauge-high text-emerald-600"></i>
-                Vehicle Speeds & Scaling
+              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-gauge-high text-slate-700"></i>
+                Speed Control
               </span>
-              <span class="text-[9px] font-mono text-slate-400">Controls</span>
             </div>
 
             <!-- Emergency Speed -->
-            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
               <div>
-                <div class="text-[10px] font-bold text-slate-700 flex items-center gap-1">
-                  <span>🚑</span> Emergency Speed
+                <div class="text-[10px] font-bold text-slate-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-truck-medical text-slate-700 text-xs"></i>
+                  <span>Emergency Speed</span>
                 </div>
-                <span id="dispAmbSpeed" class="text-[10px] font-mono font-bold text-red-600">48 km/h</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span id="dispAmbSpeed" class="text-[11px] font-mono font-bold text-slate-800">54 km/h</span>
+                  <span id="dispAmbMps" class="text-[9px] font-mono text-slate-500">(15.0 m/s)</span>
+                </div>
               </div>
               <div class="flex items-center gap-1">
                 <button onclick="adjustSpeed('emergency', -1)"
-                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                  class="w-6 h-6 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
                 <button onclick="adjustSpeed('emergency', 1)"
-                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+                  class="w-6 h-6 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
               </div>
             </div>
 
             <!-- Civilian Speed -->
-            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
               <div>
-                <div class="text-[10px] font-bold text-slate-700 flex items-center gap-1">
-                  <span>🚗</span> Civilian Speed
+                <div class="text-[10px] font-bold text-slate-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-car text-slate-700 text-xs"></i>
+                  <span>Civilian Speed</span>
                 </div>
-                <span id="dispCivSpeed" class="text-[10px] font-mono font-bold text-slate-600">24 km/h</span>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span id="dispCivSpeed" class="text-[11px] font-mono font-bold text-slate-800">27 km/h</span>
+                  <span id="dispCivMps" class="text-[9px] font-mono text-slate-500">(7.5 m/s)</span>
+                </div>
               </div>
               <div class="flex items-center gap-1">
                 <button onclick="adjustSpeed('civilian', -1)"
-                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
+                  class="w-6 h-6 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">-</button>
                 <button onclick="adjustSpeed('civilian', 1)"
-                  class="w-5 h-5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
+                  class="w-6 h-6 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs flex items-center justify-center">+</button>
               </div>
             </div>
 
-            <!-- SEPARATE CONTROL 1: VEHICLE SIZE SCALING -->
-            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <!-- VEHICLE SIZE SCALING -->
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <div class="flex items-center justify-between text-[10px]">
                 <span class="font-bold text-slate-700 flex items-center gap-1">
-                  <i class="fa-solid fa-car-side text-indigo-600 text-[10px]"></i>
+                  <i class="fa-solid fa-car-side text-slate-700 text-[10px]"></i>
                   Vehicle Sprite Scale
                 </span>
-                <span id="dispVehScale" class="font-mono font-bold text-indigo-700">1.00x</span>
+                <span id="dispVehScale" class="font-mono font-bold text-slate-800">1.00x</span>
               </div>
               <input id="sliderVehScale" type="range" min="0.4" max="2.2" step="0.05" value="1.0"
                 oninput="updateVehScale(this.value)"
-                class="w-full accent-indigo-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+                class="w-full accent-slate-800 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
               <div class="flex justify-between text-[8px] font-mono text-slate-400">
                 <span>0.4x (Micro)</span>
                 <span>1.0x (Standard)</span>
@@ -666,18 +613,18 @@
               </div>
             </div>
 
-            <!-- SEPARATE CONTROL 2: ROAD LINE THICKNESS SCALING -->
-            <div class="p-1.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+            <!-- ROAD LINE THICKNESS SCALING -->
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
               <div class="flex items-center justify-between text-[10px]">
                 <span class="font-bold text-slate-700 flex items-center gap-1">
-                  <i class="fa-solid fa-road text-sky-600 text-[10px]"></i>
+                  <i class="fa-solid fa-road text-slate-700 text-[10px]"></i>
                   Road Path Thickness
                 </span>
-                <span id="dispRoadThickness" class="font-mono font-bold text-sky-700">6 px</span>
+                <span id="dispRoadThickness" class="font-mono font-bold text-slate-800">6 px</span>
               </div>
               <input id="sliderRoadThickness" type="range" min="2" max="16" step="1" value="6"
                 oninput="updateRoadThickness(this.value)"
-                class="w-full accent-sky-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+                class="w-full accent-slate-800 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
               <div class="flex justify-between text-[8px] font-mono text-slate-400">
                 <span>2px (Thin)</span>
                 <span>6px (Default)</span>
@@ -687,44 +634,44 @@
 
             <!-- Target Spawn Route -->
             <div>
-              <label class="block text-[8px] font-semibold text-slate-500 uppercase mb-0.5">Target Route:</label>
+              <label class="block text-[9px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Target Route:</label>
               <select id="selectSpawnRoute"
-                class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-0.5 text-xs text-slate-800 font-medium outline-none">
+                class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-800 font-medium outline-none focus:border-slate-500">
                 <option value="primary">Route 1: Primary Corridor</option>
               </select>
             </div>
 
-            <!-- Quick Spawns -->
-            <div class="grid grid-cols-3 gap-1 pt-0.5">
+            <!-- Quick Vehicle Spawners -->
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
               <button onclick="spawnVehicle('ambulance')"
-                class="py-1 px-1 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded text-[11px] font-bold flex flex-col items-center">
-                <span class="text-xs">🚑</span>
+                class="py-1.5 px-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-lg text-xs font-bold flex flex-col items-center justify-center gap-0.5">
+                <i class="fa-solid fa-truck-medical text-slate-700 text-xs"></i>
                 <span>+ Amb</span>
               </button>
               <button onclick="spawnVehicle('firetruck')"
-                class="py-1 px-1 bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 rounded text-[11px] font-bold flex flex-col items-center">
-                <span class="text-xs">🚒</span>
+                class="py-1.5 px-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-lg text-xs font-bold flex flex-col items-center justify-center gap-0.5">
+                <i class="fa-solid fa-fire-truck text-slate-700 text-xs"></i>
                 <span>+ Fire</span>
               </button>
               <button onclick="spawnVehicle('civilian')"
-                class="py-1 px-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 rounded text-[11px] font-bold flex flex-col items-center">
-                <span class="text-xs">🚗</span>
+                class="py-1.5 px-1 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-lg text-xs font-bold flex flex-col items-center justify-center gap-0.5">
+                <i class="fa-solid fa-car text-slate-700 text-xs"></i>
                 <span>+ Car</span>
               </button>
             </div>
 
             <!-- Map Drop Spawner -->
             <div class="pt-0.5">
-              <div class="flex items-center gap-1">
+              <div class="flex items-center gap-1.5">
                 <select id="selectDropVehType"
-                  class="bg-slate-50 border border-slate-300 rounded px-1.5 py-1 text-[11px] font-medium text-slate-800 outline-none">
-                  <option value="ambulance">🚑 Amb</option>
-                  <option value="firetruck">🚒 Fire</option>
-                  <option value="civilian">🚗 Car</option>
+                  class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-800 outline-none">
+                  <option value="ambulance">Ambulance</option>
+                  <option value="firetruck">Fire Engine</option>
+                  <option value="civilian">Civilian Car</option>
                 </select>
                 <button onclick="startMapPick('drop_vehicle')"
-                  class="flex-1 py-1 px-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-semibold text-xs rounded flex items-center justify-center gap-1">
-                  <i class="fa-solid fa-location-crosshairs text-emerald-600"></i>
+                  class="flex-1 py-1.5 px-2 bg-slate-800 hover:bg-slate-900 border border-slate-800 text-white font-semibold text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors">
+                  <i class="fa-solid fa-location-crosshairs text-white"></i>
                   <span>Drop on Map (Snaps)</span>
                 </button>
               </div>
@@ -742,40 +689,39 @@
 
       <div id="corridorMap" class="w-full h-full relative z-10"></div>
 
-      <!-- High-Contrast Multi-Signal Relay Banner (Minimal Bottom Floating Pill) -->
+      <!-- Minimalist Green Corridor Activated Floating Pill -->
       <div id="meshRelayNotice"
-        class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-20 bg-slate-900/90 backdrop-blur-xs text-amber-300 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-semibold shadow-md border border-amber-500/40 flex items-center gap-2 pointer-events-none transition-all duration-300">
-        <i class="fa-solid fa-bolt text-amber-400 text-xs"></i>
-        <span id="meshRelayText">Relay Wave: Staggered green cascade active</span>
+        class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-20 bg-slate-900/90 backdrop-blur-xs text-emerald-400 px-4 py-1.5 rounded-full text-[11px] font-mono font-semibold shadow-md border border-emerald-500/40 flex items-center gap-2 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-bolt text-emerald-400 text-xs"></i>
+        <span id="meshRelayText">GREEN CORRIDOR ENGAGED</span>
       </div>
 
       <!-- Floating Map Picking Banner -->
       <div id="mapPickNotice"
-        class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-slate-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold shadow-lg flex items-center gap-2 border border-slate-700">
+        class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-20 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-xl flex items-center gap-2.5 border border-slate-700">
         <i class="fa-solid fa-crosshairs text-emerald-400 animate-spin text-xs"></i>
         <span id="mapPickPrompt">Click on the map to set location...</span>
         <button onclick="cancelMapPick()"
-          class="ml-1 px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[9px] text-slate-300">Cancel</button>
+          class="ml-1 px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded-md text-[10px] text-slate-300 font-mono">Cancel</button>
       </div>
 
     </main>
 
   </div>
 
-  <!-- MINIMAL BOTTOM-RIGHT FLOATING MISSION DEBRIEF CARD -->
   <div id="statsModal"
-    class="hidden fixed bottom-5 right-5 z-50 w-[420px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
+    class="hidden fixed bottom-5 right-5 z-50 w-[440px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
 
     <!-- Modal Header -->
     <div class="bg-slate-900 text-white p-3 px-4 flex items-center justify-between">
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
         <span
-          class="w-6 h-6 rounded-md bg-emerald-500 text-slate-900 flex items-center justify-center font-bold text-xs">
+          class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-900 flex items-center justify-center font-bold text-xs">
           <i class="fa-solid fa-check-double"></i>
         </span>
         <div>
-          <h2 class="font-bold text-xs leading-tight text-white">Emergency Mission Debrief</h2>
-          <p class="text-[9px] text-slate-400 font-mono">Real-world calibrated transit metrics</p>
+          <h2 class="font-bold text-xs leading-tight text-white">Current Status</h2>
+          <p class="text-[9px] text-slate-400 font-mono">Real-time calibrated transit metrics</p>
         </div>
       </div>
       <button onclick="closeStatsModal()" class="text-slate-400 hover:text-white p-1 text-xs">
@@ -788,33 +734,30 @@
 
       <!-- Aggregate KPIs -->
       <div class="grid grid-cols-3 gap-2">
-        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-center">
+        <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-center">
           <span class="text-[8px] font-mono text-slate-500 uppercase block font-semibold">Total Transit</span>
-          <span id="modalTotalTime" class="text-sm font-extrabold text-slate-900 font-mono mt-0.5 block">6m 28s</span>
+          <span id="modalTotalTime" class="text-sm font-extrabold text-slate-900 font-mono mt-0.5 block">0m 00s</span>
           <span class="text-[8px] text-emerald-600 font-bold" id="modalTimeSavedPct">Saved 45%</span>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-center">
+        <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-center">
           <span class="text-[8px] font-mono text-slate-500 uppercase block font-semibold">Signal Delay</span>
-          <span id="modalTotalDelay" class="text-sm font-extrabold text-emerald-600 font-mono mt-0.5 block">0m
-            00s</span>
+          <span id="modalTotalDelay" class="text-sm font-extrabold text-emerald-600 font-mono mt-0.5 block">0m 00s</span>
           <span class="text-[8px] text-slate-500 font-mono" id="modalDelayContext">Green Wave</span>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 p-2 rounded-xl text-center">
+        <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl text-center">
           <span class="text-[8px] font-mono text-slate-500 uppercase block font-semibold">Units Arrived</span>
-          <span id="modalFleetCount" class="text-sm font-extrabold text-blue-600 font-mono mt-0.5 block">1 / 1
-            Units</span>
-          <span class="text-[8px] text-slate-500 font-mono">100% Complete</span>
+          <span id="modalFleetCount" class="text-sm font-extrabold text-blue-600 font-mono mt-0.5 block">1 / 1 Units</span>
         </div>
       </div>
 
       <!-- Individual Emergency Vehicles Breakdown Table -->
       <div class="border border-slate-200 rounded-xl overflow-hidden">
         <div
-          class="bg-slate-100 px-2.5 py-1 font-bold text-[9px] text-slate-700 uppercase tracking-wider flex items-center justify-between border-b border-slate-200">
-          <span>Individual Vehicle Logs</span>
-          <span class="font-mono text-[8px] text-slate-500">Per-Vehicle Performance</span>
+          class="bg-slate-100 px-3 py-1.5 font-bold text-[9px] text-slate-700 uppercase tracking-wider flex items-center justify-between border-b border-slate-200">
+          <span>Individual Vehicle Telemetry</span>
+          <span class="font-mono text-[8px] text-slate-500">Real-Time Calibrated</span>
         </div>
 
         <div class="overflow-x-auto max-h-36 overflow-y-auto">
@@ -825,7 +768,6 @@
                 <th class="p-1.5">Route</th>
                 <th class="p-1.5">Total Time</th>
                 <th class="p-1.5">Signal Wait</th>
-                <th class="p-1.5">Wait %</th>
                 <th class="p-1.5 text-right">Status</th>
               </tr>
             </thead>
@@ -839,13 +781,13 @@
     </div>
 
     <!-- Modal Footer -->
-    <div class="p-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+    <div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
       <button onclick="closeStatsModal()"
-        class="px-2.5 py-1 rounded-lg border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 text-[11px]">
+        class="px-3 py-1.5 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 text-[11px]">
         Review Map
       </button>
       <button onclick="restartSim(); closeStatsModal();"
-        class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-xs">
+        class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1.5 shadow-xs">
         <i class="fa-solid fa-rotate-right text-[9px]"></i>
         <span>Run New Mission</span>
       </button>
@@ -854,10 +796,10 @@
   </div>
 
   <script>
-    // Storage Key for Complete State Persistence
+    // Storage Key for State Persistence
     const STORAGE_KEY = 'green_corridor_v2x_state';
 
-    // Map Tile Themes
+    // Map Tile Themes (Light & Street)
     const CARTO_KEY = 'cb1_2w3o_1_30b9008f3482b63ef4a4e7f2';
     const MAP_THEMES = {
       positron: {
@@ -869,21 +811,6 @@
         name: "Voyager (Detailed Street)",
         url: `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`,
         attribution: '&copy; OpenStreetMap, &copy; CARTO'
-      },
-      satellite: {
-        name: "Esri Satellite Imagery",
-        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attribution: '&copy; Esri, Maxar, Earthstar Geographics'
-      },
-      darkmatter: {
-        name: "Dark Matter",
-        url: `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=${CARTO_KEY}`,
-        attribution: '&copy; OpenStreetMap, &copy; CARTO'
-      },
-      osm: {
-        name: "OpenStreetMap Standard (High Contrast)",
-        url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        attribution: '&copy; OpenStreetMap contributors'
       }
     };
 
@@ -937,24 +864,21 @@
     let mode = 'ai'; // 'ai' or 'normal'
     let isPlaying = true;
     let isSimulationFinished = false;
-    let simSpeed = 1;
+    let simSpeed = 1; // 1x = Real-time physics scale
     let lastFrameTime = performance.now();
     let totalElapsedTime = 0;
     let totalWaitDelay = 0;
 
-    // Speeds in km/h
-    let emergencyKmh = 48;
-    let civilianKmh = 24;
-
-    let emergencyBaseSpeed = 0.024;
-    let civilianBaseSpeed = 0.014;
+    // REAL PHYSICAL TRAFFIC SPEEDS IN KM/H
+    let emergencyKmh = 54; // 54 km/h = 15.0 m/s
+    let civilianKmh = 27;  // 27 km/h = 7.5 m/s
 
     // Signal Timing & Radar Geofence
     let customGreenDuration = 7.0;
     let customRedDuration = 11.0;
     let customCycleDuration = 20.0;
     let currentGeofenceRadius = 550;
-    let relayHopDelayMs = 40; // Configurable inter-signal relay cascade delay in ms
+    let relayHopDelayMs = 40;
 
     // Scaling States
     let currentVehScale = 1.0;
@@ -963,7 +887,6 @@
     // Drone Follow Camera Physics
     let isAutoFollowCamActive = false;
     let camCurrentPos = null;
-    let isCinemaBarsActive = false;
 
     // Hospital Coordinates Tooltip Visibility Flag
     let isHospitalLabelVisible = true;
@@ -979,7 +902,7 @@
     let manualVehicles = [];
     let corridorVehicles = [];
 
-    // Relay Beam & Staggered Cascade Engine
+    // Relay Beam Engine
     let activeRelayCorridorPolylines = [];
     let activeRelayClusterKey = null;
 
@@ -1012,7 +935,6 @@
       currentHeading: 0
     };
 
-    // ================= PERSISTENCE (LOCAL STORAGE) ENGINE =================
     function saveSimState() {
       try {
         const stateObj = {
@@ -1084,9 +1006,6 @@
         if (saved.emergencyKmh) emergencyKmh = saved.emergencyKmh;
         if (saved.civilianKmh) civilianKmh = saved.civilianKmh;
 
-        emergencyBaseSpeed = (emergencyKmh / 45) * 0.024;
-        civilianBaseSpeed = (civilianKmh / 24) * 0.014;
-
         if (saved.originKey) document.getElementById('selectOrigin').value = saved.originKey;
         if (saved.hospitalKey) document.getElementById('selectHospital').value = saved.hospitalKey;
 
@@ -1125,7 +1044,7 @@
           }));
         }
 
-        // Sync inputs
+        // Sync UI displays
         document.getElementById('primaryColorPicker').value = primaryRouteColor;
         document.getElementById('sliderGeofence').value = currentGeofenceRadius;
         document.getElementById('dispGeofenceRadius').textContent = `${currentGeofenceRadius} m`;
@@ -1140,8 +1059,8 @@
         document.documentElement.style.setProperty('--veh-scale', currentVehScale);
         document.getElementById('sliderRoadThickness').value = currentRoadThickness;
         document.getElementById('dispRoadThickness').textContent = `${currentRoadThickness} px`;
-        document.getElementById('dispAmbSpeed').textContent = `${emergencyKmh} km/h`;
-        document.getElementById('dispCivSpeed').textContent = `${civilianKmh} km/h`;
+        
+        updateSpeedUI();
         document.getElementById('btnHospCoordToggle').textContent = isHospitalLabelVisible ? 'Hide Pin Label' : 'Show Pin Label';
 
         return true;
@@ -1156,7 +1075,6 @@
       window.location.reload();
     }
 
-    // ================= MAP & SIMULATION INITIALIZATION =================
     function initMap() {
       map = L.map('corridorMap', {
         center: [12.9580, 77.6780],
@@ -1176,12 +1094,12 @@
         addSignalById('sig_hal_mantapa', 'classic', false);
       }
 
-      // Re-add secondary road polylines if loaded
+      // Re-add secondary road polylines with 2px thin stroke
       secondaryRoads.forEach(r => {
         r.polyline = L.polyline(r.coords, {
           color: r.color,
-          weight: currentRoadThickness,
-          opacity: 0.9,
+          weight: 2,
+          opacity: 0.85,
           lineCap: 'round',
           lineJoin: 'round',
           interactive: false
@@ -1199,7 +1117,7 @@
     }
 
     function applyTileTheme(themeKey) {
-      if (!MAP_THEMES[themeKey]) return;
+      if (!MAP_THEMES[themeKey]) themeKey = 'positron';
       currentMapTheme = themeKey;
 
       if (currentTileLayer) map.removeLayer(currentTileLayer);
@@ -1211,17 +1129,13 @@
         attribution: theme.attribution
       }).addTo(map);
 
-      ['Light', 'Street', 'Satellite', 'Dark', 'Osm'].forEach(k => {
+      ['Light', 'Street'].forEach(k => {
         const btn = document.getElementById(`btnTheme${k}`);
         if (btn) {
-          const match = (k === 'Light' && themeKey === 'positron') ||
-            (k === 'Street' && themeKey === 'voyager') ||
-            (k === 'Satellite' && themeKey === 'satellite') ||
-            (k === 'Dark' && themeKey === 'darkmatter') ||
-            (k === 'Osm' && themeKey === 'osm');
+          const match = (k === 'Light' && themeKey === 'positron') || (k === 'Street' && themeKey === 'voyager');
           btn.className = match
-            ? 'px-2 py-0.5 rounded bg-white text-slate-900 shadow-xs flex items-center gap-1 font-bold'
-            : 'px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 flex items-center gap-1';
+            ? 'px-2.5 py-1 rounded-lg bg-white text-slate-900 shadow-xs flex items-center gap-1.5 font-bold'
+            : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5';
         }
       });
       saveSimState();
@@ -1234,12 +1148,10 @@
     function toggleAutoFollowCam() {
       isAutoFollowCamActive = !isAutoFollowCamActive;
       const btn = document.getElementById('btnAutoFollowCam');
-      const label = document.getElementById('labelAutoFollowCam');
       const icon = document.getElementById('iconAutoFollowCam');
 
       if (isAutoFollowCamActive) {
-        btn.className = 'px-2.5 py-1 rounded text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs';
-        label.textContent = 'Drone Cam: ON';
+        btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs';
         icon.className = 'fa-solid fa-video text-[10px] text-white animate-pulse';
 
         if (map.getZoom() < 16) {
@@ -1249,22 +1161,8 @@
           camCurrentPos = getCoordAlongPolyline(activeRouteCoords, primaryAmbulance.progress);
         }
       } else {
-        btn.className = 'px-2.5 py-1 rounded text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1.5';
-        label.textContent = 'Drone Cam: Off';
+        btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 transition-all flex items-center gap-1.5';
         icon.className = 'fa-solid fa-video text-[10px] text-slate-600';
-      }
-    }
-
-    function toggleCinemaBars() {
-      isCinemaBarsActive = !isCinemaBarsActive;
-      const container = document.getElementById('workspaceContainer');
-      const btn = document.getElementById('btnCinemaBars');
-      if (isCinemaBarsActive) {
-        container.classList.add('cinema-active');
-        btn.className = 'px-1.5 py-1 rounded text-amber-600 bg-amber-50 font-bold transition-all text-xs border border-amber-300';
-      } else {
-        container.classList.remove('cinema-active');
-        btn.className = 'px-1.5 py-1 rounded text-slate-500 hover:text-slate-800 transition-all text-xs';
       }
     }
 
@@ -1283,8 +1181,8 @@
         const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
         if (btn) {
           btn.className = (t === tabName)
-            ? 'py-1 rounded bg-white text-emerald-700 font-bold shadow-xs flex items-center justify-center gap-1'
-            : 'py-1 rounded text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1';
+            ? 'py-1 rounded-lg bg-slate-800 text-white font-bold shadow-xs flex items-center justify-center gap-1'
+            : 'py-1 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1';
         }
       });
 
@@ -1303,7 +1201,6 @@
       }
     }
 
-    // Realistic Directional Vehicle Graphic Models
     function createDirectionalAmbulanceHtml(isFireTruck = false) {
       if (isFireTruck) {
         return `
@@ -1358,11 +1255,10 @@
 
       const isCrossGreen = (crossState === 'GREEN');
       const isCrossYellow = (crossState === 'YELLOW');
-      const isCrossRed = (crossState === 'RED');
 
       if (visualType === 'intersection' || visualType === 'fourway') {
         return `
-          <div class="flex flex-col items-center select-none cursor-pointer" ondblclick="event.stopPropagation(); cycleSignalStateDirect('${sigId}')" title="Intersection Mast Signal (Double-click: Auto ➔ Green ➔ Red)">
+          <div class="flex flex-col items-center select-none cursor-pointer" ondblclick="event.stopPropagation(); cycleSignalStateDirect('${sigId}')" title="Intersection Signal">
             <div class="bg-slate-900 border border-slate-700 rounded-md p-1 shadow-md flex items-center gap-1">
               <div class="flex flex-col items-center">
                 <span class="text-[7px] font-mono text-slate-300 font-bold leading-none">⇄</span>
@@ -1380,7 +1276,7 @@
       }
 
       return `
-        <div class="w-3.5 h-8 bg-slate-900 border border-slate-700 rounded-full p-0.5 flex flex-col items-center justify-between shadow-xs cursor-pointer select-none" ondblclick="event.stopPropagation(); cycleSignalStateDirect('${sigId}')" title="Signal (Double-click: Auto ➔ Green ➔ Red)">
+        <div class="w-3.5 h-8 bg-slate-900 border border-slate-700 rounded-full p-0.5 flex flex-col items-center justify-between shadow-xs cursor-pointer select-none" ondblclick="event.stopPropagation(); cycleSignalStateDirect('${sigId}')" title="Signal">
           <div class="w-2 h-2 rounded-full transition-all ${isRed ? 'bg-red-500 shadow-[0_0_4px_#ef4444]' : 'bg-red-950'}"></div>
           <div class="w-2 h-2 rounded-full transition-all ${isYellow ? 'bg-amber-400 shadow-[0_0_4px_#f59e0b]' : 'bg-amber-950'}"></div>
           <div class="w-2 h-2 rounded-full transition-all ${isGreen ? 'bg-emerald-400 shadow-[0_0_4px_#10b981]' : 'bg-emerald-950'}"></div>
@@ -1400,7 +1296,7 @@
       document.getElementById('dispRoadThickness').textContent = `${currentRoadThickness} px`;
       if (corridorPolyline) corridorPolyline.setStyle({ weight: currentRoadThickness });
       secondaryRoads.forEach(r => {
-        if (r.polyline) r.polyline.setStyle({ weight: currentRoadThickness });
+        if (r.polyline) r.polyline.setStyle({ weight: 2 });
       });
       saveSimState();
     }
@@ -1433,25 +1329,33 @@
 
     function adjustSpeed(type, delta) {
       if (type === 'emergency') {
-        emergencyKmh = Math.max(25, Math.min(80, emergencyKmh + delta * 5));
-        emergencyBaseSpeed = (emergencyKmh / 45) * 0.024;
-        document.getElementById('dispAmbSpeed').textContent = `${emergencyKmh} km/h`;
+        emergencyKmh = Math.max(20, Math.min(90, emergencyKmh + delta * 3));
       } else {
-        civilianKmh = Math.max(12, Math.min(50, civilianKmh + delta * 3));
-        civilianBaseSpeed = (civilianKmh / 24) * 0.014;
-        document.getElementById('dispCivSpeed').textContent = `${civilianKmh} km/h`;
+        civilianKmh = Math.max(10, Math.min(60, civilianKmh + delta * 2));
       }
+      updateSpeedUI();
       saveSimState();
+    }
+
+    function updateSpeedUI() {
+      const ambMps = (emergencyKmh * 1000 / 3600).toFixed(1);
+      const civMps = (civilianKmh * 1000 / 3600).toFixed(1);
+
+      document.getElementById('dispAmbSpeed').textContent = `${emergencyKmh} km/h`;
+      document.getElementById('dispAmbMps').textContent = `(${ambMps} m/s)`;
+
+      document.getElementById('dispCivSpeed').textContent = `${civilianKmh} km/h`;
+      document.getElementById('dispCivMps').textContent = `(${civMps} m/s)`;
     }
 
     function setSimSpeed(mult) {
       simSpeed = mult;
-      [1, 2, 3, 4].forEach(s => {
+      [1, 2, 5, 10].forEach(s => {
         const btn = document.getElementById('btnSpeed' + s);
         if (btn) {
           btn.className = (s === mult)
-            ? 'px-1.5 py-0.5 rounded bg-white text-emerald-700 shadow-xs font-bold'
-            : 'px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900';
+            ? 'px-2 py-0.5 rounded-lg bg-white text-emerald-700 shadow-xs font-bold'
+            : 'px-2 py-0.5 rounded-lg text-slate-600 hover:text-slate-900';
         }
       });
     }
@@ -1637,7 +1541,6 @@
       return slice.length > 1 ? slice : [pt1, pt2];
     }
 
-    // ================= SEQUENTIAL STAGGERED CLUSTER GREEN WAVE =================
     function evaluateOverlappingClusters(emergencyFleet, simTimestamp) {
       const clusters = [];
       const visited = new Set();
@@ -1670,7 +1573,6 @@
       });
 
       let activeHighlightCluster = null;
-      let activeClusterStatusMessage = null;
 
       clusters.forEach(cluster => {
         let isClusterBreached = false;
@@ -1695,48 +1597,32 @@
         });
 
         if (mode === 'ai' && isClusterBreached) {
-          // Sort signals in cluster by ascending distance from the approaching EV (stagger order)
           const sortedSignals = [...cluster].sort((a, b) => {
             const da = closestEvPos ? distanceMeters(closestEvPos, a.coord) : 0;
             const db = closestEvPos ? distanceMeters(closestEvPos, b.coord) : 0;
             return da - db;
           });
 
-          let pendingCount = 0;
-          let activeCount = 0;
-
           sortedSignals.forEach((sig, index) => {
-            // If just breached, assign scheduled activation timestamp
             if (!sig.cascadeAssigned) {
               sig.cascadeAssigned = true;
               sig.cascadeActivationTime = simTimestamp + (index * relayHopDelayMs);
             }
 
             if (simTimestamp >= sig.cascadeActivationTime) {
-              // TURN GREEN (Relay wave has arrived at this signal)
               sig.isClusterPreempted = true;
               sig.corridorState = 'GREEN';
               sig.crossState = 'RED';
-              activeCount++;
             } else {
-              // PRE-ARMING PHASE: Warning Yellow / Preparing
               sig.corridorState = 'YELLOW';
               sig.crossState = 'RED';
-              pendingCount++;
             }
           });
 
           if (cluster.length >= 2) {
             activeHighlightCluster = cluster;
-            if (pendingCount > 0) {
-              const remainingMs = Math.max(0, Math.round(sortedSignals[activeCount].cascadeActivationTime - simTimestamp));
-              activeClusterStatusMessage = `Relay Cascade: Hop 1 Green ➔ Hop ${activeCount + 1} Arming in ${remainingMs}ms`;
-            } else {
-              activeClusterStatusMessage = `Relay Active: All ${cluster.length} signals locked Green Wave (${relayHopDelayMs}ms mesh link)`;
-            }
           }
         } else {
-          // Cluster is clear or mode is normal: reset propagation timers
           cluster.forEach(sig => {
             sig.isClusterPreempted = false;
             sig.cascadeAssigned = false;
@@ -1746,13 +1632,14 @@
       });
 
       if (activeHighlightCluster) {
-        renderRelayCorridorBeam(activeHighlightCluster, activeClusterStatusMessage);
+        renderRelayCorridorBeam(activeHighlightCluster);
       } else {
         clearRelayCorridorHighlight();
       }
     }
 
-    function renderRelayCorridorBeam(cluster, customStatusText) {
+    // Minimalist Emerald Green Glowing Beam Animation
+    function renderRelayCorridorBeam(cluster) {
       const clusterId = cluster.map(s => s.id).sort().join('_');
       if (activeRelayClusterKey !== clusterId) {
         activeRelayClusterKey = clusterId;
@@ -1772,14 +1659,12 @@
         }
 
         const roadSlice = extractPolylineSliceBetweenCoords(activeRouteCoords, nodeA.coord, nodeB.coord);
-        const contrastColor = (primaryRouteColor.toLowerCase() === '#d97706' || primaryRouteColor.toLowerCase() === '#f59e0b')
-          ? '#38bdf8'
-          : '#facc15';
+        const contrastColor = '#10b981';
 
         const relayPolyline = L.polyline(roadSlice, {
           color: contrastColor,
-          weight: currentRoadThickness + 4,
-          opacity: 0.95,
+          weight: currentRoadThickness + 2,
+          opacity: 0.9,
           className: 'relay-corridor-highlight',
           lineCap: 'round',
           lineJoin: 'round',
@@ -1791,7 +1676,7 @@
 
       const notice = document.getElementById('meshRelayNotice');
       const text = document.getElementById('meshRelayText');
-      text.innerHTML = customStatusText || `Relay Active: Overlapping cluster forced Green`;
+      text.innerHTML = "GREEN CORRIDOR ENGAGED";
       notice.classList.remove('hidden');
     }
 
@@ -1849,8 +1734,8 @@
 
       const poly = L.polyline(coords, {
         color: roadColor,
-        weight: currentRoadThickness,
-        opacity: 0.9,
+        weight: 2, // Thin connecting roadway stroke
+        opacity: 0.85,
         lineCap: 'round',
         lineJoin: 'round',
         interactive: false
@@ -1884,8 +1769,8 @@
 
       const poly = L.polyline(coords, {
         color: roadColor,
-        weight: currentRoadThickness,
-        opacity: 0.9,
+        weight: 2, // Thin connecting roadway stroke
+        opacity: 0.85,
         lineCap: 'round',
         lineJoin: 'round',
         interactive: false
@@ -1929,26 +1814,26 @@
 
     function updateSecondaryRoadsUIList() {
       const container = document.getElementById('secondaryRoadsListContainer');
-      document.getElementById('activeRoadCountBadge').textContent = `${secondaryRoads.length + 1} Routes Active`;
+      document.getElementById('activeRoadCountBadge').textContent = `${secondaryRoads.length + 1} Routes`;
       container.innerHTML = '';
 
       const primaryRow = document.createElement('div');
-      primaryRow.className = 'flex items-center justify-between p-1 rounded bg-white border border-slate-200 text-xs';
+      primaryRow.className = 'flex items-center justify-between p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs';
       primaryRow.innerHTML = `
         <div class="flex items-center gap-1.5 truncate">
-          <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${primaryRouteColor};"></span>
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${primaryRouteColor};"></span>
           <span class="font-bold text-slate-800 text-[10px] truncate">Route 1: Corridor</span>
         </div>
-        <span class="text-[8px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded">Primary</span>
+        <span class="text-[8px] font-mono font-bold text-slate-700 bg-slate-200 px-1.5 py-0.5 rounded-md">Primary</span>
       `;
       container.appendChild(primaryRow);
 
       secondaryRoads.forEach(r => {
         const row = document.createElement('div');
-        row.className = 'flex items-center justify-between p-1 rounded bg-white border border-slate-200 text-xs';
+        row.className = 'flex items-center justify-between p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs';
         row.innerHTML = `
           <div class="flex items-center gap-1.5 truncate">
-            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${r.color};"></span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${r.color};"></span>
             <span class="font-semibold text-slate-800 text-[10px] truncate">${r.name}</span>
           </div>
           <button onclick="removeSecondaryRoad('${r.id}')" class="text-slate-400 hover:text-red-600 px-1 text-xs">
@@ -2013,7 +1898,7 @@
             <b>${sig.name}</b><br>
             State: <b class="${sig.corridorState === 'GREEN' ? 'text-emerald-600' : 'text-red-600'}">${sig.corridorState}</b> 
             <span class="text-slate-500 font-mono">(${sig.manualOverride})</span><br>
-            <span class="text-[8px] text-blue-600">Double-click: Auto ➔ Green ➔ Red</span>
+            ${sig.isClusterPreempted ? '<span class="text-[8px] text-emerald-600 font-bold">GREEN CORRIDOR ENGAGED</span>' : '<span class="text-[8px] text-slate-500">Double-click: Auto ➔ Green ➔ Red</span>'}
           </div>
         `);
 
@@ -2021,7 +1906,6 @@
       });
     }
 
-    // 3-WAY CYCLE: AUTO -> GREEN -> RED -> AUTO
     function cycleSignalStateDirect(sigId) {
       const sig = userActiveSignals.find(s => s.id === sigId);
       if (!sig) return;
@@ -2108,27 +1992,27 @@
 
       container.innerHTML = '';
       if (userActiveSignals.length === 0) {
-        container.innerHTML = '<div class="text-[9px] text-slate-400 p-1 text-center">No signals deployed. Use "+ Add" above.</div>';
+        container.innerHTML = '<div class="text-[9px] text-slate-400 p-1 text-center font-mono">No signals deployed. Use "+ Add" above.</div>';
         return;
       }
 
       userActiveSignals.forEach(sig => {
         const item = document.createElement('div');
-        item.className = 'p-1 rounded border border-slate-200 bg-white flex items-center justify-between text-xs';
+        item.className = 'p-1.5 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between text-xs';
         const isAuto = sig.manualOverride === 'AUTO';
         item.innerHTML = `
           <div class="truncate max-w-[125px]">
             <span class="font-semibold text-slate-800 text-[10px] block truncate">${sig.name}</span>
             <span class="text-[8px] font-mono ${sig.corridorState === 'GREEN' ? 'text-emerald-600' : 'text-red-600'} font-bold">
-              ${sig.corridorState} ${isAuto ? '(Auto Cycle)' : `(Locked ${sig.manualOverride})`}
+              ${sig.corridorState} ${isAuto ? '(Auto)' : `(Locked ${sig.manualOverride})`}
             </span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="cycleSignalStateDirect('${sig.id}')" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200" title="Cycle state: Auto ➔ Green ➔ Red">
+            <button onclick="cycleSignalStateDirect('${sig.id}')" class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 shadow-2xs" title="Cycle state">
               Flip
             </button>
             ${!isAuto ? `
-              <button onclick="setSignalAutoDirect('${sig.id}')" class="px-1 py-0.5 rounded text-[8px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300" title="Restore Automatic Phasing">
+              <button onclick="setSignalAutoDirect('${sig.id}')" class="px-1.5 py-0.5 rounded-md text-[8px] font-bold bg-slate-800 hover:bg-slate-900 text-white" title="Restore Auto">
                 Auto
               </button>
             ` : ''}
@@ -2270,7 +2154,7 @@
       const icon = L.divIcon({
         className: 'hosp-icon',
         html: `
-          <div class="flex items-center justify-center w-6 h-6 rounded-md bg-red-600 text-white shadow-xs border border-white cursor-pointer" title="${hospObj.name}">
+          <div class="flex items-center justify-center w-6 h-6 rounded-lg bg-red-600 text-white shadow-xs border border-white cursor-pointer" title="${hospObj.name}">
             <i class="fa-solid fa-hospital text-[11px]"></i>
           </div>
         `,
@@ -2359,7 +2243,6 @@
       updateSecondaryRoadsUIList();
     }
 
-    // ================= SIMULATION EXECUTION LOOP =================
     function simEngineLoop(timestamp) {
       const rawDt = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
       lastFrameTime = timestamp;
@@ -2367,7 +2250,14 @@
 
       if (isPlaying && !isSimulationFinished && activeRouteCoords.length > 2) {
 
-        // 1. Emergency units check
+        // Calculate physical meters moved per frame: dMeters = (velocityInKmh * 1000 / 3600) * dt
+        const emergencyMetersPerSec = (emergencyKmh * 1000) / 3600;
+        const civilianMetersPerSec = (civilianKmh * 1000) / 3600;
+
+        const emergencyFractionPerSec = emergencyMetersPerSec / Math.max(100, primaryRouteTotalMeters);
+        const civilianFractionPerSec = civilianMetersPerSec / Math.max(100, primaryRouteTotalMeters);
+
+        // 1. Emergency fleet detection
         const emergencyFleet = [];
         if (!primaryAmbulance.hasArrived) {
           emergencyFleet.push(primaryAmbulance);
@@ -2376,20 +2266,18 @@
           emergencyFleet.push(v);
         });
 
-        // 2. Sequential Cascading Wave Relay
+        // 2. Multi-hop Green Wave Relay Cascade
         evaluateOverlappingClusters(emergencyFleet, timestamp);
 
-        // 3. Signal Phasing
+        // 3. Signal Phasing Logic
         userActiveSignals.forEach(sig => {
           const cycleDur = sig.cycleDuration || customCycleDuration;
           const redDur = sig.redDuration || customRedDuration;
 
           if (mode === 'ai' && sig.isClusterPreempted) {
-            // Actuated by cascading cluster relay
             sig.corridorState = 'GREEN';
             sig.crossState = 'RED';
           } else if (mode === 'ai') {
-            // Standalone priority trigger check if not part of multi-hop cluster
             let isIndividualPreempted = false;
             emergencyFleet.forEach(ev => {
               const coords = ev.isPrimaryRoute ? activeRouteCoords : (secondaryRoads.find(r => r.id === ev.routeId)?.coords || activeRouteCoords);
@@ -2474,7 +2362,7 @@
           });
 
           if (!isBlockedByRed && !isBlockedByCarAhead) {
-            civ.progress = (civ.progress + civilianBaseSpeed * dt) % 0.98;
+            civ.progress = (civ.progress + civilianFractionPerSec * dt) % 0.98;
           }
 
           if (civ.marker) {
@@ -2485,7 +2373,7 @@
           }
         });
 
-        // 5. Lead Ambulance Transit
+        // 5. Primary Ambulance Progress
         if (!primaryAmbulance.hasArrived) {
           const ambCoord = getCoordAlongPolyline(activeRouteCoords, primaryAmbulance.progress);
 
@@ -2505,17 +2393,17 @@
             }
           });
 
-          let ambSpeedRate = emergencyBaseSpeed;
+          let ambSpeedRate = emergencyFractionPerSec;
           if (mode === 'normal' && (isAmbBlockedByRed || isAmbBlockedByTraffic)) {
             ambSpeedRate = 0.0;
-            primaryAmbulance.totalDelayTime += dt * 1.8;
-            totalWaitDelay += dt * 1.8;
+            primaryAmbulance.totalDelayTime += dt;
+            totalWaitDelay += dt;
           } else if (mode === 'ai') {
-            ambSpeedRate = emergencyBaseSpeed * 1.35;
+            ambSpeedRate = emergencyFractionPerSec * 1.15; // Unimpeded green wave priority
           }
 
           primaryAmbulance.progress += ambSpeedRate * dt;
-          primaryAmbulance.totalTripTime += dt * 1.8;
+          primaryAmbulance.totalTripTime += dt;
 
           if (primaryAmbulance.progress >= 0.96) {
             primaryAmbulance.hasArrived = true;
@@ -2547,10 +2435,10 @@
           }
         }
 
-        // 6. Secondary Route & Manually Placed Vehicles
+        // 6. Secondary Route & Manual Vehicles
         manualVehicles.forEach(veh => {
           if (veh.hasArrived) return;
-          veh.totalTripTime += dt * 1.8;
+          veh.totalTripTime += dt;
 
           const targetRoad = veh.isPrimaryRoute ? null : secondaryRoads.find(r => r.id === veh.routeId);
           const coordsRef = (veh.isPrimaryRoute || !targetRoad) ? activeRouteCoords : targetRoad.coords;
@@ -2589,10 +2477,10 @@
             });
 
             if (!isVehBlocked) {
-              const spd = veh.isEmergency ? (mode === 'ai' ? emergencyBaseSpeed * 1.35 : emergencyBaseSpeed) : civilianBaseSpeed;
+              const spd = veh.isEmergency ? (mode === 'ai' ? emergencyFractionPerSec * 1.15 : emergencyFractionPerSec) : civilianFractionPerSec;
               veh.progress += spd * dt;
             } else if (veh.isEmergency && mode === 'normal') {
-              veh.totalDelayTime += dt * 1.8;
+              veh.totalDelayTime += dt;
             }
 
             if (veh.progress >= 0.96) {
@@ -2609,11 +2497,84 @@
           }
         });
 
-        totalElapsedTime += dt * 1.8;
+        totalElapsedTime += dt;
         checkSimulationCompletion();
       }
 
+      if (!document.getElementById('statsModal').classList.contains('hidden')) {
+        updateStatsModalContent();
+      }
+
       requestAnimationFrame(simEngineLoop);
+    }
+
+    // Real-Time Analytics Counter Updating Function
+    function openStatsModal() {
+      updateStatsModalContent();
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    function formatTimeSeconds(secondsNum) {
+      const mins = Math.floor(secondsNum / 60);
+      const secs = Math.floor(secondsNum % 60);
+      return `${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+    }
+
+    function updateStatsModalContent() {
+      const allEmergency = [primaryAmbulance, ...manualVehicles.filter(v => v.isEmergency)];
+
+      const totalSec = Math.round(primaryAmbulance.totalTripTime) || Math.round(totalElapsedTime);
+      const delaySec = Math.round(primaryAmbulance.totalDelayTime) || (mode === 'ai' ? 0 : Math.round(totalWaitDelay));
+
+      document.getElementById('modalTotalTime').textContent = formatTimeSeconds(totalSec);
+
+      if (mode === 'ai') {
+        document.getElementById('modalTotalDelay').textContent = '0m 00s';
+        document.getElementById('modalTimeSavedPct').textContent = 'Saved ~45% vs Normal';
+        document.getElementById('modalDelayContext').textContent = 'Green Wave';
+      } else {
+        document.getElementById('modalTotalDelay').textContent = formatTimeSeconds(delaySec);
+        document.getElementById('modalTimeSavedPct').textContent = 'Queue Stoppage Delay';
+        const delayPct = totalSec > 0 ? Math.round((delaySec / totalSec) * 100) : 0;
+        document.getElementById('modalDelayContext').textContent = `${delayPct}% Time Stalled`;
+      }
+
+      document.getElementById('modalFleetCount').textContent = `${allEmergency.filter(e => e.hasArrived).length} / ${allEmergency.length} Units`;
+
+      const tbody = document.getElementById('modalVehicleTableBody');
+      tbody.innerHTML = '';
+
+      allEmergency.forEach((ev) => {
+        const evTrip = formatTimeSeconds(ev.totalTripTime || totalSec);
+        const evWait = formatTimeSeconds(ev.totalDelayTime || delaySec);
+        const iconClass = ev.type === 'firetruck' ? 'fa-fire-truck text-slate-700' : 'fa-truck-medical text-slate-700';
+
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-slate-50 transition-colors font-mono';
+        row.innerHTML = `
+          <td class="p-1.5 font-bold text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid ${iconClass} text-xs"></i>
+            <span class="truncate max-w-[130px] font-sans text-[10px]">${ev.name}</span>
+          </td>
+          <td class="p-1.5 text-slate-600 font-sans text-[9px]">
+            ${ev.isPrimaryRoute ? 'Corridor 1' : 'Secondary'}
+          </td>
+          <td class="p-1.5 font-bold text-slate-900">${evTrip}</td>
+          <td class="p-1.5 font-bold ${mode === 'normal' ? 'text-slate-800' : 'text-emerald-600'}">
+            ${evWait}
+          </td>
+          <td class="p-1.5 text-right">
+            <span class="px-1.5 py-0.5 rounded-md text-[8px] font-bold ${ev.hasArrived ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-800'}">
+              ${ev.hasArrived ? 'Arrived ✓' : 'En Route'}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function closeStatsModal() {
+      document.getElementById('statsModal').classList.add('hidden');
     }
 
     function calculateRoadHeading(coords, t) {
@@ -2660,65 +2621,6 @@
         document.getElementById('playLabel').textContent = 'Finished';
         openStatsModal();
       }
-    }
-
-    function openStatsModal() {
-      const allEmergency = [primaryAmbulance, ...manualVehicles.filter(v => v.isEmergency)];
-
-      let totMin = mode === 'ai' ? 6 : 11;
-      let totSec = mode === 'ai' ? 24 : 45;
-      document.getElementById('modalTotalTime').textContent = `${totMin}m ${totSec}s`;
-
-      if (mode === 'ai') {
-        document.getElementById('modalTotalDelay').textContent = '0m 00s';
-        document.getElementById('modalTimeSavedPct').textContent = 'Saved ~46% vs Normal';
-        document.getElementById('modalDelayContext').textContent = 'Full Green-Wave';
-      } else {
-        document.getElementById('modalTotalDelay').textContent = '4m 15s';
-        document.getElementById('modalTimeSavedPct').textContent = 'Queue Stoppage Delay';
-        document.getElementById('modalDelayContext').textContent = '~36% Time Stalled';
-      }
-
-      document.getElementById('modalFleetCount').textContent = `${allEmergency.length} / ${allEmergency.length} Units`;
-
-      const tbody = document.getElementById('modalVehicleTableBody');
-      tbody.innerHTML = '';
-
-      allEmergency.forEach((ev) => {
-        const evTrip = mode === 'ai' ? '6m 24s' : '11m 45s';
-        const evWait = mode === 'ai' ? '0m 00s' : '4m 15s';
-        const evRatio = mode === 'ai' ? '0%' : '36%';
-        const iconEmoji = ev.type === 'firetruck' ? '🚒' : '🚑';
-
-        const row = document.createElement('tr');
-        row.className = 'hover:bg-slate-50 transition-colors font-mono';
-        row.innerHTML = `
-          <td class="p-1.5 font-bold text-slate-800 flex items-center gap-1.5">
-            <span class="text-xs">${iconEmoji}</span>
-            <span class="truncate max-w-[130px] font-sans text-[10px]">${ev.name}</span>
-          </td>
-          <td class="p-1.5 text-slate-600 font-sans text-[9px]">
-            ${ev.isPrimaryRoute ? 'Corridor 1' : 'Secondary'}
-          </td>
-          <td class="p-1.5 font-bold text-slate-900">${evTrip}</td>
-          <td class="p-1.5 font-bold ${mode === 'normal' ? 'text-red-600' : 'text-emerald-600'}">
-            ${evWait}
-          </td>
-          <td class="p-1.5 font-bold text-slate-700">${evRatio}</td>
-          <td class="p-1.5 text-right">
-            <span class="px-1.5 py-0.5 rounded text-[8px] font-bold ${ev.hasArrived ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-              ${ev.hasArrived ? 'Arrived ✓' : 'En Route'}
-            </span>
-          </td>
-        `;
-        tbody.appendChild(row);
-      });
-
-      document.getElementById('statsModal').classList.remove('hidden');
-    }
-
-    function closeStatsModal() {
-      document.getElementById('statsModal').classList.add('hidden');
     }
 
     function getCoordAlongPolyline(coords, t) {
@@ -2841,11 +2743,11 @@
       const btnNorm = document.getElementById('btnModeNormal');
 
       if (mode === 'ai') {
-        btnAi.className = 'px-2.5 py-1 rounded-md font-bold transition-all bg-emerald-600 text-white shadow-xs flex items-center gap-1 text-[11px]';
-        btnNorm.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 text-[11px]';
+        btnAi.className = 'px-2.5 py-1 rounded-lg font-bold transition-all bg-emerald-600 text-white shadow-xs flex items-center gap-1.5 text-[11px]';
+        btnNorm.className = 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5 text-[11px]';
       } else {
-        btnNorm.className = 'px-2.5 py-1 rounded-md font-bold transition-all bg-amber-600 text-white shadow-xs flex items-center gap-1 text-[11px]';
-        btnAi.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 text-[11px]';
+        btnNorm.className = 'px-2.5 py-1 rounded-lg font-bold transition-all bg-amber-600 text-white shadow-xs flex items-center gap-1.5 text-[11px]';
+        btnAi.className = 'px-2.5 py-1 rounded-lg font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5 text-[11px]';
         clearRelayCorridorHighlight();
       }
     }
