@@ -1,538 +1,800 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Green Corridor — Dispatch & Telemetry Hub</title>
-  <!-- Tailwind CSS CDN -->
+  <title>The Green Corridor — Dispatch & Telemetry Transmitter</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Leaflet CSS & JS for Top-Left OSM Mini Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
     }
-    .font-mono-code {
+  </script>
+
+  <style>
+    :root[data-theme="dark"] {
+      --bg-base: #060913;
+      --bg-surface: #0c1322;
+      --bg-card: #131c31;
+      --bg-input: #080d1a;
+      --border-color: #1e293b;
+      --border-accent: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --accent-contrast: #041527;
+      --danger-color: #f43f5e;
+      --warning-color: #fbbf24;
+      --terminal-bg: #03060d;
+    }
+    :root[data-theme="cpsy"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-accent: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-color: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.08);
+      --accent-contrast: #ffffff;
+      --danger-color: #ef4444;
+      --warning-color: #f59e0b;
+      --terminal-bg: #0f172a;
+    }
+    :root[data-theme="light"] {
+      --bg-base: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-input: #ffffff;
+      --border-color: #cbd5e1;
+      --border-accent: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-color: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.08);
+      --accent-contrast: #ffffff;
+      --danger-color: #e11d48;
+      --warning-color: #d97706;
+      --terminal-bg: #0f172a;
+    }
+    :root[data-theme="amber"] {
+      --bg-base: #0c0a09;
+      --bg-surface: #171412;
+      --bg-card: #221c18;
+      --bg-input: #120f0d;
+      --border-color: #3c3228;
+      --border-accent: #f59e0b;
+      --text-main: #fef3c7;
+      --text-muted: #d97706;
+      --accent-color: #f59e0b;
+      --accent-bg: rgba(245, 158, 11, 0.12);
+      --accent-contrast: #451a03;
+      --danger-color: #ef4444;
+      --warning-color: #fbbf24;
+      --terminal-bg: #090807;
+    }
+    :root[data-theme="emerald"] {
+      --bg-base: #030f0b;
+      --bg-surface: #071912;
+      --bg-card: #0c251b;
+      --bg-input: #04130d;
+      --border-color: #133e2c;
+      --border-accent: #10b981;
+      --text-main: #ecfdf5;
+      --text-muted: #6ee7b7;
+      --accent-color: #10b981;
+      --accent-bg: rgba(16, 185, 129, 0.12);
+      --accent-contrast: #022c22;
+      --danger-color: #f43f5e;
+      --warning-color: #f59e0b;
+      --terminal-bg: #020906;
+    }
+    :root[data-theme="cobalt"] {
+      --bg-base: #030712;
+      --bg-surface: #081329;
+      --bg-card: #0e1d3e;
+      --bg-input: #050c1b;
+      --border-color: #1d3557;
+      --border-accent: #06b6d4;
+      --text-main: #e0f2fe;
+      --text-muted: #38bdf8;
+      --accent-color: #06b6d4;
+      --accent-bg: rgba(6, 182, 212, 0.12);
+      --accent-contrast: #082f49;
+      --danger-color: #ef4444;
+      --warning-color: #facc15;
+      --terminal-bg: #020610;
+    }
+    :root[data-theme="crimson"] {
+      --bg-base: #110507;
+      --bg-surface: #1c0a0e;
+      --bg-card: #2b0f16;
+      --bg-input: #150609;
+      --border-color: #4c1d24;
+      --border-accent: #f43f5e;
+      --text-main: #ffe4e6;
+      --text-muted: #fb7185;
+      --accent-color: #f43f5e;
+      --accent-bg: rgba(244, 63, 94, 0.14);
+      --accent-contrast: #4c0519;
+      --danger-color: #f43f5e;
+      --warning-color: #fbbf24;
+      --terminal-bg: #0a0204;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+    }
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+    .theme-input {
+      background-color: var(--bg-input);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .theme-accent {
+      color: var(--accent-color) !important;
+    }
+    .theme-accent-border {
+      border-color: var(--border-accent) !important;
+    }
+    .theme-accent-bg {
+      background-color: var(--accent-bg) !important;
+      color: var(--accent-color) !important;
+    }
+    .theme-terminal {
+      background-color: var(--terminal-bg);
+      border-color: var(--border-color);
+    }
+
+    .leaflet-container {
+      background-color: var(--bg-input);
       font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 2px;
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen text-slate-800">
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Navigation Bar (Matching CampusSync Template) -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-16">
-        <div class="flex items-center">
-          <!-- Logo & Brand -->
-          <div class="flex-shrink-0 flex items-center gap-2">
-            <div class="p-2 bg-emerald-600 rounded-lg text-white shadow-sm">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
-            </div>
-            <div>
-              <span class="font-extrabold text-xl tracking-tight text-slate-900">Green<span class="text-emerald-600">Corridor</span></span>
-              <span class="hidden sm:inline-block ml-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md border border-slate-200">Source Dispatch</span>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Connection Status & Hardware Controls -->
-        <div class="flex items-center gap-3">
-          <!-- ESP32 USB Status Badge -->
-          <div id="hwStatusBadge" class="flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full border border-amber-200 text-xs font-semibold">
-            <span id="hwStatusDot" class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <span id="hwStatusText">ESP32 TX: OFFLINE</span>
-          </div>
-
-          <!-- WebSerial Connect Button -->
-          <button id="btnConnectSerial" onclick="toggleSerialConnection()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span id="btnConnectLabel">Connect ESP32 (USB)</span>
-          </button>
-
-          <!-- Paramedic Dispatch Profile -->
-          <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
-            <div class="h-9 w-9 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white font-bold text-sm shadow">
-              TX
-            </div>
-            <div class="hidden md:block text-left">
-              <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Unit Pilot</div>
-              <div class="text-xs font-bold text-slate-700 leading-tight">ALS Unit KA-01</div>
-            </div>
-          </div>
-        </div>
+  <header class="theme-surface border-b px-4 py-2.5 sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="px-2.5 py-1 rounded-lg border theme-accent-border theme-accent font-mono text-xs font-bold tracking-wider">
+        [TMC:TX]
+      </div>
+      <div>
+        <h1 class="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-2">
+          <span>THE GREEN CORRIDOR</span>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold theme-accent theme-accent-border">DISPATCH CONSOLE</span>
+        </h1>
+        <p class="text-[10px] font-mono opacity-60">Node 1: Ambulance OBU Transmitter & OSRM Auto-Trajectory Engine</p>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero Intro Segment -->
-  <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white py-8 px-4 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="max-w-3xl">
-          <span class="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">Ambulance Telemetry Transmitter</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2 mb-1">Emergency V2X Telemetry Control</h1>
-          <p class="text-emerald-50 text-sm">Broadcast emergency telemetry packets directly through ESP32 #1 over sub-GHz nRF24 to receiving traffic signal units in real time.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl text-center min-w-[110px]">
-            <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-100 block">RF Pipe</span>
-            <span class="text-sm font-mono-code font-extrabold">GCOR1 / CH 88</span>
-          </div>
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl text-center min-w-[110px]">
-            <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-100 block">Packets Sent</span>
-            <span id="heroPacketCount" class="text-sm font-mono-code font-extrabold">0</span>
-          </div>
-        </div>
+    <!-- Header Controls: Theme Dropdown & USB Connection -->
+    <div class="flex items-center gap-2">
+      <!-- Theme Dropdown -->
+      <div class="flex items-center gap-1 text-[11px] font-mono border rounded-lg px-2 py-1 theme-input">
+        <span class="opacity-50 text-[10px] uppercase font-bold">THEME:</span>
+        <select id="themeDropdown" onchange="setTheme(this.value)" class="bg-transparent font-mono font-bold text-xs uppercase cursor-pointer outline-none theme-accent">
+          <option value="cpsy" class="bg-neutral-100 text-blue-600">CAMPUS SYNC (CPSY)</option>
+          <option value="dark" class="bg-neutral-900 text-sky-400">TACTICAL DARK (OBSIDIAN)</option>
+          <option value="amber" class="bg-neutral-900 text-amber-400">AMBER HUD (AVIONICS)</option>
+          <option value="light" class="bg-neutral-100 text-blue-700">CLINICAL LIGHT (NORDIC)</option>
+          <option value="emerald" class="bg-neutral-900 text-emerald-400">CYBER EMERALD (FLIR)</option>
+          <option value="cobalt" class="bg-neutral-900 text-cyan-400">MIDNIGHT COBALT (NAVY)</option>
+          <option value="crimson" class="bg-neutral-900 text-rose-400">CRIMSON ALERT (RESCUE)</option>
+        </select>
       </div>
+
+      <!-- ESP32 Hardware Status Badge -->
+      <div id="hwStatusBadge" class="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-mono border theme-input">
+        <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="statusText" class="text-[11px] font-medium">ESP32 TX: OFFLINE</span>
+      </div>
+
+      <!-- WebSerial Connect Button -->
+      <button id="btnConnectSerial" onclick="toggleSerialConnection()" class="px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wide transition-all border theme-accent-border theme-accent hover:bg-white/10">
+        [CONNECT ESP32]
+      </button>
     </div>
-  </div>
+  </header>
 
-  <!-- Main Content Dashboard Layout -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-    <!-- Top KPI Grid: Quick Overview (Matching CampusSync Cards) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- LEFT COLUMN (4 Cols): Top-Left Mini Map, Route Details, Presets -->
+    <div class="lg:col-span-4 space-y-3">
       
-      <!-- Card 1: Active Route Summary -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Current Vector</span>
-            <span class="px-2 py-0.5 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold tracking-wide uppercase">Route Active</span>
-          </div>
-          <h3 id="cardRouteTitle" class="text-lg font-bold text-slate-900 truncate">Marathahalli Junction</h3>
-          <p class="text-xs text-slate-500 mt-1">To: <span id="cardDestSubtitle" class="font-semibold text-slate-700">Manipal Hospital, Old Airport Rd</span></p>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span>Priority TIER:</span>
-          <span id="cardPriorityBadge" class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">SCALE 4 (CODE RED)</span>
-        </div>
-      </div>
-
-      <!-- Card 2: Dispatch Heartbeat -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Heartbeat Rate</span>
-            <span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold tracking-wide uppercase">Continuous</span>
-          </div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="cardBeaconInterval" class="text-3xl font-extrabold tracking-tight text-slate-900">400</span>
-            <span class="text-sm font-semibold text-slate-500">ms beacon</span>
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span>Auto-Heartbeat:</span>
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="chkAutoHeartbeat" checked onchange="toggleAutoHeartbeat(this.checked)" class="sr-only peer">
-            <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
-          </label>
-        </div>
-      </div>
-
-      <!-- Card 3: Emergency Beacon State -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">SOS Preemption</span>
-            <span id="badgeSosIndicator" class="px-2 py-0.5 bg-red-50 text-red-600 rounded text-[10px] font-bold tracking-wide uppercase animate-pulse">ACTIVE</span>
-          </div>
-          <h3 id="cardSosText" class="text-lg font-extrabold text-red-600">EMERGENCY SOS ACTIVE</h3>
-          <p class="text-xs text-slate-400 mt-1">Transmitting strobe override to holding cross-traffic.</p>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-          <span class="text-xs text-slate-500">Strobe Signal:</span>
-          <button onclick="toggleSosButton()" class="text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1 rounded-lg border border-red-200 transition">
-            Toggle Strobe
-          </button>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Two Column Configuration Layout: Telemetry Form & Scenario Presets -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      
-      <!-- Left 2 Cols: The 6 Telemetry Fields Form -->
-      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2 space-y-6">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-          <div class="flex items-center gap-3">
-            <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-              </svg>
-            </div>
-            <div>
-              <h2 class="text-lg font-bold text-slate-900">Telemetry Payload Form</h2>
-              <p class="text-xs text-slate-400">Strictly formats and dispatches the 6 required datasets to ESP32 #1</p>
-            </div>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
-            6 Datasets Emitted
+      <!-- Top-Left OSM Mini Map Card with Official CARTO Tiles -->
+      <div class="theme-surface border rounded-2xl p-3.5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between pb-1.5 border-b theme-surface">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider theme-accent">
+            [01. MINI MAP // OSRM TRAJECTORY]
+          </span>
+          <span id="mapStatusText" class="text-[9px] font-mono px-1.5 py-0.5 rounded border theme-accent-border theme-accent">
+            OSRM READY
           </span>
         </div>
 
-        <form id="telemetryForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            <!-- Field 1: Ambulance Location -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                1. Ambulance Location
-              </label>
-              <select id="selectLocation" onchange="syncLocationFromSelect(this.value)" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold mb-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <option value="Marathahalli Multiplex, Bengaluru">Preset: Marathahalli Multiplex, Bengaluru</option>
-                <option value="Kundalahalli Gate Junction">Preset: Kundalahalli Gate Junction</option>
-                <option value="Indiranagar 100ft Road Artery">Preset: Indiranagar 100ft Road Artery</option>
-                <option value="Koramangala Sony World Signal">Preset: Koramangala Sony World Signal</option>
-                <option value="MG Road Metro Junction">Preset: MG Road Metro Junction</option>
-                <option value="Whitefield Hope Farm Cir">Preset: Whitefield Hope Farm Cir</option>
-                <option value="custom">-- Custom Freeform Location --</option>
-              </select>
-              <input type="text" id="inputLocation" value="Marathahalli Multiplex, Bengaluru" oninput="updateLiveCardRoute()" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition" placeholder="Enter location landmark..." required>
-            </div>
+        <!-- Leaflet Map Container -->
+        <div id="miniMap" class="w-full h-52 rounded-xl border theme-input overflow-hidden relative"></div>
 
-            <!-- Field 2: Destination Hospital -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                2. Destination Hospital
-              </label>
-              <select id="selectDestination" onchange="syncDestinationFromSelect(this.value)" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold mb-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <option value="Manipal Hospital, Old Airport Rd">Preset: Manipal Hospital, Old Airport Rd</option>
-                <option value="HAL Hospital, Vimanapura">Preset: HAL Hospital, Vimanapura</option>
-                <option value="Sakra World Hospital, Bellandur">Preset: Sakra World Hospital, Bellandur</option>
-                <option value="Apollo Hospital, Bannerghatta">Preset: Apollo Hospital, Bannerghatta</option>
-                <option value="Bowring & Lady Curzon Hospital">Preset: Bowring & Lady Curzon Hospital</option>
-                <option value="custom">-- Custom Freeform Destination --</option>
-              </select>
-              <input type="text" id="inputDestination" value="Manipal Hospital, Old Airport Rd" oninput="updateLiveCardRoute()" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition" placeholder="Enter hospital name..." required>
-            </div>
-
-            <!-- Field 3: Emergency Scale -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                3. Emergency Scale
-              </label>
-              <select id="selectScale" onchange="document.getElementById('inputScale').value = this.value" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold mb-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <option value="Scale 4 (Code Red Priority)">Scale 4 (Code Red Priority)</option>
-                <option value="Scale 3 (Urgent Code Amber)">Scale 3 (Urgent Code Amber)</option>
-                <option value="Scale 2 (Moderate Priority)">Scale 2 (Moderate Priority)</option>
-                <option value="Scale 1 (Routine Monitoring)">Scale 1 (Routine Monitoring)</option>
-              </select>
-              <input type="text" id="inputScale" value="Scale 4 (Code Red Priority)" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-amber-600 focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition" required>
-            </div>
-
-            <!-- Field 4: Criticality -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                4. Criticality
-              </label>
-              <select id="selectCriticality" onchange="document.getElementById('inputCriticality').value = this.value" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold mb-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                <option value="Critical - Severe Trauma / Cardiac">Critical - Severe Trauma / Cardiac</option>
-                <option value="High - Pediatric Emergency Transport">High - Pediatric Emergency Transport</option>
-                <option value="Urgent - Acute Respiratory Distress">Urgent - Acute Respiratory Distress</option>
-                <option value="Stable - Standard En-Route Vitals">Stable - Standard En-Route Vitals</option>
-              </select>
-              <input type="text" id="inputCriticality" value="Critical - Severe Trauma / Cardiac" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-rose-600 focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition" required>
-            </div>
-
-            <!-- Field 5: Current Status -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                5. Current Status
-              </label>
-              <input type="text" id="inputStatus" value="In Transit - Approaching Corridor Wave" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-blue-600 focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition" required>
-              <span class="text-[10px] text-slate-400 mt-1 block">Active transit progress or stoppage bottleneck</span>
-            </div>
-
-            <!-- Field 6: SOS Status -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                6. SOS Status
-              </label>
-              <div class="flex items-center gap-2">
-                <input type="text" id="inputSos" value="EMERGENCY SOS ACTIVE" class="flex-1 text-xs font-bold bg-red-50 border border-red-200 text-red-600 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-red-500 focus:bg-white focus:outline-none transition" required>
-                <button type="button" onclick="toggleSosButton()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition">
-                  Toggle
-                </button>
-              </div>
-              <span class="text-[10px] text-slate-400 mt-1 block">Controls automated preemption flasher at junction</span>
-            </div>
-
+        <!-- OSRM Path Telemetry Details -->
+        <div class="p-2.5 rounded-xl border theme-input text-[11px] font-mono space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="opacity-60">CORRIDOR DISTANCE:</span>
+            <span id="dispOsrmDistance" class="font-bold theme-accent">-- km</span>
           </div>
-
-          <!-- Bottom Submission Bar -->
-          <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="text-xs text-slate-500 font-medium flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              <span>Ready to broadcast over serial to ESP32 #1</span>
-            </div>
-            <button type="submit" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-emerald-600/20 hover:shadow-emerald-600/30 transform active:scale-[0.98] transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-              </svg>
-              <span>Transmit Telemetry to Receiver ESP</span>
-            </button>
+          <div class="flex items-center justify-between">
+            <span class="opacity-60">ESTIMATED TRANSIT (ETA):</span>
+            <span id="dispOsrmEta" class="font-bold theme-accent">-- min</span>
           </div>
-        </form>
+          <div class="flex items-center justify-between">
+            <span class="opacity-60">WAYPOINT COORDINATES:</span>
+            <span id="dispOsrmPoints" class="font-bold opacity-80">-- nodes</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Right 1 Col: Quick Presets & Out-of-Geofence Alert -->
-      <div class="space-y-6">
-        
-        <!-- Scenario Presets (CampusSync Pill Style) -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Scenario Presets</h3>
-              <p class="text-xs text-slate-400">1-click automated mission filing</p>
-            </div>
+      <!-- Quick Scenario Templates -->
+      <div class="theme-surface border rounded-2xl p-3.5 space-y-2 shadow-sm">
+        <span class="text-[11px] font-mono font-bold uppercase tracking-wider opacity-70 block">
+          [SCENARIO TEMPLATES]
+        </span>
+        <div class="grid grid-cols-2 gap-2 font-mono text-[10px]">
+          <button onclick="applyPreset('cardiac')" class="p-2.5 border rounded-xl text-left transition-all hover:border-red-500/60 theme-input">
+            <div class="font-bold text-red-400">CARDIAC CODE RED</div>
+            <div class="text-[9px] opacity-60">Manipal Old Airport Rd</div>
+          </button>
+          <button onclick="applyPreset('trauma')" class="p-2.5 border rounded-xl text-left transition-all hover:border-amber-500/60 theme-input">
+            <div class="font-bold text-amber-400">HIGHWAY TRAUMA</div>
+            <div class="text-[9px] opacity-60">HAL Hospital Corridor</div>
+          </button>
+          <button onclick="applyPreset('pediatric')" class="p-2.5 border rounded-xl text-left transition-all hover:border-blue-500/60 theme-input">
+            <div class="font-bold text-blue-400">NEONATAL CRITICAL</div>
+            <div class="text-[9px] opacity-60">Sakra World Hospital</div>
+          </button>
+          <button onclick="applyPreset('standby')" class="p-2.5 border rounded-xl text-left transition-all hover:border-slate-500 theme-input">
+            <div class="font-bold opacity-70">ROUTINE STANDBY</div>
+            <div class="text-[9px] opacity-60">Sector Patrol Monitoring</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hardware Node Metrics -->
+      <div class="theme-surface border rounded-2xl p-3.5 space-y-2 font-mono text-xs shadow-sm">
+        <span class="text-[10px] font-bold uppercase tracking-wider opacity-60 block">
+          [HARDWARE V2X ALLOCATION]
+        </span>
+        <div class="space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between p-1.5 rounded border theme-input">
+            <span class="opacity-60">NODE 1 (OBU):</span>
+            <span class="font-bold theme-accent">ESP32 #1 + nRF24</span>
           </div>
-
-          <div class="space-y-2">
-            <button type="button" onclick="applyPreset('cardiac')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-red-300 hover:bg-red-50/30 transition group flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-red-600">Cardiac Code Red</div>
-                <div class="text-[11px] text-slate-400">Marathahalli → Manipal Old Airport</div>
-              </div>
-              <span class="text-xs text-slate-300 group-hover:text-red-500 font-bold">Apply →</span>
-            </button>
-
-            <button type="button" onclick="applyPreset('trauma')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/30 transition group flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-amber-600">Highway Multi-Trauma</div>
-                <div class="text-[11px] text-slate-400">Kundalahalli → HAL Hospital</div>
-              </div>
-              <span class="text-xs text-slate-300 group-hover:text-amber-500 font-bold">Apply →</span>
-            </button>
-
-            <button type="button" onclick="applyPreset('pediatric')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/30 transition group flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-blue-600">Neonatal Transfer</div>
-                <div class="text-[11px] text-slate-400">Indiranagar → Sakra World Hospital</div>
-              </div>
-              <span class="text-xs text-slate-300 group-hover:text-blue-500 font-bold">Apply →</span>
-            </button>
-
-            <button type="button" onclick="applyPreset('standby')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition group flex items-center justify-between">
-              <div>
-                <div class="text-xs font-bold text-slate-600">Sector Routine Standby</div>
-                <div class="text-[11px] text-slate-400">MG Road → Bowring Hospital</div>
-              </div>
-              <span class="text-xs text-slate-300 group-hover:text-slate-500 font-bold">Apply →</span>
-            </button>
+          <div class="flex items-center justify-between p-1.5 rounded border theme-input">
+            <span class="opacity-60">NODE 2 (SIGNAL RSU):</span>
+            <span class="font-bold opacity-90">ESP32 #2 + OLED + Buzzer</span>
+          </div>
+          <div class="flex items-center justify-between p-1.5 rounded border theme-input">
+            <span class="opacity-60">RECEIVER DESK:</span>
+            <span class="font-bold opacity-90">Laptop 2 Dashboard</span>
           </div>
         </div>
-
-        <!-- Out-of-Geofence Stuck Override Card -->
-        <div class="bg-red-50/70 p-6 rounded-2xl border border-red-200 shadow-sm space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-red-600 animate-ping"></span>
-            <span class="text-xs font-bold text-red-700 uppercase tracking-wide">Out-of-Geofence Override</span>
-          </div>
-          <p class="text-xs text-red-800/80 leading-relaxed">
-            If the ambulance is held in physical gridlock before reaching the automated geofence radius, transmit this advisory to alert the receiver node.
-          </p>
-          <div class="flex flex-col gap-2 pt-1">
-            <button type="button" onclick="transmitStuckAlert()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs shadow-md shadow-red-600/20 transition flex items-center justify-center gap-1.5">
-              <span>Transmit Stuck Advisory</span>
-            </button>
-            <button type="button" onclick="clearStuckState()" class="w-full bg-white hover:bg-slate-50 text-slate-700 font-semibold py-2 px-3 rounded-xl text-xs border border-slate-200 transition">
-              Resume Normal Transit
-            </button>
-          </div>
-        </div>
-
       </div>
 
     </div>
 
-    <!-- Full-Width Live Activity Log Table (Matching CampusSync Activity Table) -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">Serial Transmission Feed</h3>
-          <p class="text-xs text-slate-400">Continuous USB 115200 baud packet monitor</p>
+    <div class="lg:col-span-8 theme-surface border rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+      
+      <div class="space-y-4">
+        <div class="border-b theme-surface pb-3 flex items-center justify-between">
+          <div>
+            <h2 class="text-xs sm:text-sm font-mono font-bold tracking-tight uppercase theme-accent">
+              [02. TELEMETRY TRANSMISSION PAYLOAD FORM]
+            </h2>
+            <p class="text-[10px] font-mono opacity-60 mt-0.5">
+              Select presets or type custom values. Dispatches to Node 2 Signal Unit and Receiver Console.
+            </p>
+          </div>
+          <div class="text-[10px] font-mono px-2 py-0.5 rounded border theme-accent-border theme-accent font-bold">
+            6 TELEMETRY FIELDS ACTIVE
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="clearActivityLogs()" class="text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 transition">
-            Clear Feed
-          </button>
-          <button onclick="copyLogsToClipboard()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-100 transition">
-            Copy Feed
-          </button>
+
+        <!-- 6 Telemetry Input Fields with Dropdown + Manual Typing -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-mono">
+          
+          <!-- Field 1: Ambulance Location -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[11px] uppercase">1. AMBULANCE LOCATION</span>
+              <span class="text-[9px] opacity-50">ORIGIN JUNCTION</span>
+            </div>
+            <select id="selectLocationPreset" onchange="handleLocationPresetChange(this.value)" class="w-full text-xs font-mono p-2 rounded-xl border theme-input mb-1">
+              <option value="marathahalli">Preset: Marathahalli Multiplex</option>
+              <option value="kundalahalli">Preset: Kundalahalli Gate</option>
+              <option value="indiranagar">Preset: Indiranagar 100ft Road</option>
+              <option value="koramangala">Preset: Koramangala Sony World</option>
+              <option value="mg_road">Preset: MG Road Junction</option>
+              <option value="whitefield">Preset: Whitefield Hope Farm</option>
+              <option value="domlur">Preset: Domlur Flyover Artery</option>
+              <option value="kadubeesanahalli">Preset: Kadubeesanahalli ORR</option>
+              <option value="custom">-- Custom Freeform Text --</option>
+            </select>
+            <input id="inputLocation" type="text" value="Marathahalli Multiplex, Bengaluru" oninput="triggerRouteUpdateDebounced()" class="w-full text-xs font-mono px-3 py-2 rounded-xl border theme-input font-bold" placeholder="Type custom location...">
+          </div>
+
+          <!-- Field 2: Destination Hospital -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[11px] uppercase">2. DESTINATION HOSPITAL</span>
+              <span class="text-[9px] opacity-50">RECEIVING FACILITY</span>
+            </div>
+            <select id="selectDestinationPreset" onchange="handleDestinationPresetChange(this.value)" class="w-full text-xs font-mono p-2 rounded-xl border theme-input mb-1">
+              <option value="manipal_domlur">Preset: Manipal Hospital, Old Airport Rd</option>
+              <option value="hal_hospital">Preset: HAL Hospital, Vimanapura</option>
+              <option value="sakra_world">Preset: Sakra World Hospital, Bellandur</option>
+              <option value="columbia_asia_varthur">Preset: Manipal Hospital, Varthur</option>
+              <option value="apollo_bannerghatta">Preset: Apollo Hospital, Bannerghatta</option>
+              <option value="bowring_hospital">Preset: Bowring & Lady Curzon Hospital</option>
+              <option value="custom">-- Custom Freeform Text --</option>
+            </select>
+            <input id="inputDestination" type="text" value="Manipal Hospital, Old Airport Rd" oninput="triggerRouteUpdateDebounced()" class="w-full text-xs font-mono px-3 py-2 rounded-xl border theme-input font-bold" placeholder="Type custom destination...">
+          </div>
+
+          <!-- Field 3: Emergency Scale -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[11px] uppercase">3. EMERGENCY SCALE</span>
+              <span class="text-[9px] opacity-50">DISPATCH LEVEL</span>
+            </div>
+            <select id="selectScalePreset" onchange="document.getElementById('inputScale').value = this.value" class="w-full text-xs font-mono p-2 rounded-xl border theme-input mb-1">
+              <option value="Scale 4 (Code Red Priority)">Scale 4 (Code Red Priority)</option>
+              <option value="Scale 3 (Urgent Code Amber)">Scale 3 (Urgent Code Amber)</option>
+              <option value="Scale 2 (Moderate Priority)">Scale 2 (Moderate Priority)</option>
+              <option value="Scale 1 (Routine Monitoring)">Scale 1 (Routine Monitoring)</option>
+            </select>
+            <input id="inputScale" type="text" value="Scale 4 (Code Red Priority)" class="w-full text-xs font-mono px-3 py-2 rounded-xl border theme-input font-bold">
+          </div>
+
+          <!-- Field 4: Criticality -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[11px] uppercase">4. CRITICALITY</span>
+              <span class="text-[9px] opacity-50">PATIENT TRIAGE</span>
+            </div>
+            <select id="selectCriticalityPreset" onchange="document.getElementById('inputCriticality').value = this.value" class="w-full text-xs font-mono p-2 rounded-xl border theme-input mb-1">
+              <option value="Critical - Severe Trauma / Cardiac">Critical - Severe Trauma / Cardiac</option>
+              <option value="High - Pediatric Emergency Transport">High - Pediatric Emergency Transport</option>
+              <option value="Urgent - Acute Respiratory Distress">Urgent - Acute Respiratory Distress</option>
+              <option value="Stable - Standard En-Route Vitals">Stable - Standard En-Route Vitals</option>
+            </select>
+            <input id="inputCriticality" type="text" value="Critical - Severe Trauma / Cardiac" class="w-full text-xs font-mono px-3 py-2 rounded-xl border theme-input font-bold">
+          </div>
+
+          <!-- Field 5: Current Status -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[11px] uppercase">5. CURRENT STATUS</span>
+              <span class="text-[9px] opacity-50">AUTO-FILED TRAJECTORY</span>
+            </div>
+            <input id="inputStatus" type="text" value="In Transit - Approaching Corridor Wave" class="w-full text-xs font-mono px-3 py-2 rounded-xl border theme-input font-bold">
+            <span class="text-[9px] font-mono opacity-50 block">Auto-updated with distance and transit ETA upon path filing</span>
+          </div>
+
+          <!-- Field 6: SOS Status -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[11px] uppercase">6. SOS STATUS</span>
+              <span class="text-[9px] opacity-50">FLASHER STROBE STATE</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="inputSos" type="text" value="EMERGENCY SOS ACTIVE" class="flex-1 text-xs font-mono px-3 py-2 rounded-xl border border-red-500/50 bg-red-950/20 text-red-400 font-bold">
+              <button type="button" onclick="toggleSosState()" class="px-3 py-2 border rounded-xl font-mono text-xs font-bold theme-input hover:border-red-400 transition">
+                [TOGGLE]
+              </button>
+            </div>
+            <span class="text-[9px] font-mono opacity-50 block">Flips between ACTIVE strobe preemption and STANDBY</span>
+          </div>
+
         </div>
+
+        <!-- OUT-OF-GEOFENCE EMERGENCY INTERVENTION PANEL -->
+        <div class="p-3.5 rounded-2xl border border-red-500/60 bg-red-950/20 space-y-2 font-mono text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+              <span class="font-bold text-red-400 text-[11px] tracking-wide uppercase">
+                [OUT-OF-GEOFENCE INCIDENT OVERRIDE]
+              </span>
+            </div>
+            <span class="text-[9px] font-bold px-2 py-0.5 rounded border border-red-500/40 text-red-300">
+              RADAR RADIUS: OUTSIDE 1.5 KM
+            </span>
+          </div>
+
+          <p class="text-[10px] text-red-200/80 leading-relaxed">
+            If the ambulance is held in heavy civilian gridlock before reaching the automated geofence radius, transmit this override to notify the Receiver Console and request manual traffic police clearance.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="transmitStuckAlert()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono text-xs font-extrabold tracking-wider transition-all uppercase shadow-md flex items-center justify-center gap-2">
+              <span>[⚠️ TRANSMIT STUCK ADVISORY (OUTSIDE GEOFENCE)]</span>
+            </button>
+
+            <button type="button" onclick="clearStuckState()" class="px-3.5 py-2 rounded-xl border border-neutral-700 hover:border-neutral-500 font-mono text-xs font-semibold opacity-70 hover:opacity-100 theme-input">
+              [CLEAR / MOVING]
+            </button>
+
+            <span id="stuckIndicatorText" class="text-[10px] opacity-70 ml-auto hidden text-red-400 font-bold">
+              • STUCK OVERRIDE BROADCASTED
+            </span>
+          </div>
+        </div>
+
+        <!-- FULL-WIDTH LIVE SERIAL & TELEMETRY MONITOR -->
+        <div class="theme-terminal border rounded-2xl p-3.5 space-y-2 font-mono text-xs shadow-inner">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b theme-surface">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-bold text-[11px] uppercase tracking-wider theme-accent">
+                [LIVE SERIAL & TELEMETRY MONITOR]
+              </span>
+              <span class="text-[9px] px-1.5 py-0.2 rounded border theme-surface opacity-70">
+                115200 8N1
+              </span>
+            </div>
+
+            <!-- Terminal Filter Pills & Actions -->
+            <div class="flex items-center gap-1.5 text-[10px]">
+              <button onclick="setLogFilter('all')" id="btnFilterAll" class="px-2 py-0.5 rounded-lg font-bold border theme-accent-border theme-accent-bg">
+                ALL (<span id="countLogAll">0</span>)
+              </button>
+              <button onclick="setLogFilter('tx')" id="btnFilterTx" class="px-2 py-0.5 rounded-lg opacity-60 hover:opacity-100">
+                TX (<span id="countLogTx">0</span>)
+              </button>
+              <button onclick="setLogFilter('stuck')" id="btnFilterStuck" class="px-2 py-0.5 rounded-lg opacity-60 hover:opacity-100 text-red-400">
+                ALERTS (<span id="countLogStuck">0</span>)
+              </button>
+              <button onclick="clearLogs()" class="px-2 py-0.5 rounded-lg opacity-50 hover:opacity-100 hover:text-red-400">
+                [CLEAR]
+              </button>
+              <button onclick="copyLogs()" class="px-2 py-0.5 rounded-lg opacity-50 hover:opacity-100">
+                [COPY]
+              </button>
+            </div>
+          </div>
+
+          <!-- Terminal Output Screen -->
+          <div id="txLogBox" class="h-40 rounded-xl p-2.5 overflow-y-auto space-y-1 font-mono text-[11px] leading-relaxed select-text" style="background-color: rgba(0,0,0,0.35);">
+            <div class="opacity-40">[SYSTEM] Green Corridor Dispatch Console initialized.</div>
+            <div class="opacity-40">[SYSTEM] Awaiting USB WebSerial link @ 115200 baud or telemetry dispatch trigger...</div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="overflow-x-auto mt-4">
-        <table class="min-w-full divide-y divide-slate-100 text-xs">
-          <thead>
-            <tr class="text-left font-bold text-slate-400 uppercase tracking-wider text-[10px]">
-              <th class="pb-3">Timestamp</th>
-              <th class="pb-3">Packet Seq</th>
-              <th class="pb-3">Dispatched Vector</th>
-              <th class="pb-3">Emergency Priority</th>
-              <th class="pb-3 text-right">Status</th>
-            </tr>
-          </thead>
-          <tbody id="logTableBody" class="divide-y divide-slate-100 font-mono-code text-[11px]">
-            <tr>
-              <td class="py-3 text-slate-400">System Ready</td>
-              <td class="py-3 text-slate-400">#000</td>
-              <td class="py-3 font-sans font-semibold text-slate-600">Awaiting WebSerial or Manual Dispatch</td>
-              <td class="py-3 font-sans">
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">IDLE</span>
-              </td>
-              <td class="py-3 text-right text-slate-400">READY</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Bottom Action Bar -->
+      <div class="pt-3 border-t theme-surface flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-[11px] font-mono opacity-70 flex items-center gap-2">
+          <span>PACKETS TRANSMITTED:</span>
+          <b id="txCounter" class="text-sm font-bold theme-accent">0</b>
+          <span class="opacity-40">| AUTO-ROUTE: ACTIVE</span>
+        </div>
+
+        <button id="btnTransmitMain" onclick="transmitTelemetryPayload()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl border theme-accent-border font-mono text-xs font-extrabold tracking-wider transition-all uppercase shadow-md" style="background-color: var(--accent-color); color: var(--accent-contrast);">
+          [TRANSMIT TELEMETRY TO RECEIVER ESP]
+        </button>
       </div>
+
     </div>
 
   </main>
 
   <script>
-    // State Tracking
-    let serialPort = null;
-    let serialWriter = null;
-    let isSerialConnected = false;
-    let packetSeqCounter = 0;
-    let heartbeatTimer = null;
-
-    // Presets
-    const SCENARIOS = {
-      cardiac: {
-        loc: "Marathahalli Multiplex, Bengaluru",
-        dest: "Manipal Hospital, Old Airport Rd",
-        scale: "Scale 4 (Code Red Priority)",
-        crit: "Critical - Severe Trauma / Cardiac",
-        status: "In Transit - Approaching Corridor Wave",
-        sos: "EMERGENCY SOS ACTIVE"
-      },
-      trauma: {
-        loc: "Kundalahalli Gate Junction",
-        dest: "HAL Hospital, Vimanapura",
-        scale: "Scale 4 (Code Red Priority)",
-        crit: "Critical - Severe Multi-Trauma",
-        status: "In Transit - Approaching Corridor Wave",
-        sos: "EMERGENCY SOS ACTIVE"
-      },
-      pediatric: {
-        loc: "Indiranagar 100ft Road Artery",
-        dest: "Sakra World Hospital, Bellandur",
-        scale: "Scale 3 (Urgent Code Amber)",
-        crit: "High - Pediatric Emergency Transport",
-        status: "In Transit - Neonatal Escort",
-        sos: "EMERGENCY SOS ACTIVE"
-      },
-      standby: {
-        loc: "MG Road Metro Junction",
-        dest: "Bowring & Lady Curzon Hospital",
-        scale: "Scale 1 (Routine Monitoring)",
-        crit: "Stable - Standard En-Route Vitals",
-        status: "Sector Patrol Monitoring",
-        sos: "STANDBY"
-      }
+    // Known Coordinates in Bengaluru for OSRM Route Mapping
+    const BENGALURU_COORDS = {
+      marathahalli: { name: "Marathahalli Multiplex", coord: [12.9562, 77.7011] },
+      kundalahalli: { name: "Kundalahalli Gate", coord: [12.9645, 77.7123] },
+      indiranagar: { name: "Indiranagar 100ft Road", coord: [12.9784, 77.6408] },
+      koramangala: { name: "Koramangala Sony World", coord: [12.9352, 77.6245] },
+      mg_road: { name: "MG Road Junction", coord: [12.9756, 77.6066] },
+      whitefield: { name: "Whitefield Hope Farm", coord: [12.9698, 77.7499] },
+      domlur: { name: "Domlur Flyover Artery", coord: [12.9609, 77.6387] },
+      kadubeesanahalli: { name: "Kadubeesanahalli ORR", coord: [12.9360, 77.6912] },
+      manipal_domlur: { name: "Manipal Hospital, Old Airport Rd", coord: [12.9582, 77.6485] },
+      hal_hospital: { name: "HAL Hospital, Vimanapura", coord: [12.9628, 77.6685] },
+      sakra_world: { name: "Sakra World Hospital, Bellandur", coord: [12.9272, 77.6835] },
+      columbia_asia_varthur: { name: "Manipal Hospital, Varthur", coord: [12.9555, 77.7289] },
+      apollo_bannerghatta: { name: "Apollo Hospital, Bannerghatta", coord: [12.8943, 77.5985] },
+      bowring_hospital: { name: "Bowring & Lady Curzon Hospital", coord: [12.9830, 77.6030] }
     };
 
-    function syncLocationFromSelect(val) {
-      if (val !== 'custom') {
-        document.getElementById('inputLocation').value = val;
-        updateLiveCardRoute();
+    // Official CARTO Basemaps API key
+    const CARTO_KEY = 'cb1_2w3o_1_30b9008f3482b63ef4a4e7f2';
+    const CARTO_TILE_URL = `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`;
+
+    let currentOriginCoord = BENGALURU_COORDS.marathahalli.coord;
+    let currentDestCoord = BENGALURU_COORDS.manipal_domlur.coord;
+
+    let miniMap = null;
+    let routePolyline = null;
+    let originMarker = null;
+    let destMarker = null;
+
+    let serialPort = null;
+    let serialWriter = null;
+    let isConnected = false;
+    let txPacketCount = 0;
+    let routeUpdateTimer = null;
+
+    // Terminal Logging State
+    let logEntries = [];
+    let currentLogFilter = 'all';
+
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('gc_theme', themeName);
+
+      const dropdown = document.getElementById('themeDropdown');
+      if (dropdown && dropdown.value !== themeName) {
+        dropdown.value = themeName;
+      }
+
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+      if (routePolyline) {
+        routePolyline.setStyle({ color: accent });
+      }
+      if (originMarker) {
+        originMarker.setStyle({ color: accent, fillColor: accent });
+      }
+
+      if (miniMap) {
+        setTimeout(() => miniMap.invalidateSize(), 150);
       }
     }
 
-    function syncDestinationFromSelect(val) {
-      if (val !== 'custom') {
-        document.getElementById('inputDestination').value = val;
-        updateLiveCardRoute();
+    function initMiniMap() {
+      miniMap = L.map('miniMap', {
+        center: [12.957, 77.675],
+        zoom: 12,
+        zoomControl: false,
+        attributionControl: false
+      });
+
+      L.tileLayer(CARTO_TILE_URL, {
+        maxZoom: 19,
+        subdomains: 'abcd'
+      }).addTo(miniMap);
+
+      calculateAndDrawRoute();
+    }
+
+    async function calculateAndDrawRoute() {
+      document.getElementById('mapStatusText').textContent = 'ROUTING...';
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${currentOriginCoord[1]},${currentOriginCoord[0]};${currentDestCoord[1]},${currentDestCoord[0]}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.routes && data.routes[0]) {
+          const route = data.routes[0];
+          const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+          const distKm = (route.distance / 1000).toFixed(1);
+          const etaMin = Math.round(route.duration / 60);
+
+          document.getElementById('dispOsrmDistance').textContent = `${distKm} km`;
+          document.getElementById('dispOsrmEta').textContent = `${etaMin} min`;
+          document.getElementById('dispOsrmPoints').textContent = `${coords.length} nodes`;
+
+          const currentStatusVal = document.getElementById('inputStatus').value;
+          if (!currentStatusVal.includes('STUCK')) {
+            document.getElementById('inputStatus').value = `In Transit (OSRM ${distKm}km • ETA ${etaMin}m)`;
+          }
+          document.getElementById('mapStatusText').textContent = 'OSRM FILED';
+
+          const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+
+          if (routePolyline) miniMap.removeLayer(routePolyline);
+          if (originMarker) miniMap.removeLayer(originMarker);
+          if (destMarker) miniMap.removeLayer(destMarker);
+
+          routePolyline = L.polyline(coords, {
+            color: themeAccent,
+            weight: 4,
+            opacity: 0.9,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(miniMap);
+
+          originMarker = L.circleMarker(currentOriginCoord, {
+            radius: 5,
+            color: themeAccent,
+            fillColor: themeAccent,
+            fillOpacity: 1
+          }).addTo(miniMap);
+
+          destMarker = L.circleMarker(currentDestCoord, {
+            radius: 6,
+            color: '#ef4444',
+            fillColor: '#ef4444',
+            fillOpacity: 1
+          }).addTo(miniMap);
+
+          miniMap.fitBounds(routePolyline.getBounds(), { padding: [20, 20] });
+          logMessage(`[OSRM] Trajectory auto-computed: ${distKm} km, ~${etaMin}m transit (${coords.length} waypoints)`, 'system');
+        }
+      } catch (err) {
+        console.warn("OSRM calculation fallback:", err);
+        document.getElementById('mapStatusText').textContent = 'DIRECT LINK';
       }
     }
 
-    function updateLiveCardRoute() {
-      const loc = document.getElementById('inputLocation').value || "Current Location";
-      const dest = document.getElementById('inputDestination').value || "Destination Hospital";
-      document.getElementById('cardRouteTitle').textContent = loc;
-      document.getElementById('cardDestSubtitle').textContent = dest;
+    function triggerRouteUpdateDebounced() {
+      clearTimeout(routeUpdateTimer);
+      routeUpdateTimer = setTimeout(() => {
+        resolveCoordinatesFromInputs();
+        calculateAndDrawRoute();
+      }, 400);
     }
 
-    function toggleSosButton() {
-      const sosInput = document.getElementById('inputSos');
-      const badge = document.getElementById('badgeSosIndicator');
-      const cardText = document.getElementById('cardSosText');
+    function resolveCoordinatesFromInputs() {
+      const locText = document.getElementById('inputLocation').value.toLowerCase();
+      const destText = document.getElementById('inputDestination').value.toLowerCase();
 
-      if (sosInput.value.includes('ACTIVE')) {
-        sosInput.value = 'STANDBY';
-        sosInput.className = 'flex-1 text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-slate-500 focus:outline-none transition';
-        badge.textContent = 'STANDBY';
-        badge.className = 'px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold tracking-wide uppercase';
-        cardText.textContent = 'STANDBY / MONITORING';
-        cardText.className = 'text-lg font-extrabold text-slate-600';
+      for (const [key, obj] of Object.entries(BENGALURU_COORDS)) {
+        if (locText.includes(key) || locText.includes(obj.name.toLowerCase().split(' ')[0])) {
+          currentOriginCoord = obj.coord;
+          break;
+        }
+      }
+      for (const [key, obj] of Object.entries(BENGALURU_COORDS)) {
+        if (destText.includes(key) || destText.includes(obj.name.toLowerCase().split(' ')[0])) {
+          currentDestCoord = obj.coord;
+          break;
+        }
+      }
+    }
+
+    function handleLocationPresetChange(val) {
+      if (val !== 'custom' && BENGALURU_COORDS[val]) {
+        document.getElementById('inputLocation').value = BENGALURU_COORDS[val].name;
+        currentOriginCoord = BENGALURU_COORDS[val].coord;
+        calculateAndDrawRoute();
+      }
+    }
+
+    function handleDestinationPresetChange(val) {
+      if (val !== 'custom' && BENGALURU_COORDS[val]) {
+        document.getElementById('inputDestination').value = BENGALURU_COORDS[val].name;
+        currentDestCoord = BENGALURU_COORDS[val].coord;
+        calculateAndDrawRoute();
+      }
+    }
+
+    function toggleSosState() {
+      const el = document.getElementById('inputSos');
+      if (el.value.includes('ACTIVE')) {
+        el.value = 'STANDBY';
+        el.className = 'flex-1 text-xs font-mono px-3 py-2 rounded-xl border border-neutral-700 bg-neutral-900/40 text-neutral-400 font-bold';
       } else {
-        sosInput.value = 'EMERGENCY SOS ACTIVE';
-        sosInput.className = 'flex-1 text-xs font-bold bg-red-50 border border-red-200 text-red-600 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-red-500 focus:outline-none transition';
-        badge.textContent = 'ACTIVE';
-        badge.className = 'px-2 py-0.5 bg-red-50 text-red-600 rounded text-[10px] font-bold tracking-wide uppercase animate-pulse';
-        cardText.textContent = 'EMERGENCY SOS ACTIVE';
-        cardText.className = 'text-lg font-extrabold text-red-600';
+        el.value = 'EMERGENCY SOS ACTIVE';
+        el.className = 'flex-1 text-xs font-mono px-3 py-2 rounded-xl border border-red-500/50 bg-red-950/20 text-red-400 font-bold';
       }
-      transmitCurrentPayload();
-    }
-
-    function applyPreset(key) {
-      const p = SCENARIOS[key];
-      if (!p) return;
-      document.getElementById('inputLocation').value = p.loc;
-      document.getElementById('inputDestination').value = p.dest;
-      document.getElementById('inputScale').value = p.scale;
-      document.getElementById('inputCriticality').value = p.crit;
-      document.getElementById('inputStatus').value = p.status;
-      document.getElementById('inputSos').value = p.sos;
-
-      updateLiveCardRoute();
-      document.getElementById('cardPriorityBadge').textContent = p.scale.toUpperCase();
-      transmitCurrentPayload();
     }
 
     function transmitStuckAlert() {
-      document.getElementById('inputStatus').value = "STUCK: OUT-OF-GEOFENCE GRIDLOCK";
+      const loc = document.getElementById('inputLocation').value.trim();
+      document.getElementById('inputStatus').value = "STUCK: HEAVY GRIDLOCK OUTSIDE GEOFENCE PERIMETER";
       document.getElementById('inputSos').value = "EMERGENCY SOS ACTIVE [STUCK ADVISORY]";
-      transmitCurrentPayload(true);
+      document.getElementById('inputSos').className = "flex-1 text-xs font-mono px-3 py-2 rounded-xl border border-red-500 bg-red-900/40 text-red-300 font-extrabold animate-pulse";
+      document.getElementById('stuckIndicatorText').classList.remove('hidden');
+
+      transmitTelemetryPayload(true);
+      logMessage(`[⚠️ OUT-OF-GEOFENCE OVERRIDE] Ambulance stuck outside 1.5km geofence near ${loc}! Upstream clearance advisory dispatched.`, 'stuck');
     }
 
     function clearStuckState() {
       document.getElementById('inputStatus').value = "In Transit - Approaching Corridor Wave";
       document.getElementById('inputSos').value = "EMERGENCY SOS ACTIVE";
-      transmitCurrentPayload(false);
+      document.getElementById('inputSos').className = "flex-1 text-xs font-mono px-3 py-2 rounded-xl border border-red-500/50 bg-red-950/20 text-red-400 font-bold";
+      document.getElementById('stuckIndicatorText').classList.add('hidden');
+      logMessage(`[OVERRIDE RESOLVED] Ambulance cleared gridlock, transit resumed.`, 'system');
+      calculateAndDrawRoute();
+      transmitTelemetryPayload(false);
     }
 
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      transmitCurrentPayload();
+    const SCENARIOS = {
+      cardiac: {
+        locKey: 'marathahalli',
+        destKey: 'manipal_domlur',
+        scale: 'Scale 4 (Code Red Priority)',
+        crit: 'Critical - Severe Trauma / Cardiac',
+        sos: 'EMERGENCY SOS ACTIVE'
+      },
+      trauma: {
+        locKey: 'kundalahalli',
+        destKey: 'hal_hospital',
+        scale: 'Scale 4 (Code Red Priority)',
+        crit: 'Critical - Severe Multi-Trauma',
+        sos: 'EMERGENCY SOS ACTIVE'
+      },
+      pediatric: {
+        locKey: 'kadubeesanahalli',
+        destKey: 'sakra_world',
+        scale: 'Scale 3 (Urgent Code Amber)',
+        crit: 'High - Pediatric Emergency Transport',
+        sos: 'EMERGENCY SOS ACTIVE'
+      },
+      standby: {
+        locKey: 'indiranagar',
+        destKey: 'bowring_hospital',
+        scale: 'Scale 1 (Routine Monitoring)',
+        crit: 'Stable - Standard En-Route Vitals',
+        sos: 'STANDBY'
+      }
+    };
+
+    function applyPreset(type) {
+      const p = SCENARIOS[type];
+      if (!p) return;
+      document.getElementById('selectLocationPreset').value = p.locKey;
+      document.getElementById('selectDestinationPreset').value = p.destKey;
+      document.getElementById('inputLocation').value = BENGALURU_COORDS[p.locKey].name;
+      document.getElementById('inputDestination').value = BENGALURU_COORDS[p.destKey].name;
+      document.getElementById('inputScale').value = p.scale;
+      document.getElementById('inputCriticality').value = p.crit;
+      document.getElementById('inputSos').value = p.sos;
+
+      currentOriginCoord = BENGALURU_COORDS[p.locKey].coord;
+      currentDestCoord = BENGALURU_COORDS[p.destKey].coord;
+      calculateAndDrawRoute();
+      logMessage(`[PRESET] Scenario configured: ${type.toUpperCase()}`, 'system');
     }
 
-    // WebSerial Link Management
     async function toggleSerialConnection() {
       if (!navigator.serial) {
-        alertFallbackMessage("WebSerial is not supported in this browser. Please open in Google Chrome, Microsoft Edge, or Opera.");
+        logMessage("[SERIAL ERROR] WebSerial is not supported in this browser. Please use Chrome, Edge, or Opera.", "stuck");
         return;
       }
 
-      if (isSerialConnected) {
-        await disconnectSerial();
+      if (isConnected) {
+        disconnectSerial();
         return;
       }
 
@@ -540,68 +802,72 @@
         serialPort = await navigator.serial.requestPort();
         await serialPort.open({ baudRate: 115200 });
 
-        const textEncoder = new TextEncoderStream();
-        textEncoder.readable.pipeTo(serialPort.writable);
-        serialWriter = textEncoder.writable.getWriter();
-
-        isSerialConnected = true;
-        updateSerialUI(true);
+        isConnected = true;
+        updateConnectionUI(true);
+        logMessage("[SERIAL] Connected to ESP32 @ 115200 baud.", 'system');
         readSerialLoop();
       } catch (err) {
-        console.error("Serial connection failed:", err);
+        logMessage(`[SERIAL ERROR] ${err.message}`, 'stuck');
       }
     }
 
     async function disconnectSerial() {
       try {
-        if (serialWriter) await serialWriter.close();
+        if (serialWriter) {
+          serialWriter.releaseLock();
+          serialWriter = null;
+        }
         if (serialPort) await serialPort.close();
       } catch (e) {}
-      isSerialConnected = false;
-      updateSerialUI(false);
+      isConnected = false;
+      updateConnectionUI(false);
+      logMessage("[SERIAL] Disconnected from ESP32.", 'system');
     }
 
-    function updateSerialUI(connected) {
-      const dot = document.getElementById('hwStatusDot');
-      const text = document.getElementById('hwStatusText');
-      const badge = document.getElementById('hwStatusBadge');
-      const btn = document.getElementById('btnConnectLabel');
+    function updateConnectionUI(connected) {
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      const btn = document.getElementById('btnConnectSerial');
 
       if (connected) {
-        dot.className = 'h-2 w-2 rounded-full bg-emerald-500';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
         text.textContent = 'ESP32 TX: ONLINE';
-        badge.className = 'flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200 text-xs font-semibold';
-        btn.textContent = 'Disconnect USB';
+        btn.textContent = '[DISCONNECT USB]';
       } else {
-        dot.className = 'h-2 w-2 rounded-full bg-amber-500 animate-pulse';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
         text.textContent = 'ESP32 TX: OFFLINE';
-        badge.className = 'flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full border border-amber-200 text-xs font-semibold';
-        btn.textContent = 'Connect ESP32 (USB)';
+        btn.textContent = '[CONNECT ESP32]';
       }
     }
 
     async function readSerialLoop() {
-      while (serialPort && serialPort.readable && isSerialConnected) {
-        const textDecoder = new TextDecoderStream();
-        serialPort.readable.pipeTo(textDecoder.writable);
-        const reader = textDecoder.readable.getReader();
+      let buffer = '';
+      const decoder = new TextDecoder();
+
+      while (serialPort && serialPort.readable && isConnected) {
+        const reader = serialPort.readable.getReader();
         try {
           while (true) {
             const { value, done } = await reader.read();
             if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            let lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              const clean = line.trim();
+              if (clean) logMessage(`[ESP32] ${clean}`, 'system');
+            }
           }
         } catch (e) {
-          console.warn("Serial read closed", e);
+          console.warn("Serial read loop closed", e);
         } finally {
           reader.releaseLock();
         }
       }
     }
 
-    async function transmitCurrentPayload(isStuck = false) {
-      packetSeqCounter++;
-      document.getElementById('heroPacketCount').textContent = packetSeqCounter;
-
+    async function transmitTelemetryPayload(isStuckOverride = false) {
       const payload = {
         location: document.getElementById('inputLocation').value.trim(),
         destination: document.getElementById('inputDestination').value.trim(),
@@ -609,84 +875,109 @@
         criticality: document.getElementById('inputCriticality').value.trim(),
         status: document.getElementById('inputStatus').value.trim(),
         sos: document.getElementById('inputSos').value.trim(),
-        seq: packetSeqCounter
+        is_stuck: isStuckOverride
       };
 
-      const jsonString = JSON.stringify(payload);
+      const jsonStr = JSON.stringify(payload);
+      txPacketCount++;
+      document.getElementById('txCounter').textContent = txPacketCount;
 
-      if (isSerialConnected && serialWriter) {
+      if (isConnected && serialPort && serialPort.writable) {
         try {
-          await serialWriter.write(jsonString + "\n");
-          appendLogRow(payload, "BROADCASTED");
+          const writer = serialPort.writable.getWriter();
+          const encoder = new TextEncoder();
+          await writer.write(encoder.encode(jsonStr + "\n"));
+          writer.releaseLock();
+
+          const logType = isStuckOverride ? 'stuck' : 'tx';
+          logMessage(`[TX #${txPacketCount}] Dispatched to ESP32: ${payload.location} -> ${payload.destination} | ${payload.sos}`, logType);
         } catch (err) {
-          console.error("Transmission error:", err);
-          appendLogRow(payload, "ERR: USB TIMEOUT");
+          logMessage(`[TX ERROR] Failed writing to USB: ${err.message}`, 'stuck');
         }
       } else {
-        // Local simulation fallback
-        appendLogRow(payload, "SIMULATED TX");
+        const logType = isStuckOverride ? 'stuck' : 'tx';
+        logMessage(`[LOCAL TX #${txPacketCount}] Serial offline. Payload verified: ${payload.location} -> ${payload.destination} | ${payload.status}`, logType);
       }
     }
 
-    function toggleAutoHeartbeat(enabled) {
-      if (heartbeatTimer) clearInterval(heartbeatTimer);
-      if (enabled) {
-        heartbeatTimer = setInterval(() => {
-          transmitCurrentPayload();
-        }, 1200);
-      }
-    }
-
-    function appendLogRow(payload, status) {
-      const tbody = document.getElementById('logTableBody');
-      const tr = document.createElement('tr');
+    function logMessage(text, category = 'system') {
       const time = new Date().toLocaleTimeString();
+      const entry = { id: Date.now() + Math.random(), time, text, category };
+      logEntries.push(entry);
 
-      const isAlert = payload.sos.includes('ACTIVE') || payload.status.includes('STUCK');
-
-      tr.innerHTML = `
-        <td class="py-3 text-slate-500">${time}</td>
-        <td class="py-3 text-slate-800 font-bold">#${payload.seq}</td>
-        <td class="py-3 font-sans font-semibold text-slate-800">${payload.location} → ${payload.destination}</td>
-        <td class="py-3 font-sans">
-          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${isAlert ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-emerald-50 text-emerald-600 border border-emerald-100'}">
-            ${payload.scale.split('(')[0].trim()}
-          </span>
-        </td>
-        <td class="py-3 text-right">
-          <span class="font-bold text-[10px] ${status.includes('ERR') ? 'text-red-500' : 'text-emerald-600'}">${status}</span>
-        </td>
-      `;
-
-      tbody.insertBefore(tr, tbody.firstChild);
-
-      // Keep only last 20 rows
-      if (tbody.children.length > 20) {
-        tbody.removeChild(tbody.lastChild);
-      }
+      updateFilterCounts();
+      renderTerminalLogs();
     }
 
-    function clearActivityLogs() {
-      document.getElementById('logTableBody').innerHTML = '';
+    function setLogFilter(filter) {
+      currentLogFilter = filter;
+      ['all', 'tx', 'stuck'].forEach(f => {
+        const btn = document.getElementById('btnFilter' + f.charAt(0).toUpperCase() + f.slice(1));
+        if (btn) {
+          if (f === filter) {
+            btn.className = 'px-2 py-0.5 rounded-lg font-bold border theme-accent-border theme-accent-bg';
+          } else {
+            btn.className = 'px-2 py-0.5 rounded-lg opacity-60 hover:opacity-100';
+          }
+        }
+      });
+      renderTerminalLogs();
     }
 
-    function copyLogsToClipboard() {
-      const rows = Array.from(document.querySelectorAll('#logTableBody tr')).map(r => r.innerText).join('\n');
+    function updateFilterCounts() {
+      document.getElementById('countLogAll').textContent = logEntries.length;
+      document.getElementById('countLogTx').textContent = logEntries.filter(e => e.category === 'tx').length;
+      document.getElementById('countLogStuck').textContent = logEntries.filter(e => e.category === 'stuck').length;
+    }
+
+    function renderTerminalLogs() {
+      const box = document.getElementById('txLogBox');
+      box.innerHTML = '';
+
+      const filtered = logEntries.filter(e => {
+        if (currentLogFilter === 'all') return true;
+        if (currentLogFilter === 'tx') return e.category === 'tx';
+        if (currentLogFilter === 'stuck') return e.category === 'stuck';
+        return true;
+      });
+
+      filtered.forEach(entry => {
+        const div = document.createElement('div');
+        if (entry.category === 'stuck') {
+          div.className = 'text-red-400 font-bold bg-red-950/20 px-1.5 py-0.5 rounded';
+        } else if (entry.category === 'tx') {
+          div.className = 'text-amber-300 font-medium';
+        } else {
+          div.className = 'opacity-70';
+        }
+        div.textContent = `[${entry.time}] ${entry.text}`;
+        box.appendChild(div);
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearLogs() {
+      logEntries = [];
+      updateFilterCounts();
+      renderTerminalLogs();
+    }
+
+    function copyLogs() {
+      const text = logEntries.map(e => `[${e.time}] ${e.text}`).join('\n');
       const tempArea = document.createElement('textarea');
-      tempArea.value = rows;
+      tempArea.value = text;
       document.body.appendChild(tempArea);
       tempArea.select();
       document.execCommand('copy');
       document.body.removeChild(tempArea);
-    }
-
-    function alertFallbackMessage(msg) {
-      console.log(msg);
+      logMessage("[CLIPBOARD] Terminal logs copied to clipboard.", 'system');
     }
 
     window.onload = function() {
-      updateLiveCardRoute();
-      toggleAutoHeartbeat(true);
+      const savedTheme = localStorage.getItem('gc_theme') || 'dark';
+      setTheme(savedTheme);
+      initMiniMap();
     };
   </script>
 </body>

@@ -1,318 +1,575 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Green Corridor — Destination Receiver Console</title>
-  <!-- Tailwind CSS CDN -->
+  <title>The Green Corridor — Receiver Telemetry Dashboard</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Leaflet CSS & JS for Top-Left OSM Mini Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
     }
-    .font-mono-code {
+  </script>
+
+  <style>
+    :root[data-theme="dark"] {
+      --bg-base: #060913;
+      --bg-surface: #0c1322;
+      --bg-card: #131c31;
+      --bg-input: #080d1a;
+      --border-color: #1e293b;
+      --border-accent: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --accent-contrast: #041527;
+      --danger-color: #f43f5e;
+      --warning-color: #fbbf24;
+    }
+    :root[data-theme="cpsy"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-accent: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-color: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.08);
+      --accent-contrast: #ffffff;
+      --danger-color: #ef4444;
+      --warning-color: #f59e0b;
+    }
+    :root[data-theme="light"] {
+      --bg-base: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-input: #ffffff;
+      --border-color: #cbd5e1;
+      --border-accent: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-color: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.08);
+      --accent-contrast: #ffffff;
+      --danger-color: #e11d48;
+      --warning-color: #d97706;
+    }
+    :root[data-theme="amber"] {
+      --bg-base: #0c0a09;
+      --bg-surface: #171412;
+      --bg-card: #221c18;
+      --bg-input: #120f0d;
+      --border-color: #3c3228;
+      --border-accent: #f59e0b;
+      --text-main: #fef3c7;
+      --text-muted: #d97706;
+      --accent-color: #f59e0b;
+      --accent-bg: rgba(245, 158, 11, 0.12);
+      --accent-contrast: #451a03;
+      --danger-color: #ef4444;
+      --warning-color: #fbbf24;
+    }
+    :root[data-theme="emerald"] {
+      --bg-base: #030f0b;
+      --bg-surface: #071912;
+      --bg-card: #0c251b;
+      --bg-input: #04130d;
+      --border-color: #133e2c;
+      --border-accent: #10b981;
+      --text-main: #ecfdf5;
+      --text-muted: #6ee7b7;
+      --accent-color: #10b981;
+      --accent-bg: rgba(16, 185, 129, 0.12);
+      --accent-contrast: #022c22;
+      --danger-color: #f43f5e;
+      --warning-color: #f59e0b;
+    }
+    :root[data-theme="cobalt"] {
+      --bg-base: #030712;
+      --bg-surface: #081329;
+      --bg-card: #0e1d3e;
+      --bg-input: #050c1b;
+      --border-color: #1d3557;
+      --border-accent: #06b6d4;
+      --text-main: #e0f2fe;
+      --text-muted: #38bdf8;
+      --accent-color: #06b6d4;
+      --accent-bg: rgba(6, 182, 212, 0.12);
+      --accent-contrast: #082f49;
+      --danger-color: #ef4444;
+      --warning-color: #facc15;
+    }
+    :root[data-theme="crimson"] {
+      --bg-base: #110507;
+      --bg-surface: #1c0a0e;
+      --bg-card: #2b0f16;
+      --bg-input: #150609;
+      --border-color: #4c1d24;
+      --border-accent: #f43f5e;
+      --text-main: #ffe4e6;
+      --text-muted: #fb7185;
+      --accent-color: #f43f5e;
+      --accent-bg: rgba(244, 63, 94, 0.14);
+      --accent-contrast: #4c0519;
+      --danger-color: #f43f5e;
+      --warning-color: #fbbf24;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+    }
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+    .theme-input {
+      background-color: var(--bg-input);
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    .theme-accent {
+      color: var(--accent-color) !important;
+    }
+    .theme-accent-border {
+      border-color: var(--border-accent) !important;
+    }
+    .theme-accent-bg {
+      background-color: var(--accent-bg) !important;
+      color: var(--accent-color) !important;
+    }
+
+    .leaflet-container {
+      background-color: var(--bg-input);
       font-family: 'JetBrains Mono', monospace;
     }
-    @keyframes alertGlow {
-      0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.25); }
-      50% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.65); }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
     }
-    .alert-glow-box {
-      animation: alertGlow 1.8s infinite ease-in-out;
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 2px;
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen text-slate-800">
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-36">
 
-  <!-- Navigation Bar (Matching CampusSync Template) -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-16">
-        <div class="flex items-center">
-          <!-- Logo & Brand -->
-          <div class="flex-shrink-0 flex items-center gap-2">
-            <div class="p-2 bg-blue-600 rounded-lg text-white shadow-sm">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-              </svg>
-            </div>
-            <div>
-              <span class="font-extrabold text-xl tracking-tight text-slate-900">Green<span class="text-blue-600">Corridor</span></span>
-              <span class="hidden sm:inline-block ml-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md border border-slate-200">Destination Hub</span>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Connection Status & Audio Control -->
-        <div class="flex items-center gap-3">
-          <!-- ESP32 RX Status Badge -->
-          <div id="rxStatusBadge" class="flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full border border-amber-200 text-xs font-semibold">
-            <span id="rxStatusDot" class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
-            <span id="rxStatusText">ESP32 RX: OFFLINE</span>
-          </div>
-
-          <!-- WebSerial Connect Button -->
-          <button id="btnConnectRx" onclick="toggleRxConnection()" class="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
-            <span id="btnConnectRxLabel">Connect ESP32 (USB)</span>
-          </button>
-
-          <!-- Audio Chime Toggle -->
-          <button onclick="toggleAudioChime()" id="btnAudioChime" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition" title="Toggle Synthesized Emergency Chime">
-            <svg id="audioIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-            </svg>
-          </button>
-
-          <!-- Hospital Node Avatar -->
-          <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
-            <div class="h-9 w-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow">
-              RX
-            </div>
-            <div class="hidden md:block text-left">
-              <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Receiving Node</div>
-              <div class="text-xs font-bold text-slate-700 leading-tight">Manipal ER Desk</div>
-            </div>
-          </div>
-        </div>
+  <header class="theme-surface border-b px-4 py-2.5 sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="px-2.5 py-1 rounded-lg border theme-accent-border theme-accent font-mono text-xs font-bold tracking-wider">
+        [TMC:RX]
+      </div>
+      <div>
+        <h1 class="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-2">
+          <span>THE GREEN CORRIDOR</span>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-bold theme-accent theme-accent-border">RECEIVER CONSOLE</span>
+        </h1>
+        <p class="text-[10px] font-mono opacity-60">Node 2: Signal RSU & Hospital Gateway Receiver</p>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero Intro Segment -->
-  <div id="heroBannerContainer" class="bg-gradient-to-r from-blue-600 via-indigo-700 to-slate-900 text-white py-8 px-4 shadow-sm transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="max-w-3xl">
-          <span id="heroPreemptBadge" class="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">Hospital Gateway Node</span>
-          <h1 id="heroTitleText" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2 mb-1">Inbound Emergency Telemetry Feed</h1>
-          <p id="heroSubtitleText" class="text-blue-100 text-sm">Real-time wireless V2X feed captured via Receiver ESP32 #2. Signals preemption authorized along transit artery.</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl text-center min-w-[120px]">
-            <span class="text-[10px] uppercase font-bold tracking-wider text-blue-100 block">Packets Logged</span>
-            <span id="statRxCounter" class="text-base font-mono-code font-extrabold">0</span>
-          </div>
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl text-center min-w-[120px]">
-            <span class="text-[10px] uppercase font-bold tracking-wider text-blue-100 block">Last Packet</span>
-            <span id="statLastPacketTime" class="text-xs font-mono-code font-bold">--:--:--</span>
-          </div>
-        </div>
+    <!-- Controls: Theme Selector + USB Link + Audio -->
+    <div class="flex items-center gap-2">
+      <!-- Theme Dropdown -->
+      <div class="flex items-center gap-1 text-[11px] font-mono border rounded-lg px-2 py-1 theme-input">
+        <span class="opacity-50 text-[10px] uppercase font-bold">THEME:</span>
+        <select id="themeDropdown" onchange="setTheme(this.value)" class="bg-transparent font-mono font-bold text-xs uppercase cursor-pointer outline-none theme-accent">
+          <option value="cpsy" class="bg-neutral-100 text-blue-600">CAMPUS SYNC (CPSY)</option>
+          <option value="dark" class="bg-neutral-900 text-sky-400">TACTICAL DARK (OBSIDIAN)</option>
+          <option value="amber" class="bg-neutral-900 text-amber-400">AMBER HUD (AVIONICS)</option>
+          <option value="light" class="bg-neutral-100 text-blue-700">CLINICAL LIGHT (NORDIC)</option>
+          <option value="emerald" class="bg-neutral-900 text-emerald-400">CYBER EMERALD (FLIR)</option>
+          <option value="cobalt" class="bg-neutral-900 text-cyan-400">MIDNIGHT COBALT (NAVY)</option>
+          <option value="crimson" class="bg-neutral-900 text-rose-400">CRIMSON ALERT (RESCUE)</option>
+        </select>
       </div>
+
+      <!-- Receiver Link Badge -->
+      <div id="rxStatusBadge" class="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-mono border theme-input">
+        <span id="rxDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="rxText" class="text-[11px] font-medium">ESP32 RX: OFFLINE</span>
+      </div>
+
+      <button id="btnConnectRx" onclick="toggleRxConnection()" class="px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wide transition-all border theme-accent-border theme-accent hover:bg-white/10">
+        [CONNECT ESP32]
+      </button>
+
+      <button onclick="toggleAudioChime()" id="btnAudioToggle" class="px-2.5 py-1 rounded-lg text-xs font-mono border theme-input opacity-70 hover:opacity-100" title="Toggle Synthesized Emergency Chime">
+        <span id="audioLabel">[CHIME: OFF]</span>
+      </button>
     </div>
-  </div>
+  </header>
 
-  <!-- Main Content Dashboard Layout -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 space-y-4">
 
-    <!-- Out-of-Geofence Critical Alert Banner (Hidden by default) -->
-    <div id="stuckAlertBanner" class="hidden rounded-2xl border-2 border-red-500 bg-red-50 p-5 shadow-md flex items-start gap-4 alert-glow-box">
-      <div class="p-3 bg-red-600 text-white rounded-xl">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-        </svg>
-      </div>
-      <div class="flex-1">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-red-600 text-white font-extrabold text-[10px] uppercase tracking-wider">Critical Bottleneck</span>
-          <h2 class="text-base font-extrabold text-red-900 uppercase">Ambulance Trapped Outside Automated Geofence</h2>
+    <!-- Out-of-Geofence Gridlock Stoppage Banner (Hidden by default) -->
+    <div id="stuckAlertBanner" class="hidden rounded-2xl border-2 border-red-500 bg-red-950/40 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div class="flex items-center gap-3">
+        <div class="px-2.5 py-1.5 rounded-xl bg-red-600 text-white font-mono text-xs font-extrabold animate-ping">
+          [CRITICAL BOTTLENECK]
         </div>
-        <p class="text-xs text-red-700 mt-1 font-medium leading-relaxed">
-          Ambulance is halted in heavy civilian traffic beyond the 1.5km geofence perimeter. Requesting immediate upstream traffic police intervention.
-        </p>
+        <div>
+          <h2 class="text-xs sm:text-sm font-mono font-extrabold text-red-300 tracking-wide uppercase">
+            🚨 OUT-OF-GEOFENCE GRIDLOCK REPORTED — AMBULANCE HELD IN TRAFFIC
+          </h2>
+          <p class="text-[11px] font-mono text-red-200/90 mt-0.5" id="stuckBannerSubtext">
+            Ambulance is trapped outside automated 1.5km geofence. Requesting immediate upstream traffic police intervention.
+          </p>
+        </div>
       </div>
-      <span class="hidden sm:inline-block text-[10px] font-bold px-3 py-1 rounded-lg bg-red-100 text-red-800 uppercase tracking-widest border border-red-200">
-        Police Clearance Required
+      <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg border border-red-400 text-red-300 uppercase tracking-widest bg-red-900/30">
+        UPSTREAM CLEARANCE REQUIRED
       </span>
     </div>
 
-    <!-- The 6 Core Telemetry Cards (Matching CampusSync rounded-2xl card look) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <!-- Card 1: Ambulance Location -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Field 01</span>
-            <span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold tracking-wide uppercase">Origin Landmark</span>
-          </div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">1. Ambulance Location</span>
-          <div id="dispLocation" class="text-xl font-extrabold text-slate-900 mt-2 break-words">
-            Awaiting packet...
-          </div>
+    <!-- Active SOS Strobe Clearance Banner -->
+    <div id="sosBanner" class="hidden rounded-2xl border border-red-500/80 bg-red-950/30 p-4 flex items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-3">
+        <div class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-mono text-xs font-bold animate-pulse">
+          [PRIORITY ALERT]
         </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>Current Position Landmark</span>
-          <span class="font-mono-code font-bold text-slate-600">GPS / Junction</span>
+        <div>
+          <h2 class="text-xs sm:text-sm font-mono font-extrabold text-red-400 tracking-wide uppercase">
+            EMERGENCY AMBULANCE APPROACHING CORRIDOR PERIMETER
+          </h2>
+          <p class="text-[11px] font-mono text-red-200/80 mt-0.5" id="bannerSubtext">
+            Signal preemption wave authorized • Cross-traffic held at solid RED
+          </p>
         </div>
       </div>
-
-      <!-- Card 2: Destination Hospital -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Field 02</span>
-            <span class="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded text-[10px] font-bold tracking-wide uppercase">Receiving Medical Center</span>
-          </div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">2. Destination Hospital</span>
-          <div id="dispDestination" class="text-xl font-extrabold text-slate-900 mt-2 break-words">
-            Awaiting packet...
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>Designated Emergency Room</span>
-          <span class="font-mono-code font-bold text-indigo-600">ER Ready</span>
-        </div>
-      </div>
-
-      <!-- Card 3: Emergency Scale -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Field 03</span>
-            <span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded text-[10px] font-bold tracking-wide uppercase">Triage Tier</span>
-          </div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">3. Emergency Scale</span>
-          <div id="dispScale" class="text-xl font-extrabold text-amber-600 mt-2 break-words">
-            Awaiting packet...
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>Dispatch Urgency Category</span>
-          <span id="badgeScaleShort" class="font-mono-code font-bold text-amber-600">--</span>
-        </div>
-      </div>
-
-      <!-- Card 4: Patient Criticality -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Field 04</span>
-            <span class="px-2 py-0.5 bg-rose-50 text-rose-600 rounded text-[10px] font-bold tracking-wide uppercase">Clinical Acuity</span>
-          </div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">4. Patient Criticality</span>
-          <div id="dispCriticality" class="text-xl font-extrabold text-rose-600 mt-2 break-words">
-            Awaiting packet...
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>Clinical Urgency Level</span>
-          <span class="font-mono-code font-bold text-rose-600">High Care</span>
-        </div>
-      </div>
-
-      <!-- Card 5: Current Status -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Field 05</span>
-            <span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[10px] font-bold tracking-wide uppercase">Transit Stage</span>
-          </div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">5. Current Status</span>
-          <div id="dispStatus" class="text-xl font-extrabold text-blue-600 mt-2 break-words">
-            Awaiting packet...
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>Arterial Trajectory</span>
-          <span class="font-mono-code font-bold text-blue-600">Transit Flow</span>
-        </div>
-      </div>
-
-      <!-- Card 6: SOS Status -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs font-semibold tracking-wider uppercase text-slate-400">Field 06</span>
-            <span id="badgeSosPill" class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold tracking-wide uppercase">STANDBY</span>
-          </div>
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">6. SOS Status</span>
-          <div id="dispSos" class="text-xl font-extrabold text-slate-400 mt-2 break-words">
-            STANDBY
-          </div>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-          <span>Signal Strobe Actuation</span>
-          <span id="dispPreemptionBadge" class="font-mono-code font-bold text-slate-500">Normal Signals</span>
-        </div>
-      </div>
-
+      <span class="text-[9px] font-mono font-bold px-2.5 py-1 rounded-lg border border-red-500 text-red-400 uppercase tracking-widest">
+        RADIO LINK ENGAGED
+      </span>
     </div>
 
-    <!-- Inbound Live Packet Activity Feed (Matching CampusSync Activity Table) -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">Inbound Radio Packet Feed</h3>
-          <p class="text-xs text-slate-400">Packets reassembled from ESP32 #2 via nRF24 sub-GHz receiver</p>
+    <!-- Main Grid: Top-Left Mini Map (4 Cols) + 6 Core Telemetry Cards (8 Cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      
+      <!-- TOP-LEFT COLUMN: OSM Mini Map & Radio Metrics -->
+      <div class="lg:col-span-4 space-y-3">
+        
+        <!-- OSM Mini Map Card with Official CARTO Tiles -->
+        <div class="theme-surface border rounded-2xl p-3.5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between pb-1.5 border-b theme-surface">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider theme-accent">
+              [OSM LOCATION RADAR]
+            </span>
+            <span id="rxMapStatus" class="text-[9px] font-mono px-1.5 py-0.5 rounded border theme-accent-border theme-accent">
+              AWAITING V2X
+            </span>
+          </div>
+
+          <!-- Leaflet Mini Map Container -->
+          <div id="rxMiniMap" class="w-full h-52 rounded-xl border theme-input overflow-hidden relative"></div>
+
+          <!-- Live Routing Telemetry -->
+          <div class="p-2.5 rounded-xl border theme-input text-[11px] font-mono space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="opacity-60">CORRIDOR STATUS:</span>
+              <span id="dispRxMapCorridor" class="font-bold theme-accent">MONITORING</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="opacity-60">TRACKED VEHICLE:</span>
+              <span id="dispRxMapVehicle" class="font-bold opacity-80">ALS UNIT KA-01</span>
+            </div>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="clearRxLogs()" class="text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 transition">
-            Clear Feed
-          </button>
+
+        <!-- Hardware Link Performance Metrics -->
+        <div class="theme-surface border rounded-2xl p-3.5 space-y-2 font-mono text-xs shadow-sm">
+          <span class="text-[10px] font-bold uppercase tracking-wider opacity-60 block">
+            [RECEIVER LINK DIAGNOSTICS]
+          </span>
+          <div class="space-y-1.5 text-[11px]">
+            <div class="flex items-center justify-between p-1.5 rounded border theme-input">
+              <span class="opacity-60">PACKETS RECEIVED:</span>
+              <b id="statRxPackets" class="font-bold theme-accent">0</b>
+            </div>
+            <div class="flex items-center justify-between p-1.5 rounded border theme-input">
+              <span class="opacity-60">LAST HEARTBEAT:</span>
+              <span id="statLastTime" class="opacity-90">--:--:--</span>
+            </div>
+            <div class="flex items-center justify-between p-1.5 rounded border theme-input">
+              <span class="opacity-60">SIGNAL RSU NODE:</span>
+              <span class="font-bold theme-accent">ESP32 #2 + OLED</span>
+            </div>
+          </div>
         </div>
+
       </div>
 
-      <div class="overflow-x-auto mt-4">
-        <table class="min-w-full divide-y divide-slate-100 text-xs">
-          <thead>
-            <tr class="text-left font-bold text-slate-400 uppercase tracking-wider text-[10px]">
-              <th class="pb-3">Timestamp</th>
-              <th class="pb-3">Packet Seq</th>
-              <th class="pb-3">Location & Destination</th>
-              <th class="pb-3">Triage / Criticality</th>
-              <th class="pb-3 text-right">SOS Signal</th>
-            </tr>
-          </thead>
-          <tbody id="rxLogTableBody" class="divide-y divide-slate-100 font-mono-code text-[11px]">
-            <tr>
-              <td class="py-3 text-slate-400">System Ready</td>
-              <td class="py-3 text-slate-400">#000</td>
-              <td class="py-3 font-sans font-semibold text-slate-600">Listening for V2X broadcasts on RF Ch 88...</td>
-              <td class="py-3 font-sans text-slate-400">--</td>
-              <td class="py-3 text-right text-slate-400">STANDBY</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+        <!-- Card 1: Ambulance Location -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
+          <div class="flex items-center justify-between text-[10px] opacity-60">
+            <span>[FIELD 01]</span>
+            <span class="text-[9px] font-bold">CURRENT POSITION</span>
+          </div>
+          <span class="text-xs uppercase font-bold opacity-70 block">1. Ambulance Location</span>
+          <div class="text-sm sm:text-base font-bold text-white tracking-tight break-words py-1" id="dispLocation">
+            Awaiting incoming packet...
+          </div>
+          <div class="text-[10px] opacity-50">Originating intersection or GPS landmark</div>
+        </div>
+
+        <!-- Card 2: Destination Hospital -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
+          <div class="flex items-center justify-between text-[10px] opacity-60">
+            <span>[FIELD 02]</span>
+            <span class="text-[9px] font-bold">RECEIVING NODE</span>
+          </div>
+          <span class="text-xs uppercase font-bold opacity-70 block">2. Destination Hospital</span>
+          <div class="text-sm sm:text-base font-bold text-white tracking-tight break-words py-1" id="dispDestination">
+            Awaiting incoming packet...
+          </div>
+          <div class="text-[10px] opacity-50">Designated emergency medical facility</div>
+        </div>
+
+        <!-- Card 3: Emergency Scale -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
+          <div class="flex items-center justify-between text-[10px] opacity-60">
+            <span>[FIELD 03]</span>
+            <span class="text-[9px] font-bold">PRIORITY CODE</span>
+          </div>
+          <span class="text-xs uppercase font-bold opacity-70 block">3. Emergency Scale</span>
+          <div class="text-sm sm:text-base font-bold text-amber-400 py-1" id="dispScale">
+            Awaiting incoming packet...
+          </div>
+          <div class="text-[10px] opacity-50">Triage dispatch priority categorization</div>
+        </div>
+
+        <!-- Card 4: Criticality -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
+          <div class="flex items-center justify-between text-[10px] opacity-60">
+            <span>[FIELD 04]</span>
+            <span class="text-[9px] font-bold">PATIENT URGENCY</span>
+          </div>
+          <span class="text-xs uppercase font-bold opacity-70 block">4. Criticality</span>
+          <div class="text-sm sm:text-base font-bold text-rose-400 py-1" id="dispCriticality">
+            Awaiting incoming packet...
+          </div>
+          <div class="text-[10px] opacity-50">Clinical urgency evaluation</div>
+        </div>
+
+        <!-- Card 5: Current Status -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
+          <div class="flex items-center justify-between text-[10px] opacity-60">
+            <span>[FIELD 05]</span>
+            <span class="text-[9px] font-bold">DISPATCH STAGE</span>
+          </div>
+          <span class="text-xs uppercase font-bold opacity-70 block">5. Current Status</span>
+          <div class="text-sm sm:text-base font-bold text-blue-300 py-1" id="dispStatus">
+            Awaiting incoming packet...
+          </div>
+          <div class="text-[10px] opacity-50">Active mission trajectory and transit progress</div>
+        </div>
+
+        <!-- Card 6: SOS Status -->
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
+          <div class="flex items-center justify-between text-[10px] opacity-60">
+            <span>[FIELD 06]</span>
+            <span class="text-[9px] font-bold">PREEMPTION STROBE</span>
+          </div>
+          <span class="text-xs uppercase font-bold opacity-70 block">6. SOS Status</span>
+          <div class="text-sm sm:text-base font-extrabold py-1" id="dispSos">
+            <span class="opacity-50">STANDBY</span>
+          </div>
+          <div class="text-[10px] opacity-50">Emergency flasher / priority beacon state</div>
+        </div>
+
       </div>
+
     </div>
 
   </main>
 
-  <script>
-    let rxSerialPort = null;
-    let isRxConnected = false;
-    let totalRxCount = 0;
-    let audioChimeAllowed = false;
-    let audioCtx = null;
+  <aside class="fixed bottom-0 left-0 right-0 z-50 theme-surface border-t shadow-2xl transition-all font-mono text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between border-b theme-surface text-[10px]">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-bold tracking-wider uppercase theme-accent">[LIVE NOTIFICATION & EVENT STREAM]</span>
+        <span id="notificationCountBadge" class="px-1.5 py-0.2 rounded border theme-input opacity-70">0 EVENTS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="clearNotificationLogs()" class="opacity-50 hover:opacity-100">[CLEAR FEED]</button>
+      </div>
+    </div>
 
-    // WebSerial Connection Management
+    <!-- Notification Drawer List Box -->
+    <div id="notificationLogBox" class="max-w-7xl mx-auto px-4 py-2 max-h-24 overflow-y-auto space-y-1 text-[11px] opacity-90 theme-input">
+      <div class="opacity-40">Listening for telemetry packets from ESP32 #2 over USB WebSerial...</div>
+    </div>
+  </aside>
+
+  <script>
+    const BENGALURU_COORDS = {
+      marathahalli: [12.9562, 77.7011],
+      kundalahalli: [12.9645, 77.7123],
+      indiranagar: [12.9784, 77.6408],
+      koramangala: [12.9352, 77.6245],
+      mg_road: [12.9756, 77.6066],
+      whitefield: [12.9698, 77.7499],
+      domlur: [12.9609, 77.6387],
+      kadubeesanahalli: [12.9360, 77.6912],
+      manipal_domlur: [12.9582, 77.6485],
+      hal_hospital: [12.9628, 77.6685],
+      sakra_world: [12.9272, 77.6835],
+      columbia_asia_varthur: [12.9555, 77.7289],
+      apollo_bannerghatta: [12.8943, 77.5985],
+      bowring_hospital: [12.9830, 77.6030]
+    };
+
+    // Official CARTO Basemaps API key
+    const CARTO_KEY = 'cb1_2w3o_1_30b9008f3482b63ef4a4e7f2';
+    const CARTO_TILE_URL = `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`;
+
+    let rxMiniMap = null;
+    let rxRoutePolyline = null;
+    let rxVehicleMarker = null;
+    let rxHospitalMarker = null;
+
+    let rxSerialPort = null;
+    let rxIsConnected = false;
+    let totalRxCount = 0;
+    let eventCount = 0;
+    let audioChimeEnabled = false;
+    let audioContext = null;
+
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('gc_theme', themeName);
+
+      const dropdown = document.getElementById('themeDropdown');
+      if (dropdown && dropdown.value !== themeName) {
+        dropdown.value = themeName;
+      }
+
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+      if (rxRoutePolyline) {
+        rxRoutePolyline.setStyle({ color: accent });
+      }
+
+      if (rxMiniMap) setTimeout(() => rxMiniMap.invalidateSize(), 150);
+    }
+
+    function initRxMiniMap() {
+      rxMiniMap = L.map('rxMiniMap', {
+        center: [12.957, 77.675],
+        zoom: 12,
+        zoomControl: false,
+        attributionControl: false
+      });
+
+      L.tileLayer(CARTO_TILE_URL, {
+        maxZoom: 19,
+        subdomains: 'abcd'
+      }).addTo(rxMiniMap);
+    }
+
+    async function updateReceiverMapPath(locText, destText) {
+      let orig = BENGALURU_COORDS.marathahalli;
+      let dest = BENGALURU_COORDS.manipal_domlur;
+
+      const l = locText.toLowerCase();
+      const d = destText.toLowerCase();
+
+      for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
+        if (l.includes(k) || l.includes(k.split('_')[0])) { orig = coord; break; }
+      }
+      for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
+        if (d.includes(k) || d.includes(k.split('_')[0])) { dest = coord; break; }
+      }
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${orig[1]},${orig[0]};${dest[1]},${dest[0]}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.routes && data.routes[0]) {
+          const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+          const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+
+          if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
+          if (rxVehicleMarker) rxMiniMap.removeLayer(rxVehicleMarker);
+          if (rxHospitalMarker) rxMiniMap.removeLayer(rxHospitalMarker);
+
+          rxRoutePolyline = L.polyline(coords, {
+            color: themeAccent,
+            weight: 4,
+            opacity: 0.9,
+            lineCap: 'round',
+            lineJoin: 'round'
+          }).addTo(rxMiniMap);
+
+          rxVehicleMarker = L.circleMarker(orig, {
+            radius: 5,
+            color: themeAccent,
+            fillColor: themeAccent,
+            fillOpacity: 1
+          }).addTo(rxMiniMap);
+
+          rxHospitalMarker = L.circleMarker(dest, {
+            radius: 6,
+            color: '#ef4444',
+            fillColor: '#ef4444',
+            fillOpacity: 1
+          }).addTo(rxMiniMap);
+
+          rxMiniMap.fitBounds(rxRoutePolyline.getBounds(), { padding: [20, 20] });
+          document.getElementById('rxMapStatus').textContent = 'ROUTE ACTIVE';
+        }
+      } catch (e) {
+        document.getElementById('rxMapStatus').textContent = 'RADAR LINK';
+      }
+    }
+
     async function toggleRxConnection() {
       if (!navigator.serial) {
-        console.warn("WebSerial not supported");
+        addNotification("WebSerial is not supported in this browser. Please use Chrome, Edge, or Opera.");
         return;
       }
 
-      if (isRxConnected) {
-        await disconnectRxSerial();
+      if (rxIsConnected) {
+        disconnectRxSerial();
         return;
       }
 
       try {
         rxSerialPort = await navigator.serial.requestPort();
         await rxSerialPort.open({ baudRate: 115200 });
-
-        isRxConnected = true;
+        rxIsConnected = true;
         updateRxUI(true);
+        addNotification("Connected to ESP32 #2 (Signal RSU Hub) @ 115200 baud.");
         readRxLoop();
       } catch (err) {
-        console.error("Rx Connection error:", err);
+        addNotification(`Connection error: ${err.message}`);
       }
     }
 
@@ -320,190 +577,181 @@
       try {
         if (rxSerialPort) await rxSerialPort.close();
       } catch (e) {}
-      isRxConnected = false;
+      rxIsConnected = false;
       updateRxUI(false);
+      addNotification("Disconnected from ESP32 #2.");
     }
 
     function updateRxUI(connected) {
-      const dot = document.getElementById('rxStatusDot');
-      const text = document.getElementById('rxStatusText');
-      const badge = document.getElementById('rxStatusBadge');
-      const btn = document.getElementById('btnConnectRxLabel');
+      const dot = document.getElementById('rxDot');
+      const text = document.getElementById('rxText');
+      const btn = document.getElementById('btnConnectRx');
 
       if (connected) {
-        dot.className = 'h-2 w-2 rounded-full bg-emerald-500';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
         text.textContent = 'ESP32 RX: ONLINE';
-        badge.className = 'flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200 text-xs font-semibold';
-        btn.textContent = 'Disconnect USB';
+        btn.textContent = '[DISCONNECT USB]';
       } else {
-        dot.className = 'h-2 w-2 rounded-full bg-amber-500 animate-pulse';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
         text.textContent = 'ESP32 RX: OFFLINE';
-        badge.className = 'flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full border border-amber-200 text-xs font-semibold';
-        btn.textContent = 'Connect ESP32 (USB)';
+        btn.textContent = '[CONNECT ESP32]';
       }
     }
 
     async function readRxLoop() {
       let buffer = '';
+      const decoder = new TextDecoder();
 
-      while (rxSerialPort && rxSerialPort.readable && isRxConnected) {
-        const textDecoder = new TextDecoderStream();
-        rxSerialPort.readable.pipeTo(textDecoder.writable);
-        const reader = textDecoder.readable.getReader();
-
+      while (rxSerialPort && rxSerialPort.readable && rxIsConnected) {
+        const reader = rxSerialPort.readable.getReader();
         try {
           while (true) {
             const { value, done } = await reader.read();
             if (done) break;
-            if (value) {
-              buffer += value;
-              const lines = buffer.split('\n');
-              buffer = lines.pop();
+            buffer += decoder.decode(value, { stream: true });
+            let lines = buffer.split('\n');
+            buffer = lines.pop();
 
-              for (const line of lines) {
-                parseIncomingPacket(line.trim());
-              }
+            for (const line of lines) {
+              processIncomingLine(line.trim());
             }
           }
         } catch (e) {
-          console.warn("Rx read conclusion", e);
+          console.warn("Receiver read closed", e);
         } finally {
           reader.releaseLock();
         }
       }
     }
 
-    function parseIncomingPacket(raw) {
+    function processIncomingLine(raw) {
       if (!raw) return;
 
       if (raw.startsWith('{') && raw.endsWith('}')) {
         try {
           const data = JSON.parse(raw);
-          renderTelemetryData(data);
+          updateTelemetryDashboard(data);
         } catch (e) {
-          console.log("[RX Raw]", raw);
+          addNotification(raw);
         }
+      } else {
+        addNotification(raw);
       }
     }
 
-    function renderTelemetryData(data) {
+    function updateTelemetryDashboard(data) {
       totalRxCount++;
-      document.getElementById('statRxCounter').textContent = totalRxCount;
-      document.getElementById('statLastPacketTime').textContent = new Date().toLocaleTimeString();
+      document.getElementById('statRxPackets').textContent = totalRxCount;
+      document.getElementById('statLastTime').textContent = new Date().toLocaleTimeString();
 
       if (data.location) document.getElementById('dispLocation').textContent = data.location;
       if (data.destination) document.getElementById('dispDestination').textContent = data.destination;
-      if (data.scale) {
-        document.getElementById('dispScale').textContent = data.scale;
-        document.getElementById('badgeScaleShort').textContent = data.scale.split('(')[0].trim();
-      }
+      if (data.scale) document.getElementById('dispScale').textContent = data.scale;
       if (data.criticality) document.getElementById('dispCriticality').textContent = data.criticality;
       if (data.status) document.getElementById('dispStatus').textContent = data.status;
 
+      const sosEl = document.getElementById('dispSos');
+      const sosBanner = document.getElementById('sosBanner');
       const stuckBanner = document.getElementById('stuckAlertBanner');
-      const isStuck = (data.status && data.status.toUpperCase().includes('STUCK')) || (data.sos && data.sos.toUpperCase().includes('STUCK'));
+
+      // Check for Out-of-Geofence STUCK state
+      const isStuck = Boolean(data.is_stuck) || (data.status && data.status.toUpperCase().includes('STUCK')) || (data.sos && data.sos.toUpperCase().includes('STUCK'));
 
       if (isStuck) {
         stuckBanner.classList.remove('hidden');
-        if (audioChimeAllowed) playAlertTone();
+        document.getElementById('stuckBannerSubtext').textContent = `Ambulance en-route to ${data.destination || 'Hospital'} is bottlenecked outside geofence perimeter. Manual traffic police clearance dispatched.`;
+        if (audioChimeEnabled) playChime();
+        addNotification(`[🚨 CRITICAL INTERCEPT] AMBULANCE IS STUCK OUTSIDE GEOFENCE PERIMETER! Requesting traffic police escort.`);
       } else {
         stuckBanner.classList.add('hidden');
       }
 
-      const sosEl = document.getElementById('dispSos');
-      const sosPill = document.getElementById('badgeSosPill');
-      const preemptionBadge = document.getElementById('dispPreemptionBadge');
-      const heroBanner = document.getElementById('heroBannerContainer');
-
       if (data.sos) {
         const isSosActive = data.sos.toUpperCase().includes('ACTIVE');
         if (isSosActive) {
-          sosEl.textContent = data.sos;
-          sosEl.className = 'text-xl font-extrabold text-red-600 mt-2 break-words animate-pulse';
-          sosPill.textContent = 'ACTIVE STROBE';
-          sosPill.className = 'px-2 py-0.5 bg-red-100 text-red-700 rounded text-[10px] font-bold tracking-wide uppercase';
-          preemptionBadge.textContent = 'CORRIDOR WAVE FORCED GREEN';
-          preemptionBadge.className = 'font-mono-code font-bold text-emerald-600';
-
-          heroBanner.className = 'bg-gradient-to-r from-red-600 via-rose-700 to-indigo-900 text-white py-8 px-4 shadow-sm transition-all duration-300';
-          document.getElementById('heroPreemptBadge').textContent = '🚨 EMERGENCY PREEMPTION WAVE ENGAGED';
-
-          if (audioChimeAllowed && !isStuck) playAlertTone();
+          sosEl.innerHTML = `<span class="text-red-500 font-bold">${data.sos}</span>`;
+          sosBanner.classList.remove('hidden');
+          document.getElementById('bannerSubtext').textContent = `${data.location} -> ${data.destination} • Green Wave Preempt Active`;
+          if (audioChimeEnabled && !isStuck) playChime();
         } else {
-          sosEl.textContent = data.sos;
-          sosEl.className = 'text-xl font-extrabold text-slate-400 mt-2 break-words';
-          sosPill.textContent = 'STANDBY';
-          sosPill.className = 'px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold tracking-wide uppercase';
-          preemptionBadge.textContent = 'Normal Signals';
-          preemptionBadge.className = 'font-mono-code font-bold text-slate-500';
-
-          heroBanner.className = 'bg-gradient-to-r from-blue-600 via-indigo-700 to-slate-900 text-white py-8 px-4 shadow-sm transition-all duration-300';
-          document.getElementById('heroPreemptBadge').textContent = 'Hospital Gateway Node';
+          sosEl.innerHTML = `<span class="opacity-50 font-bold">${data.sos}</span>`;
+          sosBanner.classList.add('hidden');
         }
       }
 
-      appendRxLogRow(data);
+      if (data.location && data.destination) {
+        updateReceiverMapPath(data.location, data.destination);
+      }
+
+      if (!isStuck) {
+        addNotification(`[PACKET #${totalRxCount}] Telemetry: ${data.location} -> ${data.destination} | ${data.status || ''}`);
+      }
     }
 
-    function appendRxLogRow(data) {
-      const tbody = document.getElementById('rxLogTableBody');
-      const tr = document.createElement('tr');
+    function addNotification(msg) {
+      eventCount++;
+      document.getElementById('notificationCountBadge').textContent = `${eventCount} EVENTS`;
+
+      const box = document.getElementById('notificationLogBox');
       const time = new Date().toLocaleTimeString();
-      const isAlert = data.sos && data.sos.includes('ACTIVE');
+      const div = document.createElement('div');
 
-      tr.innerHTML = `
-        <td class="py-3 text-slate-500">${time}</td>
-        <td class="py-3 text-slate-800 font-bold">#${data.seq || totalRxCount}</td>
-        <td class="py-3 font-sans font-semibold text-slate-800">${data.location || '--'} → ${data.destination || '--'}</td>
-        <td class="py-3 font-sans">
-          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${isAlert ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-blue-50 text-blue-600 border border-blue-100'}">
-            ${data.criticality ? data.criticality.split('-')[0].trim() : 'Active'}
-          </span>
-        </td>
-        <td class="py-3 text-right">
-          <span class="font-bold text-[10px] ${isAlert ? 'text-red-600 font-extrabold' : 'text-slate-400'}">${data.sos || 'STANDBY'}</span>
-        </td>
-      `;
-
-      tbody.insertBefore(tr, tbody.firstChild);
-
-      if (tbody.children.length > 20) {
-        tbody.removeChild(tbody.lastChild);
-      }
-    }
-
-    function clearRxLogs() {
-      document.getElementById('rxLogTableBody').innerHTML = '';
-    }
-
-    // Synthesized Audio Chime
-    function toggleAudioChime() {
-      audioChimeAllowed = !audioChimeAllowed;
-      const btn = document.getElementById('btnAudioChime');
-      if (audioChimeAllowed) {
-        btn.className = 'p-2 bg-emerald-50 text-emerald-600 rounded-xl transition border border-emerald-200';
-        playAlertTone();
+      if (msg.includes('CRITICAL') || msg.includes('STUCK')) {
+        div.className = 'text-red-400 font-bold bg-red-950/20 px-1.5 py-0.5 rounded';
+      } else if (msg.includes('ACTIVE') || msg.includes('ALERT') || msg.includes('EMERGENCY')) {
+        div.className = 'text-amber-400 font-semibold';
+      } else if (msg.includes('PACKET') || msg.includes('Connected')) {
+        div.className = 'text-emerald-400 font-medium';
       } else {
-        btn.className = 'p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition';
+        div.className = 'opacity-80';
+      }
+
+      div.textContent = `[${time}] ${msg}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearNotificationLogs() {
+      document.getElementById('notificationLogBox').innerHTML = '';
+      eventCount = 0;
+      document.getElementById('notificationCountBadge').textContent = '0 EVENTS';
+    }
+
+    function toggleAudioChime() {
+      audioChimeEnabled = !audioChimeEnabled;
+      const label = document.getElementById('audioLabel');
+      if (audioChimeEnabled) {
+        label.textContent = '[CHIME: ON]';
+        label.className = 'text-emerald-400 font-bold';
+        playChime();
+      } else {
+        label.textContent = '[CHIME: OFF]';
+        label.className = '';
       }
     }
 
-    function playAlertTone() {
+    function playChime() {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(440, audioCtx.currentTime + 0.3);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.frequency.setValueAtTime(880, audioContext.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioContext.currentTime + 0.25);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(audioContext.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.3);
+        osc.stop(audioContext.currentTime + 0.25);
       } catch (e) {}
     }
+
+    window.onload = function() {
+      const savedTheme = localStorage.getItem('gc_theme') || 'dark';
+      setTheme(savedTheme);
+      initRxMiniMap();
+    };
   </script>
 </body>
 </html>

@@ -1,109 +1,282 @@
-#include <SPI.h>
-#include <nRF24L01.h>
-#include <RF24.h>
-
 /*
- * =====================================================================
- * THE GREEN CORRIDOR — NODE 1: MOBILE AMBULANCE ON-BOARD UNIT (OBU)
- * Hardware: NodeMCU (ESP8266) + NRF24L01+ Transceiver
- * Power: 5V Battery Bank or 3.7V LiPo via VIN/5V pin
- * Function: Broadcasts continuous low-power tabletop V2X priority beacons.
- * =====================================================================
+ * ==================================================================================
+ * Project: THE GREEN CORRIDOR — Physical Tabletop Intersection Controller (Node 2)
+ * Target Hardware: NodeMCU (ESP8266) + nRF24L01 + 0.96" SSD1306 OLED + Piezo Buzzer
+ * 
+ * Hardware Pinout (Configured to your exact pin specifications):
+ *   - nRF24 CE   -> D2 (GPIO 4)
+ *   - nRF24 CSN  -> D1 (GPIO 5)
+ *   - nRF24 SCK  -> D5 (GPIO 14 - Hardware SPI)
+ *   - nRF24 MISO -> D6 (GPIO 12 - Hardware SPI)
+ *   - nRF24 MOSI -> D7 (GPIO 13 - Hardware SPI)
+ *   - nRF24 VCC  -> 3V3 (Add 10uF - 100uF capacitor between 3V3 & GND)
+ *   - nRF24 GND  -> GND
+ * 
+ *   - OLED SDA   -> D3 (GPIO 0 - Software I2C Data)
+ *   - OLED SCL   -> D0 (GPIO 16 - Software I2C Clock)
+ *   - OLED VCC   -> 3V3 or 5V
+ *   - OLED GND   -> GND
+ * 
+ *   - Buzzer (+) -> D8 (GPIO 15 - Active HIGH Driver)
+ *   - Buzzer (-) -> GND
+ *   - Status LED -> D4 (GPIO 2 - Onboard LED)
+ * 
+ * Mission:
+ *   Sits in the center of the table as the Physical Intersection.
+ *   - NORMAL STATE: OLED draws a Red Traffic Light ("CROSS-TRAFFIC GREEN / CORRIDOR RED").
+ *   - EMERGENCY INBOUND: Catches RF beacon at tabletop range, sounds Piezo Buzzer siren,
+ *     and flips OLED to an inverted high-contrast banner:
+ *     "SIGNAL: >> GREEN WAVE << | AMBULANCE CLEARANCE ACTIVE | HOLD CROSS LANES".
+ * ==================================================================================
  */
 
-// NodeMCU ESP8266 Hardware SPI Pin Mapping:
-// NRF24 VCC  -> NodeMCU 3.3V  (IMPORTANT: Add a 10uF capacitor across VCC and GND!)
-// NRF24 GND  -> NodeMCU GND
-// NRF24 CE   -> GPIO 4  (Pin D2)
-// NRF24 CSN  -> GPIO 15 (Pin D8)
-// NRF24 SCK  -> GPIO 14 (Pin D5)
-// NRF24 MOSI -> GPIO 13 (Pin D7)
-// NRF24 MISO -> GPIO 12 (Pin D6)
+#include <SPI.h>
+#include <RF24.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
 
-#define PIN_CE   4   // D2
-#define PIN_CSN  15  // D8
-#define PIN_LED  2   // Onboard Blue LED (GPIO 2 / D4) - active LOW
+// User Specified Pins
+#define NRF_CE_PIN      D2  // GPIO 4
+#define NRF_CSN_PIN     D1  // GPIO 5
+#define STATUS_LED_PIN  D4  // GPIO 2 (Onboard LED, active low)
 
-RF24 radio(PIN_CE, PIN_CSN);
+// OLED I2C Pins
+#define OLED_SDA_PIN    D3  // GPIO 0
+#define OLED_SCL_PIN    D0  // GPIO 16
 
-// Fixed 5-byte communication pipe for Emergency V2X
-const uint64_t V2X_PIPE_ADDRESS = 0xE8E8F0F0E1LL;
+// Physical Buzzer Pin
+#define BUZZER_PIN      D8  // GPIO 15 (Clean boot pin, pulled low at startup)
 
-// Tabletop V2X Packet Struct
-struct __attribute__((packed)) V2XBeaconPayload {
-  uint16_t vehicleId;    // 9020 = Lead ALS Ambulance
-  uint8_t  priorityTier; // 1 = Critical Emergency Priority
-  uint32_t seqNumber;    // Incrementing heartbeat sequence
-  uint16_t speedKmh;     // Calibrated simulated velocity (48 km/h)
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_RESET    -1
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+RF24 radio(NRF_CE_PIN, NRF_CSN_PIN);
+const uint8_t rfPipe[5] = {'G', 'C', 'O', 'R', '1'};
+
+// Compact 32-byte framed packet
+struct FramedRfPacket {
+  uint8_t field_id;      // 1=Loc, 2=Dest, 3=Scale, 4=Crit, 5=Status, 6=SOS
+  uint8_t is_emergency;  // 1 = Emergency Active, 2 = Stuck Alert, 0 = Normal
+  uint16_t packet_seq;
+  char text_payload[28];
 };
 
-V2XBeaconPayload beaconData;
-uint32_t lastTxMillis = 0;
-const uint16_t TX_INTERVAL_MS = 60; // Transmit beacon every 60ms
+bool emergencySignalActive = false;
+bool isStuckAlert = false;
+String lastReportedLocation = "En Route...";
+uint16_t lastPacketSeq = 0;
+unsigned long lastPacketRecvTime = 0;
+const unsigned long SIGNAL_TIMEOUT_MS = 2200; // Auto-restore if RF carrier leaves tabletop
+unsigned long lastSirenToggleTime = 0;
+bool sirenToneState = false;
+bool oledDetected = false;
 
-void setup() {
-  Serial.begin(115200);
-  delay(200);
-  Serial.println();
-  Serial.println(F("=========================================="));
-  Serial.println(F("THE GREEN CORRIDOR - AMBULANCE OBU (NODE 1)"));
-  Serial.println(F("=========================================="));
+// Draw animated Traffic Light graphic on the 0.96" OLED
+void renderOledTrafficDisplay() {
+  if (!oledDetected) return;
 
-  pinMode(PIN_LED, OUTPUT);
-  digitalWrite(PIN_LED, HIGH); // Turn off LED initially (Active LOW)
+  display.clearDisplay();
 
-  // Initialize NRF24L01 Radio
-  if (!radio.begin()) {
-    Serial.println(F("[-] ERROR: NRF24L01 hardware not detected! Check 3.3V wiring & SPI lines."));
-    while (1) {
-      // Fast error blink
-      digitalWrite(PIN_LED, !digitalRead(PIN_LED));
-      delay(100);
+  if (emergencySignalActive) {
+    // ==========================================
+    // EMERGENCY GREEN WAVE ACTIVE (PRIORITY)
+    // ==========================================
+    // Top Inverted Alert Banner
+    display.fillRect(0, 0, 128, 12, SSD1306_WHITE);
+    display.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
+    display.setCursor(4, 2);
+    display.setTextSize(1);
+    if (isStuckAlert) {
+      display.print(F("! GRIDLOCK OUTSIDE !"));
+    } else {
+      display.print(F(">> GREEN CORRIDOR <<"));
     }
+
+    display.setTextColor(SSD1306_WHITE);
+
+    // Large Bold Status Box
+    display.drawRoundRect(2, 16, 124, 34, 4, SSD1306_WHITE);
+    display.setCursor(8, 20);
+    display.setTextSize(1);
+    display.print(F("SIGNAL: "));
+    display.setTextSize(2);
+    display.setCursor(56, 18);
+    display.print(F("GREEN"));
+
+    display.setTextSize(1);
+    display.setCursor(8, 36);
+    if (isStuckAlert) {
+      display.print(F("POLICE ESCORT REQ!"));
+    } else {
+      display.print(F("HOLD CROSS-LANES RED"));
+    }
+
+    // Bottom Telemetry Bar
+    display.drawLine(0, 52, 128, 52, SSD1306_WHITE);
+    display.setCursor(2, 55);
+    display.print(F("V2X#"));
+    display.print(lastPacketSeq);
+    display.setCursor(55, 55);
+    display.print(lastReportedLocation.substring(0, 12));
+
+  } else {
+    // ==========================================
+    // NORMAL ROUTINE INTERSECTION FLOW
+    // ==========================================
+    display.drawRect(0, 0, 128, 12, SSD1306_WHITE);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(6, 2);
+    display.setTextSize(1);
+    display.print(F("JUNCTION: NORMAL FLOW"));
+
+    // Graphic Traffic Light Housing on Left
+    display.drawRoundRect(10, 16, 22, 46, 3, SSD1306_WHITE);
+    // Red Light (Active / Filled)
+    display.fillCircle(21, 23, 4, SSD1306_WHITE);
+    // Yellow Light (Hollow)
+    display.drawCircle(21, 35, 4, SSD1306_WHITE);
+    // Green Light (Hollow)
+    display.drawCircle(21, 47, 4, SSD1306_WHITE);
+
+    // Right Side Status Text
+    display.setCursor(38, 20);
+    display.setTextSize(1);
+    display.print(F("CORRIDOR: RED"));
+
+    display.setCursor(38, 32);
+    display.print(F("CROSSWAY: GREEN"));
+
+    display.setCursor(38, 46);
+    display.print(F("RADAR: STANDBY"));
+
+    display.drawLine(38, 58, 124, 58, SSD1306_WHITE);
+    display.setCursor(38, 56);
   }
 
-  // CRUCIAL FOR TABLETOP TESTING:
-  // 1. Lowest transmission power drops radiation to -18 dBm.
-  // 2. High 2 Mbps data rate demands higher SNR, limiting range to ~0.5m - 1.2m.
-  radio.setPALevel(RF24_PA_MIN);
-  radio.setDataRate(RF24_2MBPS);
-  radio.setChannel(76); // Channel 76 (2.476 GHz) avoids common home Wi-Fi congestion
-  radio.setAutoAck(false); // Broadcast mode without waiting for ACK packets
-  radio.openWritingPipe(V2X_PIPE_ADDRESS);
-  radio.stopListening(); // Put into TX mode
+  display.display();
+}
 
-  // Populate static payload attributes
-  beaconData.vehicleId = 9020;
-  beaconData.priorityTier = 1;
-  beaconData.seqNumber = 0;
-  beaconData.speedKmh = 48;
+void setup() {
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(STATUS_LED_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+  digitalWrite(STATUS_LED_PIN, HIGH); // LED OFF (Active LOW on NodeMCU)
 
-  Serial.println(F("[+] NRF24L01 Initialized in RF24_PA_MIN (Tabletop Mode)."));
-  Serial.println(F("[+] V2X Beacon Active on Pipe: 0xE8E8F0F0E1"));
+  Serial.begin(115200);
+  delay(500);
+
+  Serial.println(F("\n============================================================"));
+  Serial.println(F(" THE GREEN CORRIDOR — TABLETOP SIGNAL UNIT (NodeMCU + OLED) "));
+  Serial.println(F("============================================================"));
+  Serial.printf("[PINS] nRF CE: D2 | CSN: D1 | OLED: SDA=D3, SCL=D0 | Buzzer: D8\n");
+
+  // 1. Initialize Software I2C on D3 (SDA) and D0 (SCL) for OLED
+  Wire.begin(OLED_SDA_PIN, OLED_SCL_PIN);
+  if (display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    oledDetected = true;
+    Serial.println(F("[SUCCESS] 0.96\" SSD1306 OLED initialized at 0x3C!"));
+  } else if (display.begin(SSD1306_SWITCHCAPVCC, 0x3D)) {
+    oledDetected = true;
+    Serial.println(F("[SUCCESS] 0.96\" SSD1306 OLED initialized at 0x3D!"));
+  } else {
+    Serial.println(F("[WARN] OLED not detected! Check D3 (SDA) & D0 (SCL) wiring."));
+  }
+
+  if (oledDetected) {
+    display.clearDisplay();
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(12, 18);
+    display.setTextSize(1);
+    display.println(F("THE GREEN CORRIDOR"));
+    display.setCursor(16, 34);
+    display.println(F("Signal RSU Active"));
+    display.display();
+    delay(1200);
+  }
+
+  // 2. Initialize nRF24 on Hardware SPI (D5, D6, D7) with CE=D2, CSN=D1
+  if (!radio.begin()) {
+    Serial.println(F("[FAIL] radio.begin() returned FALSE on NodeMCU! Check SPI wiring."));
+  } else if (!radio.isChipConnected()) {
+    Serial.println(F("[WARN] nRF24 chip not responding! Check 3V3 rail & capacitor."));
+  } else {
+    radio.setChannel(88);
+    // Tabletop Proximity Optimization: Minimum RF output power (-18dBm) & 1Mbps
+    radio.setDataRate(RF24_1MBPS);
+    radio.setPALevel(RF24_PA_MIN);
+    radio.setAutoAck(false);
+    radio.openReadingPipe(1, rfPipe);
+    radio.startListening();
+    Serial.println(F("[SUCCESS] nRF24 receiver active on Ch 88 (PA: MIN for Tabletop)!"));
+  }
+
+  // Quick power-on siren chirp
+  digitalWrite(BUZZER_PIN, HIGH);
+  delay(100);
+  digitalWrite(BUZZER_PIN, LOW);
+
+  renderOledTrafficDisplay();
+  Serial.println(F("[READY] Monitoring for tabletop emergency ambulance approach..."));
 }
 
 void loop() {
-  uint32_t currentMillis = millis();
+  // Read incoming packets from Ambulance ESP32 #1
+  while (radio.available()) {
+    FramedRfPacket pkt;
+    radio.read(&pkt, sizeof(pkt));
 
-  if (currentMillis - lastTxMillis >= TX_INTERVAL_MS) {
-    lastTxMillis = currentMillis;
-    beaconData.seqNumber++;
+    lastPacketRecvTime = millis();
+    lastPacketSeq = pkt.packet_seq;
+    digitalWrite(STATUS_LED_PIN, LOW); // LED ON (Active Low)
 
-    // Transmit priority packet
-    bool success = radio.write(&beaconData, sizeof(beaconData));
+    String payload = String(pkt.text_payload);
+    payload.trim();
 
-    // Heartbeat pulse: brief blink on transmission
-    digitalWrite(PIN_LED, LOW);  // LED ON
-    delay(4);
-    digitalWrite(PIN_LED, HIGH); // LED OFF
-
-    if (beaconData.seqNumber % 20 == 0) {
-      Serial.print(F("[TX] Seq: "));
-      Serial.print(beaconData.seqNumber);
-      Serial.print(F(" | Vehicle: KA-01-EA-"));
-      Serial.print(beaconData.vehicleId);
-      Serial.print(F(" | PA: MIN | Status: "));
-      Serial.println(success ? F("SENT") : F("FAILED"));
+    if (pkt.field_id == 1 && payload.length() > 0) {
+      lastReportedLocation = payload;
     }
+
+    if (pkt.is_emergency > 0) {
+      isStuckAlert = (pkt.is_emergency == 2);
+      if (!emergencySignalActive) {
+        Serial.println(F("\n🚨 >>> [TABLETOP PREEMPTION TRIGGERED VIA RF] <<<"));
+        Serial.println(F("   Command: OLED FLIPS TO GREEN WAVE | SOUNDING SIREN BUZZER"));
+      }
+      emergencySignalActive = true;
+    } else {
+      emergencySignalActive = false;
+      isStuckAlert = false;
+    }
+
+    renderOledTrafficDisplay();
   }
+
+  // Tabletop Distance Auto-Restore: if ambulance moves away (>2.2s without RF packet)
+  if (emergencySignalActive && (millis() - lastPacketRecvTime > SIGNAL_TIMEOUT_MS)) {
+    emergencySignalActive = false;
+    isStuckAlert = false;
+    digitalWrite(BUZZER_PIN, LOW);
+    digitalWrite(STATUS_LED_PIN, HIGH);
+    Serial.println(F("\n[DEPARTED] Ambulance departed tabletop perimeter. Signal restored to RED."));
+    renderOledTrafficDisplay();
+  }
+
+  // Active Acoustic Siren Pattern (Warble chirp)
+  if (emergencySignalActive) {
+    unsigned long now = millis();
+    if (now - lastSirenToggleTime >= 120) {
+      lastSirenToggleTime = now;
+      sirenToneState = !sirenToneState;
+      digitalWrite(BUZZER_PIN, sirenToneState ? HIGH : LOW);
+      digitalWrite(STATUS_LED_PIN, sirenToneState ? LOW : HIGH);
+    }
+  } else {
+    digitalWrite(BUZZER_PIN, LOW);
+    digitalWrite(STATUS_LED_PIN, HIGH);
+  }
+
+  delay(2);
 }
