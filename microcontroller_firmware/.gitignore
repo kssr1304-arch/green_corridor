@@ -1,3 +1,4 @@
 .pio
 
 src/.common/sensitive_data.cpp
+microcontroller_firmware/.vscode/*

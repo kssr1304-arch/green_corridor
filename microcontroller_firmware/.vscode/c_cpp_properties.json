@@ -10,6 +10,7 @@
             "includePath": [
                 "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/include",
                 "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/src",
+                "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/.pio/libdeps/esp32_bj/Adafruit SSD1306",
                 "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/.pio/libdeps/esp32_bj/Adafruit GFX Library",
                 "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/.pio/libdeps/esp32_bj/Adafruit BusIO",
@@ -241,7 +242,6 @@
                 "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/USB/src",
                 "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/Update/src",
                 "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
-                "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFiClientSecure/src",
                 "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
                 ""
@@ -251,6 +251,7 @@
                 "path": [
                     "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/include",
                     "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/src",
+                    "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/.pio/libdeps/esp32_bj/Adafruit SSD1306",
                     "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/.pio/libdeps/esp32_bj/Adafruit GFX Library",
                     "C:/CMRIT/SHI/Green Corridor/microcontroller_firmware/.pio/libdeps/esp32_bj/Adafruit BusIO",
@@ -482,7 +483,6 @@
                     "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/USB/src",
                     "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/Update/src",
                     "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
-                    "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFiClientSecure/src",
                     "C:/Users/SANKARA RAMAN KS/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
                     ""

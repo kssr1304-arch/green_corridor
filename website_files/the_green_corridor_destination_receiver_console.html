@@ -44,36 +44,6 @@
       --danger-color: #f43f5e;
       --warning-color: #fbbf24;
     }
-    :root[data-theme="cpsy"] {
-      --bg-base: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-input: #f1f5f9;
-      --border-color: #e2e8f0;
-      --border-accent: #2563eb;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent-color: #2563eb;
-      --accent-bg: rgba(37, 99, 235, 0.08);
-      --accent-contrast: #ffffff;
-      --danger-color: #ef4444;
-      --warning-color: #f59e0b;
-    }
-    :root[data-theme="light"] {
-      --bg-base: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-card: #f8fafc;
-      --bg-input: #ffffff;
-      --border-color: #cbd5e1;
-      --border-accent: #2563eb;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent-color: #2563eb;
-      --accent-bg: rgba(37, 99, 235, 0.08);
-      --accent-contrast: #ffffff;
-      --danger-color: #e11d48;
-      --warning-color: #d97706;
-    }
     :root[data-theme="amber"] {
       --bg-base: #0c0a09;
       --bg-surface: #171412;
@@ -89,53 +59,24 @@
       --danger-color: #ef4444;
       --warning-color: #fbbf24;
     }
-    :root[data-theme="emerald"] {
-      --bg-base: #030f0b;
-      --bg-surface: #071912;
-      --bg-card: #0c251b;
-      --bg-input: #04130d;
-      --border-color: #133e2c;
-      --border-accent: #10b981;
-      --text-main: #ecfdf5;
-      --text-muted: #6ee7b7;
-      --accent-color: #10b981;
-      --accent-bg: rgba(16, 185, 129, 0.12);
-      --accent-contrast: #022c22;
-      --danger-color: #f43f5e;
-      --warning-color: #f59e0b;
-    }
-    :root[data-theme="cobalt"] {
-      --bg-base: #030712;
-      --bg-surface: #081329;
-      --bg-card: #0e1d3e;
-      --bg-input: #050c1b;
-      --border-color: #1d3557;
-      --border-accent: #06b6d4;
-      --text-main: #e0f2fe;
-      --text-muted: #38bdf8;
-      --accent-color: #06b6d4;
-      --accent-bg: rgba(6, 182, 212, 0.12);
-      --accent-contrast: #082f49;
-      --danger-color: #ef4444;
-      --warning-color: #facc15;
-    }
-    :root[data-theme="crimson"] {
-      --bg-base: #110507;
-      --bg-surface: #1c0a0e;
-      --bg-card: #2b0f16;
-      --bg-input: #150609;
-      --border-color: #4c1d24;
-      --border-accent: #f43f5e;
-      --text-main: #ffe4e6;
-      --text-muted: #fb7185;
-      --accent-color: #f43f5e;
-      --accent-bg: rgba(244, 63, 94, 0.14);
-      --accent-contrast: #4c0519;
-      --danger-color: #f43f5e;
-      --warning-color: #fbbf24;
+    :root[data-theme="slate"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-accent: #059669;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-color: #059669;
+      --accent-bg: rgba(5, 150, 105, 0.09);
+      --accent-contrast: #ffffff;
+      --danger-color: #dc2626;
+      --warning-color: #d97706;
     }
 
     body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-base);
       color: var(--text-main);
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -178,7 +119,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-36">
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-12 transition-all" id="dashboardBody">
 
   <header class="theme-surface border-b px-4 py-2.5 sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 shadow-sm">
     <div class="flex items-center gap-3">
@@ -199,20 +140,16 @@
       <!-- Theme Dropdown -->
       <div class="flex items-center gap-1 text-[11px] font-mono border rounded-lg px-2 py-1 theme-input">
         <span class="opacity-50 text-[10px] uppercase font-bold">THEME:</span>
-        <select id="themeDropdown" onchange="setTheme(this.value)" class="bg-transparent font-mono font-bold text-xs uppercase cursor-pointer outline-none theme-accent">
-          <option value="cpsy" class="bg-neutral-100 text-blue-600">CAMPUS SYNC (CPSY)</option>
+        <select id="themeDropdown" onchange="setTheme(this.value)" class="bg-transparent font-sans font-bold text-xs uppercase cursor-pointer outline-none theme-accent">
+          <option value="slate" class="bg-white text-emerald-700">SIM SLATE (INDEXXIE)</option>
           <option value="dark" class="bg-neutral-900 text-sky-400">TACTICAL DARK (OBSIDIAN)</option>
           <option value="amber" class="bg-neutral-900 text-amber-400">AMBER HUD (AVIONICS)</option>
-          <option value="light" class="bg-neutral-100 text-blue-700">CLINICAL LIGHT (NORDIC)</option>
-          <option value="emerald" class="bg-neutral-900 text-emerald-400">CYBER EMERALD (FLIR)</option>
-          <option value="cobalt" class="bg-neutral-900 text-cyan-400">MIDNIGHT COBALT (NAVY)</option>
-          <option value="crimson" class="bg-neutral-900 text-rose-400">CRIMSON ALERT (RESCUE)</option>
         </select>
       </div>
 
       <!-- Receiver Link Badge -->
       <div id="rxStatusBadge" class="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-mono border theme-input">
-        <span id="rxDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="rxDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
         <span id="rxText" class="text-[11px] font-medium">ESP32 RX: OFFLINE</span>
       </div>
 
@@ -228,42 +165,42 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 space-y-4">
 
-    <!-- Out-of-Geofence Gridlock Stoppage Banner (Hidden by default) -->
-    <div id="stuckAlertBanner" class="hidden rounded-2xl border-2 border-red-500 bg-red-950/40 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+    <!-- Out-of-Geofence Gridlock Stoppage Banner (Solid & clean, no flashy pulsing) -->
+    <div id="stuckAlertBanner" class="hidden rounded-2xl border border-red-500/40 bg-red-950/25 p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3">
-        <div class="px-2.5 py-1.5 rounded-xl bg-red-600 text-white font-mono text-xs font-extrabold animate-ping">
-          [CRITICAL BOTTLENECK]
+        <div class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-mono text-xs font-bold tracking-wide">
+          [BOTTLENECK INTERCEPT]
         </div>
         <div>
-          <h2 class="text-xs sm:text-sm font-mono font-extrabold text-red-300 tracking-wide uppercase">
-            🚨 OUT-OF-GEOFENCE GRIDLOCK REPORTED — AMBULANCE HELD IN TRAFFIC
+          <h2 class="text-xs sm:text-sm font-sans font-bold text-red-300 tracking-wide uppercase">
+            OUT-OF-GEOFENCE GRIDLOCK REPORTED — AMBULANCE HELD IN TRAFFIC
           </h2>
-          <p class="text-[11px] font-mono text-red-200/90 mt-0.5" id="stuckBannerSubtext">
+          <p class="text-[11px] font-sans text-red-200/80 mt-0.5" id="stuckBannerSubtext">
             Ambulance is trapped outside automated 1.5km geofence. Requesting immediate upstream traffic police intervention.
           </p>
         </div>
       </div>
-      <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg border border-red-400 text-red-300 uppercase tracking-widest bg-red-900/30">
+      <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg border border-red-400/40 text-red-300 uppercase tracking-widest bg-red-900/30">
         UPSTREAM CLEARANCE REQUIRED
       </span>
     </div>
 
-    <!-- Active SOS Strobe Clearance Banner -->
-    <div id="sosBanner" class="hidden rounded-2xl border border-red-500/80 bg-red-950/30 p-4 flex items-center justify-between gap-3 shadow-lg">
+    <!-- Active SOS Clearance Banner (Solid green wave without flashy animation) -->
+    <div id="sosBanner" class="hidden rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-3.5 flex items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-3">
-        <div class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-mono text-xs font-bold animate-pulse">
-          [PRIORITY ALERT]
+        <div class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono text-xs font-bold tracking-wide">
+          [PREEMPTION ENGAGED]
         </div>
         <div>
-          <h2 class="text-xs sm:text-sm font-mono font-extrabold text-red-400 tracking-wide uppercase">
+          <h2 class="text-xs sm:text-sm font-sans font-bold text-emerald-300 tracking-wide uppercase">
             EMERGENCY AMBULANCE APPROACHING CORRIDOR PERIMETER
           </h2>
-          <p class="text-[11px] font-mono text-red-200/80 mt-0.5" id="bannerSubtext">
+          <p class="text-[11px] font-sans text-emerald-200/80 mt-0.5" id="bannerSubtext">
             Signal preemption wave authorized • Cross-traffic held at solid RED
           </p>
         </div>
       </div>
-      <span class="text-[9px] font-mono font-bold px-2.5 py-1 rounded-lg border border-red-500 text-red-400 uppercase tracking-widest">
+      <span class="text-[9px] font-mono font-bold px-2.5 py-1 rounded-lg border border-emerald-500/40 text-emerald-400 uppercase tracking-widest">
         RADIO LINK ENGAGED
       </span>
     </div>
@@ -291,33 +228,33 @@
           <!-- Live Routing Telemetry -->
           <div class="p-2.5 rounded-xl border theme-input text-[11px] font-mono space-y-1">
             <div class="flex items-center justify-between">
-              <span class="opacity-60">CORRIDOR STATUS:</span>
-              <span id="dispRxMapCorridor" class="font-bold theme-accent">MONITORING</span>
+              <span class="opacity-60 font-sans">Corridor Status:</span>
+              <span id="dispRxMapCorridor" class="font-bold theme-accent font-mono">MONITORING</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="opacity-60">TRACKED VEHICLE:</span>
-              <span id="dispRxMapVehicle" class="font-bold opacity-80">ALS UNIT KA-01</span>
+              <span class="opacity-60 font-sans">Tracked Vehicle:</span>
+              <span id="dispRxMapVehicle" class="font-bold opacity-80 font-sans">ALS Unit KA-01</span>
             </div>
           </div>
         </div>
 
         <!-- Hardware Link Performance Metrics -->
-        <div class="theme-surface border rounded-2xl p-3.5 space-y-2 font-mono text-xs shadow-sm">
-          <span class="text-[10px] font-bold uppercase tracking-wider opacity-60 block">
+        <div class="theme-surface border rounded-2xl p-3.5 space-y-2 text-xs shadow-sm">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-wider opacity-60 block">
             [RECEIVER LINK DIAGNOSTICS]
           </span>
           <div class="space-y-1.5 text-[11px]">
             <div class="flex items-center justify-between p-1.5 rounded border theme-input">
-              <span class="opacity-60">PACKETS RECEIVED:</span>
-              <b id="statRxPackets" class="font-bold theme-accent">0</b>
+              <span class="opacity-60 font-sans">Packets Received:</span>
+              <b id="statRxPackets" class="font-bold theme-accent font-mono">0</b>
             </div>
             <div class="flex items-center justify-between p-1.5 rounded border theme-input">
-              <span class="opacity-60">LAST HEARTBEAT:</span>
-              <span id="statLastTime" class="opacity-90">--:--:--</span>
+              <span class="opacity-60 font-sans">Last Heartbeat:</span>
+              <span id="statLastTime" class="opacity-90 font-mono">--:--:--</span>
             </div>
             <div class="flex items-center justify-between p-1.5 rounded border theme-input">
-              <span class="opacity-60">SIGNAL RSU NODE:</span>
-              <span class="font-bold theme-accent">ESP32 #2 + OLED</span>
+              <span class="opacity-60 font-sans">Signal RSU Node:</span>
+              <span class="font-bold theme-accent font-mono">ESP32 #2 + OLED</span>
             </div>
           </div>
         </div>
@@ -327,81 +264,93 @@
       <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
 
         <!-- Card 1: Ambulance Location -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
-          <div class="flex items-center justify-between text-[10px] opacity-60">
-            <span>[FIELD 01]</span>
-            <span class="text-[9px] font-bold">CURRENT POSITION</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
+              <span>[FIELD 01]</span>
+              <span class="text-[9px] font-bold">CURRENT POSITION</span>
+            </div>
+            <span class="text-xs uppercase font-bold opacity-70 block font-sans">1. Ambulance Location</span>
+            <div class="text-xs sm:text-sm font-bold tracking-tight break-words leading-relaxed py-0.5 font-sans" id="dispLocation">
+              Awaiting incoming packet...
+            </div>
           </div>
-          <span class="text-xs uppercase font-bold opacity-70 block">1. Ambulance Location</span>
-          <div class="text-sm sm:text-base font-bold text-white tracking-tight break-words py-1" id="dispLocation">
-            Awaiting incoming packet...
-          </div>
-          <div class="text-[10px] opacity-50">Originating intersection or GPS landmark</div>
+          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Originating intersection or GPS landmark</div>
         </div>
 
         <!-- Card 2: Destination Hospital -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
-          <div class="flex items-center justify-between text-[10px] opacity-60">
-            <span>[FIELD 02]</span>
-            <span class="text-[9px] font-bold">RECEIVING NODE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
+              <span>[FIELD 02]</span>
+              <span class="text-[9px] font-bold">RECEIVING NODE</span>
+            </div>
+            <span class="text-xs uppercase font-bold opacity-70 block font-sans">2. Destination Hospital</span>
+            <div class="text-xs sm:text-sm font-bold tracking-tight break-words leading-relaxed py-0.5 font-sans" id="dispDestination">
+              Awaiting incoming packet...
+            </div>
           </div>
-          <span class="text-xs uppercase font-bold opacity-70 block">2. Destination Hospital</span>
-          <div class="text-sm sm:text-base font-bold text-white tracking-tight break-words py-1" id="dispDestination">
-            Awaiting incoming packet...
-          </div>
-          <div class="text-[10px] opacity-50">Designated emergency medical facility</div>
+          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Designated emergency medical facility</div>
         </div>
 
         <!-- Card 3: Emergency Scale -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
-          <div class="flex items-center justify-between text-[10px] opacity-60">
-            <span>[FIELD 03]</span>
-            <span class="text-[9px] font-bold">PRIORITY CODE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
+              <span>[FIELD 03]</span>
+              <span class="text-[9px] font-bold">PRIORITY CODE</span>
+            </div>
+            <span class="text-xs uppercase font-bold opacity-70 block font-sans">3. Emergency Scale</span>
+            <div class="text-xs sm:text-sm font-bold text-amber-500 break-words leading-relaxed py-0.5 font-sans" id="dispScale">
+              Awaiting incoming packet...
+            </div>
           </div>
-          <span class="text-xs uppercase font-bold opacity-70 block">3. Emergency Scale</span>
-          <div class="text-sm sm:text-base font-bold text-amber-400 py-1" id="dispScale">
-            Awaiting incoming packet...
-          </div>
-          <div class="text-[10px] opacity-50">Triage dispatch priority categorization</div>
+          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Triage dispatch priority categorization</div>
         </div>
 
         <!-- Card 4: Criticality -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
-          <div class="flex items-center justify-between text-[10px] opacity-60">
-            <span>[FIELD 04]</span>
-            <span class="text-[9px] font-bold">PATIENT URGENCY</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
+              <span>[FIELD 04]</span>
+              <span class="text-[9px] font-bold">PATIENT URGENCY</span>
+            </div>
+            <span class="text-xs uppercase font-bold opacity-70 block font-sans">4. Criticality</span>
+            <div class="text-xs sm:text-sm font-bold text-rose-500 break-words leading-relaxed py-0.5 font-sans" id="dispCriticality">
+              Awaiting incoming packet...
+            </div>
           </div>
-          <span class="text-xs uppercase font-bold opacity-70 block">4. Criticality</span>
-          <div class="text-sm sm:text-base font-bold text-rose-400 py-1" id="dispCriticality">
-            Awaiting incoming packet...
-          </div>
-          <div class="text-[10px] opacity-50">Clinical urgency evaluation</div>
+          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Clinical urgency evaluation</div>
         </div>
 
         <!-- Card 5: Current Status -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
-          <div class="flex items-center justify-between text-[10px] opacity-60">
-            <span>[FIELD 05]</span>
-            <span class="text-[9px] font-bold">DISPATCH STAGE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
+              <span>[FIELD 05]</span>
+              <span class="text-[9px] font-bold">DISPATCH STAGE</span>
+            </div>
+            <span class="text-xs uppercase font-bold opacity-70 block font-sans">5. Current Status</span>
+            <div class="text-xs sm:text-sm font-bold text-blue-500 break-words leading-relaxed py-0.5 font-sans" id="dispStatus">
+              Awaiting incoming packet...
+            </div>
           </div>
-          <span class="text-xs uppercase font-bold opacity-70 block">5. Current Status</span>
-          <div class="text-sm sm:text-base font-bold text-blue-300 py-1" id="dispStatus">
-            Awaiting incoming packet...
-          </div>
-          <div class="text-[10px] opacity-50">Active mission trajectory and transit progress</div>
+          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Active mission trajectory and transit progress</div>
         </div>
 
         <!-- Card 6: SOS Status -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm space-y-2 font-mono">
-          <div class="flex items-center justify-between text-[10px] opacity-60">
-            <span>[FIELD 06]</span>
-            <span class="text-[9px] font-bold">PREEMPTION STROBE</span>
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[115px] flex flex-col justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10px] opacity-60 font-mono">
+              <span>[FIELD 06]</span>
+              <span class="text-[9px] font-bold">PREEMPTION STROBE</span>
+            </div>
+            <span class="text-xs uppercase font-bold opacity-70 block font-sans">6. SOS Status</span>
+            <div class="text-xs sm:text-sm font-bold py-0.5 font-sans" id="dispSos">
+              <span class="opacity-50">STANDBY</span>
+            </div>
           </div>
-          <span class="text-xs uppercase font-bold opacity-70 block">6. SOS Status</span>
-          <div class="text-sm sm:text-base font-extrabold py-1" id="dispSos">
-            <span class="opacity-50">STANDBY</span>
-          </div>
-          <div class="text-[10px] opacity-50">Emergency flasher / priority beacon state</div>
+          <div class="text-[10px] opacity-50 font-sans pt-1 border-t theme-surface">Emergency flasher / priority beacon state</div>
         </div>
 
       </div>
@@ -410,21 +359,26 @@
 
   </main>
 
-  <aside class="fixed bottom-0 left-0 right-0 z-50 theme-surface border-t shadow-2xl transition-all font-mono text-xs">
-    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between border-b theme-surface text-[10px]">
+  <!-- Collapsible Bottom Notification Drawer -->
+  <aside id="notificationDrawer" class="fixed bottom-0 left-0 right-0 z-50 theme-surface border-t shadow-2xl transition-all duration-300 font-mono text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between text-[10px] cursor-pointer select-none" onclick="toggleNotificationDrawer()" title="Click to expand/collapse live event stream">
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span class="font-bold tracking-wider uppercase theme-accent">[LIVE NOTIFICATION & EVENT STREAM]</span>
+        <span class="font-bold tracking-wider uppercase theme-accent">[LIVE EVENT STREAM]</span>
         <span id="notificationCountBadge" class="px-1.5 py-0.2 rounded border theme-input opacity-70">0 EVENTS</span>
+        <span id="drawerToggleLabel" class="text-[9px] opacity-60 hover:opacity-100 font-bold ml-1 theme-accent">[▲ EXPAND FEED]</span>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="clearNotificationLogs()" class="opacity-50 hover:opacity-100">[CLEAR FEED]</button>
+      <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+        <button onclick="clearNotificationLogs()" class="opacity-50 hover:opacity-100 px-1.5 py-0.5 rounded border theme-input">[CLEAR]</button>
+        <button onclick="toggleNotificationDrawer()" class="opacity-70 hover:opacity-100 px-2 py-0.5 rounded border theme-input font-bold" id="btnToggleDrawerIcon">▲</button>
       </div>
     </div>
 
-    <!-- Notification Drawer List Box -->
-    <div id="notificationLogBox" class="max-w-7xl mx-auto px-4 py-2 max-h-24 overflow-y-auto space-y-1 text-[11px] opacity-90 theme-input">
-      <div class="opacity-40">Listening for telemetry packets from ESP32 #2 over USB WebSerial...</div>
+    <!-- Collapsible Notification Drawer Content (Hidden by default to save space) -->
+    <div id="notificationDrawerContent" class="hidden border-t theme-surface transition-all duration-300">
+      <div id="notificationLogBox" class="max-w-7xl mx-auto px-4 py-2 max-h-28 overflow-y-auto space-y-1 text-[11px] opacity-90 theme-input">
+        <div class="opacity-40">Listening for telemetry packets from ESP32 #2 over USB WebSerial...</div>
+      </div>
     </div>
   </aside>
 
@@ -461,6 +415,33 @@
     let eventCount = 0;
     let audioChimeEnabled = false;
     let audioContext = null;
+    let isDrawerExpanded = false;
+
+    function toggleNotificationDrawer() {
+      isDrawerExpanded = !isDrawerExpanded;
+      const content = document.getElementById('notificationDrawerContent');
+      const label = document.getElementById('drawerToggleLabel');
+      const icon = document.getElementById('btnToggleDrawerIcon');
+      const body = document.getElementById('dashboardBody');
+
+      if (isDrawerExpanded) {
+        content.classList.remove('hidden');
+        label.textContent = '[▼ MINIMIZE]';
+        icon.textContent = '▼';
+        if (body) {
+          body.classList.remove('pb-12');
+          body.classList.add('pb-36');
+        }
+      } else {
+        content.classList.add('hidden');
+        label.textContent = '[▲ EXPAND FEED]';
+        icon.textContent = '▲';
+        if (body) {
+          body.classList.remove('pb-36');
+          body.classList.add('pb-12');
+        }
+      }
+    }
 
     function setTheme(themeName) {
       document.documentElement.setAttribute('data-theme', themeName);
@@ -588,11 +569,11 @@
       const btn = document.getElementById('btnConnectRx');
 
       if (connected) {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
         text.textContent = 'ESP32 RX: ONLINE';
         btn.textContent = '[DISCONNECT USB]';
       } else {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
         text.textContent = 'ESP32 RX: OFFLINE';
         btn.textContent = '[CONNECT ESP32]';
       }
@@ -661,7 +642,7 @@
         stuckBanner.classList.remove('hidden');
         document.getElementById('stuckBannerSubtext').textContent = `Ambulance en-route to ${data.destination || 'Hospital'} is bottlenecked outside geofence perimeter. Manual traffic police clearance dispatched.`;
         if (audioChimeEnabled) playChime();
-        addNotification(`[🚨 CRITICAL INTERCEPT] AMBULANCE IS STUCK OUTSIDE GEOFENCE PERIMETER! Requesting traffic police escort.`);
+        addNotification(`[BOTTLENECK] Ambulance reported stuck outside geofence perimeter. Requesting traffic police escort.`);
       } else {
         stuckBanner.classList.add('hidden');
       }
@@ -698,6 +679,8 @@
 
       if (msg.includes('CRITICAL') || msg.includes('STUCK')) {
         div.className = 'text-red-400 font-bold bg-red-950/20 px-1.5 py-0.5 rounded';
+        // Auto-expand drawer if a critical stoppage arrives
+        if (!isDrawerExpanded) toggleNotificationDrawer();
       } else if (msg.includes('ACTIVE') || msg.includes('ALERT') || msg.includes('EMERGENCY')) {
         div.className = 'text-amber-400 font-semibold';
       } else if (msg.includes('PACKET') || msg.includes('Connected')) {
@@ -748,7 +731,8 @@
     }
 
     window.onload = function() {
-      const savedTheme = localStorage.getItem('gc_theme') || 'dark';
+      let savedTheme = localStorage.getItem('gc_theme') || 'slate';
+      if (!['slate', 'dark', 'amber'].includes(savedTheme)) savedTheme = 'slate';
       setTheme(savedTheme);
       initRxMiniMap();
     };
