@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="slate">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -117,7 +117,6 @@
       color: var(--accent-color) !important;
     }
 
-    /* Adaptive Theme Styling for Telemetry Elements */
     .sos-banner-style {
       border-color: rgba(5, 150, 105, 0.35);
       background-color: rgba(5, 150, 105, 0.08);
@@ -153,7 +152,6 @@
       color: #60a5fa;
     }
 
-    /* Isolate map stacking so Leaflet internal z-indexes do not escape */
     #rxMiniMap {
       isolation: isolate;
       z-index: 1;
@@ -174,7 +172,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-12 transition-all" id="dashboardBody">
 
-  <!-- Sticky Header elevated to z-[1200] so Leaflet panes never overlap on scroll -->
+  <!-- Header elevated to z-[1200] so Leaflet panes never overlap on scroll -->
   <header class="theme-surface border-b px-4 py-2.5 sticky top-0 z-[1200] flex flex-wrap items-center justify-between gap-3 shadow-md">
     <div class="flex items-center gap-3">
       <div class="px-2.5 py-1 rounded-lg border theme-accent-border theme-accent font-mono text-xs font-bold tracking-wider">
@@ -191,7 +189,6 @@
 
     <!-- Controls: Theme Selector + USB Link + Audio -->
     <div class="flex items-center gap-2">
-      <!-- Theme Dropdown -->
       <div class="flex items-center gap-1 text-[11px] font-mono border rounded-lg px-2 py-1 theme-input">
         <span class="opacity-50 text-[10px] uppercase font-bold">THEME:</span>
         <select id="themeDropdown" onchange="setTheme(this.value)" class="bg-transparent font-sans font-bold text-xs uppercase cursor-pointer outline-none theme-accent">
@@ -201,7 +198,6 @@
         </select>
       </div>
 
-      <!-- Receiver Link Badge -->
       <div id="rxStatusBadge" class="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-mono border theme-input">
         <span id="rxDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
         <span id="rxText" class="text-[11px] font-medium">ESP32 RX: OFFLINE</span>
@@ -219,7 +215,7 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 space-y-3.5">
 
-    <!-- Out-of-Geofence Gridlock Stoppage Banner (Subtle, non-flashy, zero emojis) -->
+    <!-- Out-of-Geofence Gridlock Stoppage Banner -->
     <div id="stuckAlertBanner" class="hidden rounded-xl border border-red-500/30 bg-red-950/15 p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm font-sans">
       <div class="flex items-center gap-2.5">
         <div class="px-2 py-0.5 rounded border border-red-500/40 bg-red-950/40 text-red-300 font-mono text-[10px] font-bold tracking-wide uppercase">
@@ -239,7 +235,7 @@
       </span>
     </div>
 
-    <!-- Active SOS Clearance Banner (Solid green wave without flashy animation) -->
+    <!-- Active SOS Clearance Banner -->
     <div id="sosBanner" class="hidden rounded-xl border sos-banner-style p-2.5 sm:p-3 flex items-center justify-between gap-2.5 shadow-sm font-sans">
       <div class="flex items-center gap-2.5">
         <div class="px-2 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 font-mono text-[10px] font-bold tracking-wide uppercase">
@@ -265,7 +261,6 @@
       <!-- TOP-LEFT COLUMN: OSM Mini Map & Radio Metrics -->
       <div class="lg:col-span-4 space-y-3">
         
-        <!-- OSM Mini Map Card with Official CARTO Tiles -->
         <div class="theme-surface border rounded-2xl p-3.5 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between pb-1.5 border-b theme-surface">
             <span class="text-[11px] font-mono font-bold uppercase tracking-wider theme-accent">
@@ -276,10 +271,8 @@
             </span>
           </div>
 
-          <!-- Leaflet Mini Map Container with isolated stacking context -->
           <div id="rxMiniMap" class="w-full h-52 rounded-xl border theme-input overflow-hidden relative"></div>
 
-          <!-- Live Routing Telemetry -->
           <div class="p-2.5 rounded-xl border theme-input text-[11px] font-mono space-y-1">
             <div class="flex items-center justify-between">
               <span class="opacity-60 font-sans">Corridor Status:</span>
@@ -292,7 +285,6 @@
           </div>
         </div>
 
-        <!-- Hardware Link Performance Metrics -->
         <div class="theme-surface border rounded-2xl p-3.5 space-y-2 text-xs shadow-sm">
           <span class="text-[10px] font-mono font-bold uppercase tracking-wider opacity-60 block">
             [RECEIVER LINK DIAGNOSTICS]
@@ -315,10 +307,11 @@
 
       </div>
 
+      <!-- RIGHT COLUMN (8 Cols): 6 Spacious Full-Width Telemetry Cards with Fluid Wrapping -->
       <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
 
         <!-- Card 1: Ambulance Location -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[140px] flex flex-col justify-between transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
               <div class="flex items-center gap-2">
@@ -328,7 +321,7 @@
               <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-accent-border theme-accent shrink-0">CURRENT POSITION</span>
             </div>
             <div class="py-2.5">
-              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans break-words" id="dispLocation">
+              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans break-words whitespace-normal" id="dispLocation">
                 Awaiting incoming packet...
               </div>
             </div>
@@ -340,7 +333,7 @@
         </div>
 
         <!-- Card 2: Destination Hospital -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[140px] flex flex-col justify-between transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
               <div class="flex items-center gap-2">
@@ -350,7 +343,7 @@
               <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-accent-border theme-accent shrink-0">RECEIVING NODE</span>
             </div>
             <div class="py-2.5">
-              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans break-words" id="dispDestination">
+              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans break-words whitespace-normal" id="dispDestination">
                 Awaiting incoming packet...
               </div>
             </div>
@@ -362,7 +355,7 @@
         </div>
 
         <!-- Card 3: Emergency Scale -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[140px] flex flex-col justify-between transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
               <div class="flex items-center gap-2">
@@ -372,7 +365,7 @@
               <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">PRIORITY CODE</span>
             </div>
             <div class="py-2.5">
-              <div class="text-sm sm:text-base font-extrabold theme-scale-text tracking-tight leading-snug font-sans break-words" id="dispScale">
+              <div class="text-sm sm:text-base font-extrabold theme-scale-text tracking-tight leading-snug font-sans break-words whitespace-normal" id="dispScale">
                 Awaiting incoming packet...
               </div>
             </div>
@@ -384,7 +377,7 @@
         </div>
 
         <!-- Card 4: Criticality -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[140px] flex flex-col justify-between transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
               <div class="flex items-center gap-2">
@@ -394,7 +387,7 @@
               <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">PATIENT URGENCY</span>
             </div>
             <div class="py-2.5">
-              <div class="text-sm sm:text-base font-extrabold theme-crit-text tracking-tight leading-snug font-sans break-words" id="dispCriticality">
+              <div class="text-sm sm:text-base font-extrabold theme-crit-text tracking-tight leading-snug font-sans break-words whitespace-normal" id="dispCriticality">
                 Awaiting incoming packet...
               </div>
             </div>
@@ -406,7 +399,7 @@
         </div>
 
         <!-- Card 5: Current Status -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[140px] flex flex-col justify-between transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
               <div class="flex items-center gap-2">
@@ -416,7 +409,7 @@
               <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">DISPATCH STAGE</span>
             </div>
             <div class="py-2.5">
-              <div class="text-sm sm:text-base font-extrabold theme-status-text tracking-tight leading-snug font-sans break-words" id="dispStatus">
+              <div class="text-sm sm:text-base font-extrabold theme-status-text tracking-tight leading-snug font-sans break-words whitespace-normal" id="dispStatus">
                 Awaiting incoming packet...
               </div>
             </div>
@@ -428,7 +421,7 @@
         </div>
 
         <!-- Card 6: SOS Status -->
-        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[125px] flex flex-col justify-between transition-all">
+        <div class="theme-surface border rounded-2xl p-4 shadow-sm min-h-[140px] flex flex-col justify-between transition-all">
           <div>
             <div class="flex items-center justify-between gap-2 pb-2 border-b theme-surface">
               <div class="flex items-center gap-2">
@@ -438,7 +431,7 @@
               <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border theme-surface opacity-70 shrink-0">PREEMPTION STROBE</span>
             </div>
             <div class="py-2.5">
-              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans" id="dispSos">
+              <div class="text-sm sm:text-base font-extrabold tracking-tight leading-snug font-sans whitespace-normal" id="dispSos">
                 <span class="opacity-50">STANDBY</span>
               </div>
             </div>
@@ -470,7 +463,6 @@
       </div>
     </div>
 
-    <!-- Collapsible Notification Drawer Content (Hidden by default to save space) -->
     <div id="notificationDrawerContent" class="hidden border-t theme-surface transition-all duration-300">
       <div id="notificationLogBox" class="max-w-7xl mx-auto px-4 py-2 max-h-28 overflow-y-auto space-y-1 text-[11px] opacity-90 theme-input">
         <div class="opacity-40">Listening for telemetry packets from ESP32 #2 over USB WebSerial...</div>
@@ -496,7 +488,6 @@
       bowring_hospital: [12.9830, 77.6030]
     };
 
-    // Official CARTO Basemaps API key
     const CARTO_KEY = 'cb1_2w3o_1_30b9008f3482b63ef4a4e7f2';
     const CARTO_TILE_URL = `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`;
 
@@ -513,14 +504,13 @@
     let audioContext = null;
     let isDrawerExpanded = false;
 
-    // Cache, AbortController & 3-Second Settle Engine
     let lastPlottedCoordKey = '';
     let pendingCandidateKey = '';
     let routeSettleTimer = null;
     let settleCountdownInterval = null;
     let activeRouteAbortController = null;
     let lastRouteCommitTimestamp = 0;
-    const ROUTE_SETTLE_MS = 3000;
+    const ROUTE_SETTLE_MS = 2500;
     let lastChimeTimestamp = 0;
 
     // Inter-Dashboard Live Synchronization
@@ -600,6 +590,7 @@
 
     function parseCoordPair(str) {
       if (!str) return null;
+      if (Array.isArray(str) && str.length === 2) return [parseFloat(str[0]), parseFloat(str[1])];
       const parts = str.split(',').map(s => parseFloat(s.trim()));
       if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
         if (parts[0] >= -90 && parts[0] <= 90 && parts[1] >= -180 && parts[1] <= 180) {
@@ -609,12 +600,12 @@
       return null;
     }
 
-    // 3-Second Settle & Commit Route Trajectory Render
+    // Direct decimal GPS route commit
     function updateReceiverMapPath(locText, destText, originCoordsStr, destCoordsStr) {
       let orig = parseCoordPair(originCoordsStr);
       let dest = parseCoordPair(destCoordsStr);
 
-      // Fallback to local landmark lookup only if decimal coords were not transmitted
+      // Only if decimal coords are completely absent, fall back to lookup
       if (!orig) {
         orig = BENGALURU_COORDS.marathahalli;
         const l = (locText || '').toLowerCase();
@@ -632,12 +623,7 @@
 
       const coordKey = `${orig[0].toFixed(4)},${orig[1].toFixed(4)}->${dest[0].toFixed(4)},${dest[1].toFixed(4)}`;
 
-      // 1. If identical to currently rendered route, ignore
-      if (coordKey === lastPlottedCoordKey) {
-        return;
-      }
-
-      // 2. Place endpoint markers immediately for instantaneous visual feedback
+      // Instantly position marker pins without waiting
       const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
       if (!rxVehicleMarker) {
         rxVehicleMarker = L.circleMarker(orig, { radius: 5, color: themeAccent, fillColor: themeAccent, fillOpacity: 1 }).addTo(rxMiniMap);
@@ -650,13 +636,16 @@
         rxHospitalMarker.setLatLng(dest);
       }
 
-      // 3. If the candidate route changed during the 3-second settle window, restart the 3s clock
+      if (coordKey === lastPlottedCoordKey) {
+        return;
+      }
+
       if (coordKey !== pendingCandidateKey) {
         pendingCandidateKey = coordKey;
         clearTimeout(routeSettleTimer);
         clearInterval(settleCountdownInterval);
 
-        let secondsRemaining = 3;
+        let secondsRemaining = 2;
         const mapStatusEl = document.getElementById('rxMapStatus');
         if (mapStatusEl) mapStatusEl.textContent = `SETTLING ${secondsRemaining}s`;
 
@@ -679,7 +668,6 @@
       const mapStatusEl = document.getElementById('rxMapStatus');
       if (mapStatusEl) mapStatusEl.textContent = 'ROUTING...';
 
-      // Cancel any ongoing network fetch to eliminate out-of-order responses
       if (activeRouteAbortController) {
         activeRouteAbortController.abort();
       }
@@ -831,15 +819,16 @@
         }
       }
 
-      if (data.origin_coords || data.originCoord) {
-        const c = data.origin_coords || data.originCoord;
+      const oCoords = data.origin_coords || data.originCoord || '';
+      const dCoords = data.dest_coords || data.destCoord || '';
+
+      if (oCoords) {
         const el = document.getElementById('dispLocationCoords');
-        if (el) el.textContent = `GPS: ${c}`;
+        if (el) el.textContent = `GPS: ${oCoords}`;
       }
-      if (data.dest_coords || data.destCoord) {
-        const c = data.dest_coords || data.destCoord;
+      if (dCoords) {
         const el = document.getElementById('dispDestCoords');
-        if (el) el.textContent = `ER: ${c}`;
+        if (el) el.textContent = `ER: ${dCoords}`;
       }
 
       const sosEl = document.getElementById('dispSos');
@@ -883,9 +872,8 @@
         }
       }
 
+      // Always pass the transmitted coordinates directly to updateReceiverMapPath
       if (data.location && data.destination) {
-        const oCoords = data.origin_coords || data.originCoord || '';
-        const dCoords = data.dest_coords || data.destCoord || '';
         updateReceiverMapPath(data.location, data.destination, oCoords, dCoords);
       }
 
@@ -937,14 +925,12 @@
       }
     }
 
-    // Soft, Melodic Dual-Tone Notification Chime (Gentle, Non-Piercing)
     function playChime() {
       try {
         if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
         if (audioContext.state === 'suspended') audioContext.resume();
         const now = audioContext.currentTime;
 
-        // Tone 1: E5 (659.25 Hz)
         const osc1 = audioContext.createOscillator();
         const gain1 = audioContext.createGain();
         osc1.type = 'sine';
@@ -956,7 +942,6 @@
         osc1.start(now);
         osc1.stop(now + 0.22);
 
-        // Tone 2: A5 (880 Hz) - slightly delayed for a pleasant feel
         const osc2 = audioContext.createOscillator();
         const gain2 = audioContext.createGain();
         osc2.type = 'sine';
