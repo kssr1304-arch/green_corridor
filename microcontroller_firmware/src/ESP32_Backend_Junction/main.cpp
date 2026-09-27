@@ -67,6 +67,9 @@ uint16_t lastPacketSeq = 0;
 unsigned long lastPacketRecvTime = 0;
 const unsigned long TIMEOUT_MS = 2200; // Auto-restore to RED when vehicle departs tabletop
 
+unsigned long lastCycleTick = 0;
+uint8_t normalCycleIndex = 0;
+
 unsigned long lastSirenToggle = 0;
 bool sirenState = false;
 
@@ -168,6 +171,16 @@ void renderOledTrafficSignal() {
 
       display.setCursor(42, 24);
       display.setTextSize(2);
+      display.print(F("FLOW"));
+      display.setTextSize(1);
+      display.setCursor(42, 46);
+      display.print(F("SIGNAL: GREEN"));
+    }
+  }
+
+  display.display();
+}
+
 void parseSingleCoord(const String& str, float& lat, float& lng) {
   int comma = str.indexOf(',');
   if (comma > 0) {
@@ -358,6 +371,21 @@ void loop() {
   }
 
   // 2. Tabletop Perimeter Auto-Restore: Restores signal when ambulance departs
+  if (emergencyActive && (millis() - lastPacketRecvTime > TIMEOUT_MS)) {
+    emergencyActive = false;
+    isStuckAlert = false;
+    currentSignal = SIG_RED;
+    digitalWrite(BUZZER_PIN, LOW);
+    Serial.println(F("[RESTORED] Ambulance left proximity. Signal set to RED."));
+    renderOledTrafficSignal();
+    broadcastWifiTelemetry();
+  }
+
+  // 3. Normal cycle when idle
+  if (!emergencyActive) {
+    digitalWrite(BUZZER_PIN, LOW);
+    unsigned long now = millis();
+    if (now - lastCycleTick >= 4000) {
       lastCycleTick = now;
       normalCycleIndex = (normalCycleIndex + 1) % 3;
       if (normalCycleIndex == 0) currentSignal = SIG_RED;
@@ -367,6 +395,7 @@ void loop() {
     }
   }
 
+  // 4. Siren tone modulation
   if (emergencyActive && !isStuckAlert) {
     unsigned long now = millis();
     if (now - lastSirenToggle >= 120) {
