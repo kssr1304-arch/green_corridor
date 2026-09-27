@@ -42,7 +42,11 @@
       --accent-bg: rgba(56, 189, 248, 0.12);
       --accent-contrast: #041527;
       --danger-color: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.18);
+      --danger-text: #fb7185;
       --warning-color: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.15);
+      --warning-text: #fde68a;
     }
     :root[data-theme="amber"] {
       --bg-base: #0c0a09;
@@ -57,7 +61,11 @@
       --accent-bg: rgba(245, 158, 11, 0.12);
       --accent-contrast: #451a03;
       --danger-color: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.2);
+      --danger-text: #fca5a5;
       --warning-color: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.2);
+      --warning-text: #fef08a;
     }
     :root[data-theme="slate"] {
       --bg-base: #f8fafc;
@@ -72,7 +80,11 @@
       --accent-bg: rgba(5, 150, 105, 0.09);
       --accent-contrast: #ffffff;
       --danger-color: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.08);
+      --danger-text: #b91c1c;
       --warning-color: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.09);
+      --warning-text: #b45309;
     }
 
     body {
@@ -105,6 +117,47 @@
       color: var(--accent-color) !important;
     }
 
+    /* Adaptive Theme Styling for Telemetry Elements */
+    .sos-banner-style {
+      border-color: rgba(5, 150, 105, 0.35);
+      background-color: rgba(5, 150, 105, 0.08);
+      color: #065f46;
+    }
+    :root[data-theme="dark"] .sos-banner-style, :root[data-theme="amber"] .sos-banner-style {
+      border-color: rgba(16, 185, 129, 0.3);
+      background-color: rgba(6, 78, 59, 0.25);
+      color: #6ee7b7;
+    }
+    .sos-subtext-style {
+      color: #047857;
+    }
+    :root[data-theme="dark"] .sos-subtext-style, :root[data-theme="amber"] .sos-subtext-style {
+      color: rgba(167, 243, 208, 0.8);
+    }
+    .theme-scale-text {
+      color: #b45309;
+    }
+    :root[data-theme="dark"] .theme-scale-text, :root[data-theme="amber"] .theme-scale-text {
+      color: #fbbf24;
+    }
+    .theme-crit-text {
+      color: #be123c;
+    }
+    :root[data-theme="dark"] .theme-crit-text, :root[data-theme="amber"] .theme-crit-text {
+      color: #fb7185;
+    }
+    .theme-status-text {
+      color: #1d4ed8;
+    }
+    :root[data-theme="dark"] .theme-status-text, :root[data-theme="amber"] .theme-status-text {
+      color: #60a5fa;
+    }
+
+    /* Isolate map stacking so Leaflet internal z-indexes do not escape */
+    #rxMiniMap {
+      isolation: isolate;
+      z-index: 1;
+    }
     .leaflet-container {
       background-color: var(--bg-input);
       font-family: 'JetBrains Mono', monospace;
@@ -121,7 +174,8 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-12 transition-all" id="dashboardBody">
 
-  <header class="theme-surface border-b px-4 py-2.5 sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+  <!-- Sticky Header elevated to z-[1200] so Leaflet panes never overlap on scroll -->
+  <header class="theme-surface border-b px-4 py-2.5 sticky top-0 z-[1200] flex flex-wrap items-center justify-between gap-3 shadow-md">
     <div class="flex items-center gap-3">
       <div class="px-2.5 py-1 rounded-lg border theme-accent-border theme-accent font-mono text-xs font-bold tracking-wider">
         [TMC:RX]
@@ -163,44 +217,44 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 space-y-4">
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 space-y-3.5">
 
-    <!-- Out-of-Geofence Gridlock Stoppage Banner (Solid & clean, no flashy pulsing) -->
-    <div id="stuckAlertBanner" class="hidden rounded-2xl border border-red-500/40 bg-red-950/25 p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-center gap-3">
-        <div class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-mono text-xs font-bold tracking-wide">
+    <!-- Out-of-Geofence Gridlock Stoppage Banner (Subtle, non-flashy, zero emojis) -->
+    <div id="stuckAlertBanner" class="hidden rounded-xl border border-red-500/30 bg-red-950/15 p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm font-sans">
+      <div class="flex items-center gap-2.5">
+        <div class="px-2 py-0.5 rounded border border-red-500/40 bg-red-950/40 text-red-300 font-mono text-[10px] font-bold tracking-wide uppercase">
           [BOTTLENECK INTERCEPT]
         </div>
         <div>
-          <h2 class="text-xs sm:text-sm font-sans font-bold text-red-300 tracking-wide uppercase">
+          <h2 class="text-xs font-bold text-red-300 tracking-wide uppercase">
             OUT-OF-GEOFENCE GRIDLOCK REPORTED — AMBULANCE HELD IN TRAFFIC
           </h2>
-          <p class="text-[11px] font-sans text-red-200/80 mt-0.5" id="stuckBannerSubtext">
-            Ambulance is trapped outside automated 1.5km geofence. Requesting immediate upstream traffic police intervention.
+          <p class="text-[10px] text-red-200/70 mt-0.5" id="stuckBannerSubtext">
+            Ambulance is trapped outside automated 1.5km geofence. Upstream police clearance requested.
           </p>
         </div>
       </div>
-      <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg border border-red-400/40 text-red-300 uppercase tracking-widest bg-red-900/30">
-        UPSTREAM CLEARANCE REQUIRED
+      <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border border-red-500/30 text-red-300/80 uppercase tracking-wider bg-red-950/30">
+        CLEARANCE REQUIRED
       </span>
     </div>
 
     <!-- Active SOS Clearance Banner (Solid green wave without flashy animation) -->
-    <div id="sosBanner" class="hidden rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-3.5 flex items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-center gap-3">
-        <div class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-mono text-xs font-bold tracking-wide">
+    <div id="sosBanner" class="hidden rounded-xl border sos-banner-style p-2.5 sm:p-3 flex items-center justify-between gap-2.5 shadow-sm font-sans">
+      <div class="flex items-center gap-2.5">
+        <div class="px-2 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 font-mono text-[10px] font-bold tracking-wide uppercase">
           [PREEMPTION ENGAGED]
         </div>
         <div>
-          <h2 class="text-xs sm:text-sm font-sans font-bold text-emerald-300 tracking-wide uppercase">
+          <h2 class="text-xs font-bold tracking-wide uppercase">
             EMERGENCY AMBULANCE APPROACHING CORRIDOR PERIMETER
           </h2>
-          <p class="text-[11px] font-sans text-emerald-200/80 mt-0.5" id="bannerSubtext">
+          <p class="text-[10px] sos-subtext-style mt-0.5" id="bannerSubtext">
             Signal preemption wave authorized • Cross-traffic held at solid RED
           </p>
         </div>
       </div>
-      <span class="text-[9px] font-mono font-bold px-2.5 py-1 rounded-lg border border-emerald-500/40 text-emerald-400 uppercase tracking-widest">
+      <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded border border-emerald-500/30 uppercase tracking-wider">
         RADIO LINK ENGAGED
       </span>
     </div>
@@ -222,7 +276,7 @@
             </span>
           </div>
 
-          <!-- Leaflet Mini Map Container -->
+          <!-- Leaflet Mini Map Container with isolated stacking context -->
           <div id="rxMiniMap" class="w-full h-52 rounded-xl border theme-input overflow-hidden relative"></div>
 
           <!-- Live Routing Telemetry -->
@@ -301,7 +355,7 @@
               <span class="text-[9px] font-bold">PRIORITY CODE</span>
             </div>
             <span class="text-xs uppercase font-bold opacity-70 block font-sans">3. Emergency Scale</span>
-            <div class="text-xs sm:text-sm font-bold text-amber-500 break-words leading-relaxed py-0.5 font-sans" id="dispScale">
+            <div class="text-xs sm:text-sm font-bold theme-scale-text break-words leading-relaxed py-0.5 font-sans" id="dispScale">
               Awaiting incoming packet...
             </div>
           </div>
@@ -316,7 +370,7 @@
               <span class="text-[9px] font-bold">PATIENT URGENCY</span>
             </div>
             <span class="text-xs uppercase font-bold opacity-70 block font-sans">4. Criticality</span>
-            <div class="text-xs sm:text-sm font-bold text-rose-500 break-words leading-relaxed py-0.5 font-sans" id="dispCriticality">
+            <div class="text-xs sm:text-sm font-bold theme-crit-text break-words leading-relaxed py-0.5 font-sans" id="dispCriticality">
               Awaiting incoming packet...
             </div>
           </div>
@@ -331,7 +385,7 @@
               <span class="text-[9px] font-bold">DISPATCH STAGE</span>
             </div>
             <span class="text-xs uppercase font-bold opacity-70 block font-sans">5. Current Status</span>
-            <div class="text-xs sm:text-sm font-bold text-blue-500 break-words leading-relaxed py-0.5 font-sans" id="dispStatus">
+            <div class="text-xs sm:text-sm font-bold theme-status-text break-words leading-relaxed py-0.5 font-sans" id="dispStatus">
               Awaiting incoming packet...
             </div>
           </div>
@@ -363,14 +417,14 @@
   <aside id="notificationDrawer" class="fixed bottom-0 left-0 right-0 z-50 theme-surface border-t shadow-2xl transition-all duration-300 font-mono text-xs">
     <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center justify-between text-[10px] cursor-pointer select-none" onclick="toggleNotificationDrawer()" title="Click to expand/collapse live event stream">
       <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
         <span class="font-bold tracking-wider uppercase theme-accent">[LIVE EVENT STREAM]</span>
         <span id="notificationCountBadge" class="px-1.5 py-0.2 rounded border theme-input opacity-70">0 EVENTS</span>
-        <span id="drawerToggleLabel" class="text-[9px] opacity-60 hover:opacity-100 font-bold ml-1 theme-accent">[▲ EXPAND FEED]</span>
+        <span id="drawerToggleLabel" class="text-[9px] opacity-60 hover:opacity-100 font-bold ml-1 theme-accent">[+ EXPAND FEED]</span>
       </div>
       <div class="flex items-center gap-2" onclick="event.stopPropagation()">
         <button onclick="clearNotificationLogs()" class="opacity-50 hover:opacity-100 px-1.5 py-0.5 rounded border theme-input">[CLEAR]</button>
-        <button onclick="toggleNotificationDrawer()" class="opacity-70 hover:opacity-100 px-2 py-0.5 rounded border theme-input font-bold" id="btnToggleDrawerIcon">▲</button>
+        <button onclick="toggleNotificationDrawer()" class="opacity-70 hover:opacity-100 px-2 py-0.5 rounded border theme-input font-bold" id="btnToggleDrawerIcon">+</button>
       </div>
     </div>
 
@@ -417,6 +471,29 @@
     let audioContext = null;
     let isDrawerExpanded = false;
 
+    // Cache to eliminate map flicker on repeated packet arrivals
+    let lastPlottedCoordKey = '';
+    let mapRouteDebounceTimer = null;
+    let lastChimeTimestamp = 0;
+
+    // Inter-Dashboard Live Synchronization
+    const v2xChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('green_corridor_v2x') : null;
+    if (v2xChannel) {
+      v2xChannel.onmessage = (event) => {
+        if (event.data) {
+          updateTelemetryDashboard(event.data);
+        }
+      };
+    }
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'gc_v2x_payload' && event.newValue) {
+        try {
+          const data = JSON.parse(event.newValue);
+          updateTelemetryDashboard(data);
+        } catch(e) {}
+      }
+    });
+
     function toggleNotificationDrawer() {
       isDrawerExpanded = !isDrawerExpanded;
       const content = document.getElementById('notificationDrawerContent');
@@ -426,16 +503,16 @@
 
       if (isDrawerExpanded) {
         content.classList.remove('hidden');
-        label.textContent = '[▼ MINIMIZE]';
-        icon.textContent = '▼';
+        label.textContent = '[- MINIMIZE]';
+        icon.textContent = '-';
         if (body) {
           body.classList.remove('pb-12');
           body.classList.add('pb-36');
         }
       } else {
         content.classList.add('hidden');
-        label.textContent = '[▲ EXPAND FEED]';
-        icon.textContent = '▲';
+        label.textContent = '[+ EXPAND FEED]';
+        icon.textContent = '+';
         if (body) {
           body.classList.remove('pb-36');
           body.classList.add('pb-12');
@@ -474,12 +551,13 @@
       }).addTo(rxMiniMap);
     }
 
+    // Flicker-Free Map Trajectory Render (Debounced & Cached)
     async function updateReceiverMapPath(locText, destText) {
       let orig = BENGALURU_COORDS.marathahalli;
       let dest = BENGALURU_COORDS.manipal_domlur;
 
-      const l = locText.toLowerCase();
-      const d = destText.toLowerCase();
+      const l = (locText || '').toLowerCase();
+      const d = (destText || '').toLowerCase();
 
       for (const [k, coord] of Object.entries(BENGALURU_COORDS)) {
         if (l.includes(k) || l.includes(k.split('_')[0])) { orig = coord; break; }
@@ -488,47 +566,56 @@
         if (d.includes(k) || d.includes(k.split('_')[0])) { dest = coord; break; }
       }
 
-      try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${orig[1]},${orig[0]};${dest[1]},${dest[0]}?overview=full&geometries=geojson`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (data.routes && data.routes[0]) {
-          const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-          const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
-
-          if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
-          if (rxVehicleMarker) rxMiniMap.removeLayer(rxVehicleMarker);
-          if (rxHospitalMarker) rxMiniMap.removeLayer(rxHospitalMarker);
-
-          rxRoutePolyline = L.polyline(coords, {
-            color: themeAccent,
-            weight: 4,
-            opacity: 0.9,
-            lineCap: 'round',
-            lineJoin: 'round'
-          }).addTo(rxMiniMap);
-
-          rxVehicleMarker = L.circleMarker(orig, {
-            radius: 5,
-            color: themeAccent,
-            fillColor: themeAccent,
-            fillOpacity: 1
-          }).addTo(rxMiniMap);
-
-          rxHospitalMarker = L.circleMarker(dest, {
-            radius: 6,
-            color: '#ef4444',
-            fillColor: '#ef4444',
-            fillOpacity: 1
-          }).addTo(rxMiniMap);
-
-          rxMiniMap.fitBounds(rxRoutePolyline.getBounds(), { padding: [20, 20] });
-          document.getElementById('rxMapStatus').textContent = 'ROUTE ACTIVE';
-        }
-      } catch (e) {
-        document.getElementById('rxMapStatus').textContent = 'RADAR LINK';
+      const coordKey = `${orig[0]},${orig[1]}->${dest[0]},${dest[1]}`;
+      if (coordKey === lastPlottedCoordKey) {
+        return;
       }
+
+      clearTimeout(mapRouteDebounceTimer);
+      mapRouteDebounceTimer = setTimeout(async () => {
+        try {
+          const url = `https://router.project-osrm.org/route/v1/driving/${orig[1]},${orig[0]};${dest[1]},${dest[0]}?overview=full&geometries=geojson`;
+          const res = await fetch(url);
+          const data = await res.json();
+
+          if (data.routes && data.routes[0]) {
+            const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+            const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+
+            if (rxRoutePolyline) rxMiniMap.removeLayer(rxRoutePolyline);
+            if (rxVehicleMarker) rxMiniMap.removeLayer(rxVehicleMarker);
+            if (rxHospitalMarker) rxMiniMap.removeLayer(rxHospitalMarker);
+
+            rxRoutePolyline = L.polyline(coords, {
+              color: themeAccent,
+              weight: 4,
+              opacity: 0.9,
+              lineCap: 'round',
+              lineJoin: 'round'
+            }).addTo(rxMiniMap);
+
+            rxVehicleMarker = L.circleMarker(orig, {
+              radius: 5,
+              color: themeAccent,
+              fillColor: themeAccent,
+              fillOpacity: 1
+            }).addTo(rxMiniMap);
+
+            rxHospitalMarker = L.circleMarker(dest, {
+              radius: 6,
+              color: '#ef4444',
+              fillColor: '#ef4444',
+              fillOpacity: 1
+            }).addTo(rxMiniMap);
+
+            lastPlottedCoordKey = coordKey;
+            rxMiniMap.fitBounds(rxRoutePolyline.getBounds(), { padding: [20, 20], maxZoom: 14 });
+            document.getElementById('rxMapStatus').textContent = 'ROUTE ACTIVE';
+          }
+        } catch (e) {
+          document.getElementById('rxMapStatus').textContent = 'RADAR LINK';
+        }
+      }, 300);
     }
 
     async function toggleRxConnection() {
@@ -635,13 +722,12 @@
       const sosBanner = document.getElementById('sosBanner');
       const stuckBanner = document.getElementById('stuckAlertBanner');
 
-      // Check for Out-of-Geofence STUCK state
       const isStuck = Boolean(data.is_stuck) || (data.status && data.status.toUpperCase().includes('STUCK')) || (data.sos && data.sos.toUpperCase().includes('STUCK'));
 
       if (isStuck) {
         stuckBanner.classList.remove('hidden');
-        document.getElementById('stuckBannerSubtext').textContent = `Ambulance en-route to ${data.destination || 'Hospital'} is bottlenecked outside geofence perimeter. Manual traffic police clearance dispatched.`;
-        if (audioChimeEnabled) playChime();
+        document.getElementById('stuckBannerSubtext').textContent = `Ambulance en-route to ${data.destination || 'Hospital'} is bottlenecked outside geofence perimeter. Upstream police clearance requested.`;
+        if (audioChimeEnabled) playChimeThrottled();
         addNotification(`[BOTTLENECK] Ambulance reported stuck outside geofence perimeter. Requesting traffic police escort.`);
       } else {
         stuckBanner.classList.add('hidden');
@@ -653,7 +739,7 @@
           sosEl.innerHTML = `<span class="text-red-500 font-bold">${data.sos}</span>`;
           sosBanner.classList.remove('hidden');
           document.getElementById('bannerSubtext').textContent = `${data.location} -> ${data.destination} • Green Wave Preempt Active`;
-          if (audioChimeEnabled && !isStuck) playChime();
+          if (audioChimeEnabled && !isStuck) playChimeThrottled();
         } else {
           sosEl.innerHTML = `<span class="opacity-50 font-bold">${data.sos}</span>`;
           sosBanner.classList.add('hidden');
@@ -677,14 +763,13 @@
       const time = new Date().toLocaleTimeString();
       const div = document.createElement('div');
 
-      if (msg.includes('CRITICAL') || msg.includes('STUCK')) {
-        div.className = 'text-red-400 font-bold bg-red-950/20 px-1.5 py-0.5 rounded';
-        // Auto-expand drawer if a critical stoppage arrives
+      if (msg.includes('CRITICAL') || msg.includes('STUCK') || msg.includes('BOTTLENECK')) {
+        div.className = 'text-red-600 dark:text-red-400 font-bold bg-red-50 dark:bg-red-950/20 px-1.5 py-0.5 rounded';
         if (!isDrawerExpanded) toggleNotificationDrawer();
       } else if (msg.includes('ACTIVE') || msg.includes('ALERT') || msg.includes('EMERGENCY')) {
-        div.className = 'text-amber-400 font-semibold';
+        div.className = 'theme-scale-text font-semibold';
       } else if (msg.includes('PACKET') || msg.includes('Connected')) {
-        div.className = 'text-emerald-400 font-medium';
+        div.className = 'theme-accent font-semibold';
       } else {
         div.className = 'opacity-80';
       }
@@ -713,21 +798,44 @@
       }
     }
 
+    // Soft, Melodic Dual-Tone Notification Chime (Gentle, Non-Piercing)
     function playChime() {
       try {
         if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, audioContext.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(440, audioContext.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.2, audioContext.currentTime);
-        gain.gain.linearRampToValueAtTime(0.01, audioContext.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(audioContext.destination);
-        osc.start();
-        osc.stop(audioContext.currentTime + 0.25);
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const now = audioContext.currentTime;
+
+        // Tone 1: E5 (659.25 Hz)
+        const osc1 = audioContext.createOscillator();
+        const gain1 = audioContext.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(659.25, now);
+        gain1.gain.setValueAtTime(0.08, now);
+        gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc1.connect(gain1);
+        gain1.connect(audioContext.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.22);
+
+        // Tone 2: A5 (880 Hz) - slightly delayed for a pleasant feel
+        const osc2 = audioContext.createOscillator();
+        const gain2 = audioContext.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(880, now + 0.09);
+        gain2.gain.setValueAtTime(0.08, now + 0.09);
+        gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc2.connect(gain2);
+        gain2.connect(audioContext.destination);
+        osc2.start(now + 0.09);
+        osc2.stop(now + 0.32);
       } catch (e) {}
+    }
+
+    function playChimeThrottled() {
+      const now = Date.now();
+      if (now - lastChimeTimestamp < 3000) return;
+      lastChimeTimestamp = now;
+      playChime();
     }
 
     window.onload = function() {
