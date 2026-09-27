@@ -124,7 +124,6 @@
       border-color: var(--border-color);
     }
 
-    /* Adaptive Theme Styling for Scale & Criticality Controls */
     .scale-btn-selected {
       border-color: var(--warning-color) !important;
       background-color: var(--warning-bg) !important;
@@ -166,7 +165,6 @@
       color: #60a5fa;
     }
 
-    /* Isolate map stacking so Leaflet internal z-indexes do not escape */
     #miniMap {
       isolation: isolate;
       z-index: 1;
@@ -204,7 +202,6 @@
 
     <!-- Header Controls: Theme Dropdown & USB Connection -->
     <div class="flex items-center gap-2">
-      <!-- Theme Dropdown -->
       <div class="flex items-center gap-1 text-[11px] font-mono border rounded-lg px-2 py-1 theme-input">
         <span class="opacity-50 text-[10px] uppercase font-bold">THEME:</span>
         <select id="themeDropdown" onchange="setTheme(this.value)" class="bg-transparent font-sans font-bold text-xs uppercase cursor-pointer outline-none theme-accent">
@@ -214,13 +211,11 @@
         </select>
       </div>
 
-      <!-- ESP32 Hardware Status Badge -->
       <div id="hwStatusBadge" class="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs font-mono border theme-input">
         <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
         <span id="statusText" class="text-[11px] font-medium">ESP32 TX: OFFLINE</span>
       </div>
 
-      <!-- WebSerial Connect Button -->
       <button id="btnConnectSerial" onclick="toggleSerialConnection()" class="px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wide transition-all border theme-accent-border theme-accent hover:bg-white/10">
         [CONNECT ESP32]
       </button>
@@ -238,15 +233,13 @@
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider theme-accent">
             [01. MINI MAP // OSRM TRAJECTORY]
           </span>
-          <span id="mapStatusText" class="text-[9px] font-mono px-1.5 py-0.5 rounded border theme-accent-border theme-accent">
+          <span id="mapStatusText" class="text-[9px] font-mono px-1.5 py-0.5 rounded border theme-accent-border theme-accent font-bold">
             OSRM READY
           </span>
         </div>
 
-        <!-- Leaflet Map Container with isolated stacking context -->
         <div id="miniMap" class="w-full h-52 rounded-xl border theme-input overflow-hidden relative"></div>
 
-        <!-- OSRM Path Telemetry Details -->
         <div class="p-2.5 rounded-xl border theme-input text-[11px] font-mono space-y-1">
           <div class="flex items-center justify-between">
             <span class="opacity-60">CORRIDOR DISTANCE:</span>
@@ -508,7 +501,6 @@
           </div>
         </div>
 
-        <!-- Terminal Output Screen -->
         <div id="txLogBox" class="h-24 sm:h-28 rounded-xl p-2.5 overflow-y-auto space-y-1 font-mono text-[11px] leading-relaxed select-text" style="background-color: rgba(0,0,0,0.35);">
           <div class="opacity-40">[SYSTEM] Green Corridor Dispatch Console initialized.</div>
           <div class="opacity-40">[SYSTEM] Awaiting USB WebSerial link @ 115200 baud or telemetry dispatch trigger...</div>
@@ -533,12 +525,11 @@
   </main>
 
   <script>
-    // Default Starting Coordinates in Decimal Degrees (Latitude, Longitude)
     let currentOriginCoord = [12.9562, 77.7011];
     let currentDestCoord = [12.9582, 77.6485];
 
-    // Known Bengaluru Landmark Registry for Instant (0 ms) Reverse Resolution
     const KNOWN_LANDMARKS = [
+      { name: "Tavarekere, Bengaluru", coord: [12.9562, 77.4085] },
       { name: "Marathahalli Multiplex, Bengaluru", coord: [12.9562, 77.7011] },
       { name: "Kundalahalli Gate, Bengaluru", coord: [12.9645, 77.7123] },
       { name: "Indiranagar 100ft Road, Bengaluru", coord: [12.9784, 77.6408] },
@@ -554,7 +545,6 @@
       { name: "Apollo Hospital, Bannerghatta", coord: [12.8943, 77.5985] }
     ];
 
-    // Official CARTO Basemaps API key
     const CARTO_KEY = 'cb1_2w3o_1_30b9008f3482b63ef4a4e7f2';
     const CARTO_TILE_URL = `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_KEY}`;
 
@@ -572,13 +562,10 @@
     let isTerminalExpanded = true;
     let autoTxDebounceTimer = null;
 
-    // 3-Second Settle & AbortController Engine
     let activeRouteAbortController = null;
-    let settleCountdownInterval = null;
     let lastPlottedCoordKey = '';
-    const ROUTE_SETTLE_MS = 3000;
+    const ROUTE_SETTLE_MS = 250; // Snappy 250ms debounce for typing
 
-    // Inter-Dashboard Live Sync Channel
     const v2xChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('green_corridor_v2x') : null;
 
     function getPayloadData(isStuckOverride = false) {
@@ -613,7 +600,7 @@
         if (isConnected) {
           transmitTelemetryPayload(document.getElementById('inputStatus').value.includes('STUCK'));
         }
-      }, 500);
+      }, 300);
     }
 
     function selectScale(val) {
@@ -663,16 +650,13 @@
       return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    // Automatic Reverse Geocoding with Local Landmark Cache and Nominatim Fallback
     async function reverseGeocodeCoords(lat, lng) {
-      // 1. Fast local check against known landmark registry (< 450 meters)
       for (const item of KNOWN_LANDMARKS) {
         if (getDistanceMeters([lat, lng], item.coord) < 450) {
           return item.name;
         }
       }
 
-      // 2. Query OpenStreetMap Nominatim reverse geocode service
       try {
         const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=17&addressdetails=1`;
         const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
@@ -690,11 +674,8 @@
             }
           }
         }
-      } catch (e) {
-        console.warn("Reverse geocode fetch failed, using coordinate fallback", e);
-      }
+      } catch (e) {}
 
-      // 3. Coordinate fallback format
       return `Point (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
     }
 
@@ -710,7 +691,7 @@
           }
           broadcastLiveSync();
         }
-      }, 550);
+      }, 400);
     }
 
     function handleCoordinatesInputChange() {
@@ -730,31 +711,12 @@
       }
 
       if (changed) {
-        // Move pins instantly for direct responsiveness
-        const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
         if (originMarker) originMarker.setLatLng(currentOriginCoord);
         if (destMarker) destMarker.setLatLng(currentDestCoord);
 
-        // Broadcast current coordinates immediately across tabs & USB
         broadcastLiveSync();
 
-        // Start / Reset 3-Second Route Settle Clock
         clearTimeout(routeUpdateTimer);
-        clearInterval(settleCountdownInterval);
-
-        let secondsRemaining = 3;
-        const statusEl = document.getElementById('mapStatusText');
-        if (statusEl) statusEl.textContent = `SETTLING ${secondsRemaining}s`;
-
-        settleCountdownInterval = setInterval(() => {
-          secondsRemaining--;
-          if (secondsRemaining > 0 && statusEl) {
-            statusEl.textContent = `SETTLING ${secondsRemaining}s`;
-          } else {
-            clearInterval(settleCountdownInterval);
-          }
-        }, 1000);
-
         routeUpdateTimer = setTimeout(() => {
           calculateAndDrawRoute();
         }, ROUTE_SETTLE_MS);
@@ -770,10 +732,7 @@
 
       document.getElementById('mapStatusText').textContent = 'ROUTING...';
 
-      // Terminate any in-flight request before launching new calculation
-      if (activeRouteAbortController) {
-        activeRouteAbortController.abort();
-      }
+      if (activeRouteAbortController) activeRouteAbortController.abort();
       activeRouteAbortController = new AbortController();
 
       try {
@@ -815,7 +774,6 @@
         }
       } catch (err) {
         if (err.name !== 'AbortError') {
-          console.warn("OSRM calculation fallback:", err);
           document.getElementById('mapStatusText').textContent = 'DIRECT LINK';
         }
       }
@@ -834,7 +792,6 @@
       }
     }
 
-    // Terminal Logging State
     let logEntries = [];
     let currentLogFilter = 'all';
 
@@ -843,21 +800,13 @@
       localStorage.setItem('gc_theme', themeName);
 
       const dropdown = document.getElementById('themeDropdown');
-      if (dropdown && dropdown.value !== themeName) {
-        dropdown.value = themeName;
-      }
+      if (dropdown && dropdown.value !== themeName) dropdown.value = themeName;
 
       const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
-      if (routePolyline) {
-        routePolyline.setStyle({ color: accent });
-      }
-      if (originMarker) {
-        originMarker.setStyle({ color: accent, fillColor: accent });
-      }
+      if (routePolyline) routePolyline.setStyle({ color: accent });
+      if (originMarker) originMarker.setStyle({ color: accent, fillColor: accent });
 
-      if (miniMap) {
-        setTimeout(() => miniMap.invalidateSize(), 150);
-      }
+      if (miniMap) setTimeout(() => miniMap.invalidateSize(), 150);
     }
 
     function initMiniMap() {
@@ -868,73 +817,13 @@
         attributionControl: false
       });
 
-      L.tileLayer(CARTO_TILE_URL, {
-        maxZoom: 19,
-        subdomains: 'abcd'
-      }).addTo(miniMap);
+      L.tileLayer(CARTO_TILE_URL, { maxZoom: 19, subdomains: 'abcd' }).addTo(miniMap);
+
+      const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
+      originMarker = L.circleMarker(currentOriginCoord, { radius: 5, color: themeAccent, fillColor: themeAccent, fillOpacity: 1 }).addTo(miniMap);
+      destMarker = L.circleMarker(currentDestCoord, { radius: 6, color: '#ef4444', fillColor: '#ef4444', fillOpacity: 1 }).addTo(miniMap);
 
       calculateAndDrawRoute();
-    }
-
-    async function calculateAndDrawRoute() {
-      document.getElementById('mapStatusText').textContent = 'ROUTING...';
-
-      try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${currentOriginCoord[1]},${currentOriginCoord[0]};${currentDestCoord[1]},${currentDestCoord[0]}?overview=full&geometries=geojson`;
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (data.routes && data.routes[0]) {
-          const route = data.routes[0];
-          const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
-          const distKm = (route.distance / 1000).toFixed(1);
-          const etaMin = Math.round(route.duration / 60);
-
-          document.getElementById('dispOsrmDistance').textContent = `${distKm} km`;
-          document.getElementById('dispOsrmEta').textContent = `${etaMin} min`;
-          document.getElementById('dispOsrmPoints').textContent = `${coords.length} nodes`;
-
-          const currentStatusVal = document.getElementById('inputStatus').value;
-          if (!currentStatusVal.includes('STUCK')) {
-            document.getElementById('inputStatus').value = `In Transit (OSRM ${distKm}km • ETA ${etaMin}m)`;
-          }
-          document.getElementById('mapStatusText').textContent = 'OSRM FILED';
-
-          const themeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#38bdf8';
-
-          if (routePolyline) miniMap.removeLayer(routePolyline);
-          if (originMarker) miniMap.removeLayer(originMarker);
-          if (destMarker) miniMap.removeLayer(destMarker);
-
-          routePolyline = L.polyline(coords, {
-            color: themeAccent,
-            weight: 4,
-            opacity: 0.9,
-            lineCap: 'round',
-            lineJoin: 'round'
-          }).addTo(miniMap);
-
-          originMarker = L.circleMarker(currentOriginCoord, {
-            radius: 5,
-            color: themeAccent,
-            fillColor: themeAccent,
-            fillOpacity: 1
-          }).addTo(miniMap);
-
-          destMarker = L.circleMarker(currentDestCoord, {
-            radius: 6,
-            color: '#ef4444',
-            fillColor: '#ef4444',
-            fillOpacity: 1
-          }).addTo(miniMap);
-
-          miniMap.fitBounds(routePolyline.getBounds(), { padding: [20, 20] });
-          broadcastLiveSync();
-        }
-      } catch (err) {
-        console.warn("OSRM calculation fallback:", err);
-        document.getElementById('mapStatusText').textContent = 'DIRECT LINK';
-      }
     }
 
     function toggleSosState() {
@@ -1038,6 +927,9 @@
       currentOriginCoord = parseCoordString(p.originCoord) || currentOriginCoord;
       currentDestCoord = parseCoordString(p.destCoord) || currentDestCoord;
 
+      if (originMarker) originMarker.setLatLng(currentOriginCoord);
+      if (destMarker) destMarker.setLatLng(currentDestCoord);
+
       calculateAndDrawRoute();
       broadcastLiveSync();
       logMessage(`[PRESET] Scenario configured: ${type.toUpperCase()}`, 'system');
@@ -1048,16 +940,11 @@
         logMessage("[SERIAL ERROR] WebSerial is not supported in this browser. Please use Chrome, Edge, or Opera.", "tx");
         return;
       }
-
-      if (isConnected) {
-        disconnectSerial();
-        return;
-      }
+      if (isConnected) { disconnectSerial(); return; }
 
       try {
         serialPort = await navigator.serial.requestPort();
         await serialPort.open({ baudRate: 115200 });
-
         isConnected = true;
         updateConnectionUI(true);
         logMessage("[SERIAL] Connected to ESP32 @ 115200 baud.", 'system');
@@ -1069,10 +956,7 @@
 
     async function disconnectSerial() {
       try {
-        if (serialWriter) {
-          serialWriter.releaseLock();
-          serialWriter = null;
-        }
+        if (serialWriter) { serialWriter.releaseLock(); serialWriter = null; }
         if (serialPort) await serialPort.close();
       } catch (e) {}
       isConnected = false;
@@ -1090,7 +974,7 @@
         text.textContent = 'ESP32 TX: ONLINE';
         btn.textContent = '[DISCONNECT USB]';
       } else {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
         text.textContent = 'ESP32 TX: OFFLINE';
         btn.textContent = '[CONNECT ESP32]';
       }
@@ -1137,21 +1021,18 @@
           const encoder = new TextEncoder();
           await writer.write(encoder.encode(jsonStr + "\n"));
           writer.releaseLock();
-
-          logMessage(`[TX #${txPacketCount}] Dispatched to ESP32: ${payload.location} -> ${payload.destination} | ${payload.sos}`, 'tx');
+          logMessage(`[TX #${txPacketCount}] Dispatched to ESP32: ${payload.location} -> ${payload.destination}`, 'tx');
         } catch (err) {
           logMessage(`[TX ERROR] Failed writing to USB: ${err.message}`, 'tx');
         }
       } else {
-        logMessage(`[LOCAL TX #${txPacketCount}] Serial offline. Payload verified: ${payload.location} -> ${payload.destination} | ${payload.status}`, 'tx');
+        logMessage(`[LOCAL TX #${txPacketCount}] Payload verified: ${payload.location} -> ${payload.destination}`, 'tx');
       }
     }
 
     function logMessage(text, category = 'system') {
       const time = new Date().toLocaleTimeString();
-      const entry = { id: Date.now() + Math.random(), time, text, category };
-      logEntries.push(entry);
-
+      logEntries.push({ id: Date.now() + Math.random(), time, text, category });
       updateFilterCounts();
       renderTerminalLogs();
     }
@@ -1161,11 +1042,9 @@
       ['all', 'tx', 'stuck'].forEach(f => {
         const btn = document.getElementById('btnFilter' + f.charAt(0).toUpperCase() + f.slice(1));
         if (btn) {
-          if (f === filter) {
-            btn.className = 'px-2 py-0.5 rounded-lg font-bold border theme-accent-border theme-accent-bg';
-          } else {
-            btn.className = 'px-2 py-0.5 rounded-lg opacity-60 hover:opacity-100';
-          }
+          btn.className = (f === filter)
+            ? 'px-2 py-0.5 rounded-lg font-bold border theme-accent-border theme-accent-bg'
+            : 'px-2 py-0.5 rounded-lg opacity-60 hover:opacity-100';
         }
       });
       renderTerminalLogs();
