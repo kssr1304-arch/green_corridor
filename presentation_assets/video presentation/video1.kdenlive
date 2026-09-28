@@ -425,7 +425,172 @@ Student Innovation
   <property name="kdenlive:file_hash">0b450107b57df6ec5f2398a181d6d5af</property>
   <property name="kdenlive:kextractor">1</property>
  </producer>
- <producer id="producer0" in="00:00:00.000" out="00:06:48.267">
+ <chain id="chain8" out="00:00:10.183">
+  <property name="length">612</property>
+  <property name="eof">pause</property>
+  <property name="resource">animations/manim_anims/project/media/videos/scene2/1080p60/ManualMethods.mov</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="meta.media.nb_streams">1</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">60</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">argb</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">qtrle</property>
+  <property name="meta.media.0.codec.long_name">QuickTime Animation (RLE) video</property>
+  <property name="meta.media.0.codec.bit_rate">17894457</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
+  <property name="meta.attr.major_brand.markup">qt  </property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">qt  </property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.102</property>
+  <property name="meta.attr.comment.markup">Rendered with Manim Community v0.21.0</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">2</property>
+  <property name="audio_index">-1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="meta.media.frame_rate_num">60</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">18</property>
+  <property name="kdenlive:control_uuid">{58a4ee81-431a-47a5-8ccc-ec876111083f}</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">22819235</property>
+  <property name="kdenlive:file_hash">2f478c8a10d06488ccd39609959a64e5</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">17897 kb/s</property>
+  <property name="kdenlive:meta.extractor.Comment:">Rendered with Manim Community v0.21.0</property>
+  <property name="kdenlive:monitorPosition">0</property>
+ </chain>
+ <producer id="producer13" in="00:00:00.000" out="00:00:04.983">
+  <property name="length">00:00:05.000</property>
+  <property name="eof">pause</property>
+  <property name="resource">animations/manim_anims/project/animation_middle_1.png</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">2</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">19</property>
+  <property name="kdenlive:control_uuid">{b35bfd00-57f9-4122-9d05-1f833cd58fda}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">320539</property>
+  <property name="kdenlive:file_hash">13fba3e122e491166ed1e0cc4f9df76c</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">0</property>
+ </producer>
+ <chain id="chain9" out="00:02:13.633">
+  <property name="length">8019</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/Fancy being a traffic cop for a day in Bengaluru-1280x720-avc1-mp4a.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">29.97</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.width">1280</property>
+  <property name="meta.media.0.codec.height">720</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">2022342</property>
+  <property name="meta.attr.0.stream.handler_name.markup">ISO Media file produced by Google Inc.</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">44100</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">128020</property>
+  <property name="meta.attr.1.stream.language.markup">eng</property>
+  <property name="meta.attr.1.stream.handler_name.markup">ISO Media file produced by Google Inc.</property>
+  <property name="meta.attr.major_brand.markup">isom</property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+  <property name="meta.attr.encoder.markup">Lavf59.27.100</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="meta.media.frame_rate_num">30000</property>
+  <property name="meta.media.frame_rate_den">1001</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.has_b_frames">1</property>
+  <property name="meta.media.width">1280</property>
+  <property name="meta.media.height">720</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="astream">0</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">20</property>
+  <property name="kdenlive:control_uuid">{8ec2f2c8-e22b-47b1-98ff-5e50d1835129}</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">36044727</property>
+  <property name="kdenlive:file_hash">7e658b2063ac1e645e8124e36dd3a851</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">2157 kb/s</property>
+  <property name="kdenlive:monitorPosition">117</property>
+ </chain>
+ <producer id="producer15" in="00:00:00.000" out="00:00:04.983">
+  <property name="length">00:00:05.000</property>
+  <property name="eof">pause</property>
+  <property name="resource">animations/manim_anims/project/animation_end_1.png</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">2</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">21</property>
+  <property name="kdenlive:control_uuid">{b5eba870-c410-4e85-8c4a-880b3b2d81ba}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">283716</property>
+  <property name="kdenlive:file_hash">637aab74f9a5d62d7b21df7536774b94</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">0</property>
+ </producer>
+ <producer id="producer0" in="00:00:00.000" out="00:06:54.833">
   <property name="length">2147483647</property>
   <property name="eof">continue</property>
   <property name="resource">black</property>
@@ -435,19 +600,12 @@ Student Innovation
   <property name="mlt_image_format">rgba</property>
   <property name="set.test_audio">0</property>
  </producer>
- <playlist id="playlist0">
-  <property name="kdenlive:audio_track">1</property>
- </playlist>
- <playlist id="playlist1">
-  <property name="kdenlive:audio_track">1</property>
- </playlist>
+ <playlist id="playlist0"/>
+ <playlist id="playlist1"/>
  <tractor id="tractor0" in="00:00:00.000">
   <property name="kdenlive:audio_track">1</property>
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
-  <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
   <track hide="video" producer="playlist0"/>
   <track hide="video" producer="playlist1"/>
   <filter id="filter0">
@@ -587,6 +745,44 @@ Student Innovation
    <property name="disable">1</property>
   </filter>
  </tractor>
+ <playlist id="playlist8">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <playlist id="playlist9">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <tractor id="tractor4" in="00:00:00.000">
+  <property name="kdenlive:audio_track">1</property>
+  <property name="kdenlive:trackheight">75</property>
+  <property name="kdenlive:timeline_active">1</property>
+  <property name="kdenlive:collapsed">0</property>
+  <property name="kdenlive:thumbs_format"/>
+  <property name="kdenlive:audio_rec"/>
+  <track hide="video" producer="playlist8"/>
+  <track hide="video" producer="playlist9"/>
+  <filter id="filter12">
+   <property name="window">75</property>
+   <property name="max_gain">20dB</property>
+   <property name="channel_mask">-1</property>
+   <property name="mlt_service">volume</property>
+   <property name="internal_added">237</property>
+   <property name="disable">1</property>
+  </filter>
+  <filter id="filter13">
+   <property name="channel">-1</property>
+   <property name="mlt_service">panner</property>
+   <property name="internal_added">237</property>
+   <property name="start">0.5</property>
+   <property name="disable">1</property>
+  </filter>
+  <filter id="filter14">
+   <property name="iec_scale">0</property>
+   <property name="mlt_service">audiolevel</property>
+   <property name="internal_added">237</property>
+   <property name="dbpeak">1</property>
+   <property name="disable">1</property>
+  </filter>
+ </tractor>
  <chain id="chain0" out="00:01:47.817">
   <property name="length">6470</property>
   <property name="eof">pause</property>
@@ -619,7 +815,7 @@ Student Innovation
   <property name="set.test_audio">0</property>
   <property name="set.test_image">1</property>
  </chain>
- <playlist id="playlist8">
+ <playlist id="playlist10">
   <property name="kdenlive:audio_track">1</property>
   <blank length="00:00:00.300"/>
   <entry in="00:00:00.217" out="00:00:26.083" producer="chain0">
@@ -632,19 +828,19 @@ Student Innovation
    <property name="kdenlive:id">4</property>
   </entry>
  </playlist>
- <playlist id="playlist9">
+ <playlist id="playlist11">
   <property name="kdenlive:audio_track">1</property>
  </playlist>
- <tractor id="tractor4" in="00:00:00.000" out="00:01:48.250">
+ <tractor id="tractor5" in="00:00:00.000" out="00:01:48.250">
   <property name="kdenlive:audio_track">1</property>
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
   <property name="kdenlive:thumbs_format"/>
   <property name="kdenlive:audio_rec"/>
-  <track hide="video" producer="playlist8"/>
-  <track hide="video" producer="playlist9"/>
-  <filter id="filter12">
+  <track hide="video" producer="playlist10"/>
+  <track hide="video" producer="playlist11"/>
+  <filter id="filter15">
    <property name="window">75</property>
    <property name="max_gain">20dB</property>
    <property name="channel_mask">-1</property>
@@ -652,14 +848,14 @@ Student Innovation
    <property name="internal_added">237</property>
    <property name="disable">1</property>
   </filter>
-  <filter id="filter13">
+  <filter id="filter16">
    <property name="channel">-1</property>
    <property name="mlt_service">panner</property>
    <property name="internal_added">237</property>
    <property name="start">0.5</property>
    <property name="disable">1</property>
   </filter>
-  <filter id="filter14">
+  <filter id="filter17">
    <property name="iec_scale">0</property>
    <property name="mlt_service">audiolevel</property>
    <property name="internal_added">237</property>
@@ -734,12 +930,12 @@ Student Innovation
   <property name="set.test_audio">0</property>
   <property name="set.test_image">1</property>
  </chain>
- <playlist id="playlist10">
+ <playlist id="playlist12">
   <property name="kdenlive:audio_track">1</property>
   <blank length="00:00:04.183"/>
   <entry in="00:00:00.517" out="00:00:03.183" producer="chain1">
    <property name="kdenlive:id">12</property>
-   <filter id="filter15">
+   <filter id="filter18">
     <property name="window">75</property>
     <property name="max_gain">20dB</property>
     <property name="level">00:00:00.517=-40</property>
@@ -751,7 +947,7 @@ Student Innovation
   </entry>
   <entry in="00:00:03.200" out="00:00:22.400" producer="chain1">
    <property name="kdenlive:id">12</property>
-   <filter id="filter16">
+   <filter id="filter19">
     <property name="window">75</property>
     <property name="max_gain">20dB</property>
     <property name="level">00:00:03.200=-40</property>
@@ -760,7 +956,7 @@ Student Innovation
     <property name="kdenlive_id">volume</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter17" in="00:00:20.733" out="00:00:22.400">
+   <filter id="filter20" in="00:00:20.733" out="00:00:22.400">
     <property name="window">75</property>
     <property name="max_gain">20dB</property>
     <property name="channel_mask">-1</property>
@@ -771,19 +967,19 @@ Student Innovation
    </filter>
   </entry>
  </playlist>
- <playlist id="playlist11">
+ <playlist id="playlist13">
   <property name="kdenlive:audio_track">1</property>
  </playlist>
- <tractor id="tractor5" in="00:00:00.000" out="00:00:26.067">
+ <tractor id="tractor6" in="00:00:00.000" out="00:00:26.067">
   <property name="kdenlive:audio_track">1</property>
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
   <property name="kdenlive:thumbs_format"/>
   <property name="kdenlive:audio_rec"/>
-  <track hide="video" producer="playlist10"/>
-  <track hide="video" producer="playlist11"/>
-  <filter id="filter18">
+  <track hide="video" producer="playlist12"/>
+  <track hide="video" producer="playlist13"/>
+  <filter id="filter21">
    <property name="window">75</property>
    <property name="max_gain">20dB</property>
    <property name="channel_mask">-1</property>
@@ -791,14 +987,14 @@ Student Innovation
    <property name="internal_added">237</property>
    <property name="disable">1</property>
   </filter>
-  <filter id="filter19">
+  <filter id="filter22">
    <property name="channel">-1</property>
    <property name="mlt_service">panner</property>
    <property name="internal_added">237</property>
    <property name="start">0.5</property>
    <property name="disable">1</property>
   </filter>
-  <filter id="filter20">
+  <filter id="filter23">
    <property name="iec_scale">0</property>
    <property name="mlt_service">audiolevel</property>
    <property name="internal_added">237</property>
@@ -873,7 +1069,7 @@ Student Innovation
   <property name="set.test_audio">1</property>
   <property name="set.test_image">0</property>
  </chain>
- <playlist id="playlist12">
+ <playlist id="playlist14">
   <blank length="00:00:00.300"/>
   <entry in="00:00:00.000" out="00:00:03.350" producer="producer1">
    <property name="kdenlive:id">5</property>
@@ -884,7 +1080,7 @@ Student Innovation
   </entry>
   <entry in="00:00:03.200" out="00:00:22.400" producer="chain2">
    <property name="kdenlive:id">12</property>
-   <filter id="filter21">
+   <filter id="filter24">
     <property name="mlt_service">avfilter.gblur</property>
     <property name="kdenlive_id">avfilter.gblur</property>
     <property name="av.steps">1</property>
@@ -893,7 +1089,7 @@ Student Innovation
     <property name="av.sigmaV">00:00:03.200=0;00:00:03.500=40;00:00:12.250=40;00:00:13.367=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter22" in="00:00:21.800" out="00:00:22.400">
+   <filter id="filter25" in="00:00:21.800" out="00:00:22.400">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -902,17 +1098,84 @@ Student Innovation
    </filter>
   </entry>
  </playlist>
- <playlist id="playlist13"/>
- <tractor id="tractor6" in="00:00:00.000" out="00:00:26.067">
+ <playlist id="playlist15"/>
+ <tractor id="tractor7" in="00:00:00.000" out="00:00:26.067">
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
   <property name="kdenlive:thumbs_format"/>
   <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist12"/>
-  <track hide="audio" producer="playlist13"/>
+  <track hide="audio" producer="playlist14"/>
+  <track hide="audio" producer="playlist15"/>
  </tractor>
- <playlist id="playlist14">
+ <chain id="chain6" out="00:01:42.683">
+  <property name="length">6162</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/Screen Recording 2026-09-26 160001.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="astream">0</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">22</property>
+  <property name="kdenlive:control_uuid">{4d7c33ce-0aa8-4ad0-bfd4-8abf88f90632}</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">95829606</property>
+  <property name="kdenlive:file_hash">2ff4396a88dff8678bdf2b6301163748</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">7464 kb/s</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1856</property>
+  <property name="meta.media.0.codec.height">940</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">7271107</property>
+  <property name="meta.attr.0.stream.creation_time.markup">2026-09-26T10:28:18.000000Z</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">AVC Coding</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">192000</property>
+  <property name="meta.attr.1.stream.creation_time.markup">2026-09-26T10:28:18.000000Z</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">mp42</property>
+  <property name="meta.attr.minor_version.markup">0</property>
+  <property name="meta.attr.compatible_brands.markup">mp41isom</property>
+  <property name="meta.attr.creation_time.markup">2026-09-26T10:28:18.000000Z</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1856</property>
+  <property name="meta.media.height">940</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="xml">was here</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+ </chain>
+ <playlist id="playlist16">
   <blank length="00:00:00.300"/>
   <entry in="00:00:00.000" out="00:00:03.350" producer="producer2">
    <property name="kdenlive:id">6</property>
@@ -920,7 +1183,7 @@ Student Innovation
   <blank length="00:00:03.833"/>
   <entry in="00:00:00.000" out="00:00:03.400" producer="producer3">
    <property name="kdenlive:id">7</property>
-   <filter id="filter23">
+   <filter id="filter26">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -930,7 +1193,7 @@ Student Innovation
     <property name="rotation">00:00:00.000=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter24" out="00:00:00.533">
+   <filter id="filter27" out="00:00:00.533">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -938,7 +1201,7 @@ Student Innovation
     <property name="alpha">00:00:00.000=0;00:00:00.533=1</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter25" in="00:00:02.817" out="00:00:03.400">
+   <filter id="filter28" in="00:00:02.817" out="00:00:03.400">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -950,7 +1213,7 @@ Student Innovation
   <entry in="00:00:00.000" out="00:00:13.750" producer="producer7">
    <property name="kdenlive:id">17</property>
    <property name="kdenlive:activeeffect">2</property>
-   <filter id="filter26" out="00:00:00.683">
+   <filter id="filter29" out="00:00:00.683">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -958,7 +1221,7 @@ Student Innovation
     <property name="alpha">00:00:00.000=0;00:00:00.683=1</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter27">
+   <filter id="filter30">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -968,7 +1231,7 @@ Student Innovation
     <property name="rotation">00:00:00.000=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter28">
+   <filter id="filter31">
     <property name="mlt_service">avfilter.gblur</property>
     <property name="kdenlive_id">avfilter.gblur</property>
     <property name="av.steps">1</property>
@@ -978,18 +1241,52 @@ Student Innovation
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
+  <blank length="00:00:04.000"/>
+  <entry in="00:00:05.917" out="00:00:22.783" producer="chain6">
+   <property name="kdenlive:id">22</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter32" in="00:00:05.917" out="00:00:06.900">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:00.983=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <entry in="00:00:22.800" out="00:00:27.800" producer="chain6">
+   <property name="kdenlive:id">22</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter33">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:22.800=0 0 1920 1080 1.000000;00:00:23.533=-334 -465 3572 2010 1.000000</property>
+    <property name="rotation">00:00:22.800=0;00:00:23.533=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter34" in="00:00:27.283" out="00:00:27.800">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:00.517=0</property>
+   </filter>
+  </entry>
  </playlist>
- <playlist id="playlist15"/>
- <tractor id="tractor7" in="00:00:00.000" out="00:00:39.833">
+ <playlist id="playlist17"/>
+ <tractor id="tractor8" in="00:00:00.000" out="00:01:05.733">
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
   <property name="kdenlive:thumbs_format"/>
   <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist14"/>
-  <track hide="audio" producer="playlist15"/>
+  <track hide="audio" producer="playlist16"/>
+  <track hide="audio" producer="playlist17"/>
  </tractor>
- <chain id="chain6" out="00:00:10.183">
+ <chain id="chain7" out="00:00:10.183">
   <property name="length">612</property>
   <property name="eof">pause</property>
   <property name="resource">animations/manim_anims/project/media/videos/scene2/1080p60/ManualMethods.mov</property>
@@ -1096,29 +1393,6 @@ Student Innovation
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
  </producer>
- <producer id="producer13" in="00:00:00.000" out="00:00:04.983">
-  <property name="length">00:00:05.000</property>
-  <property name="eof">pause</property>
-  <property name="resource">animations/manim_anims/project/animation_middle_1.png</property>
-  <property name="ttl">25</property>
-  <property name="aspect_ratio">1</property>
-  <property name="meta.media.progressive">1</property>
-  <property name="seekable">1</property>
-  <property name="format">2</property>
-  <property name="meta.media.width">1920</property>
-  <property name="meta.media.height">1080</property>
-  <property name="mlt_service">qimage</property>
-  <property name="kdenlive:duration">00:00:05:00</property>
-  <property name="xml">was here</property>
-  <property name="kdenlive:folderid">-1</property>
-  <property name="kdenlive:id">19</property>
-  <property name="kdenlive:control_uuid">{b35bfd00-57f9-4122-9d05-1f833cd58fda}</property>
-  <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:file_size">320539</property>
-  <property name="kdenlive:file_hash">13fba3e122e491166ed1e0cc4f9df76c</property>
-  <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:monitorPosition">0</property>
- </producer>
  <producer id="producer14" in="00:00:00.000" out="00:00:07.317">
   <property name="length">440</property>
   <property name="eof">pause</property>
@@ -1172,34 +1446,80 @@ Student Innovation
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
  </producer>
- <producer id="producer15" in="00:00:00.000" out="00:00:04.983">
-  <property name="length">00:00:05.000</property>
+ <producer id="producer16" in="00:00:00.000" out="00:00:15.783">
+  <property name="length">948</property>
   <property name="eof">pause</property>
-  <property name="resource">animations/manim_anims/project/animation_end_1.png</property>
+  <property name="resource">/home/aryan/personal/black.png</property>
   <property name="ttl">25</property>
   <property name="aspect_ratio">1</property>
   <property name="meta.media.progressive">1</property>
   <property name="seekable">1</property>
-  <property name="format">2</property>
-  <property name="meta.media.width">1920</property>
-  <property name="meta.media.height">1080</property>
+  <property name="format">1</property>
+  <property name="meta.media.width">200</property>
+  <property name="meta.media.height">200</property>
   <property name="mlt_service">qimage</property>
   <property name="kdenlive:duration">00:00:05:00</property>
   <property name="xml">was here</property>
   <property name="kdenlive:folderid">-1</property>
-  <property name="kdenlive:id">21</property>
-  <property name="kdenlive:control_uuid">{b5eba870-c410-4e85-8c4a-880b3b2d81ba}</property>
+  <property name="kdenlive:id">24</property>
+  <property name="kdenlive:control_uuid">{bb72dd23-4b7d-4225-ac6b-6a437f9698c2}</property>
   <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:file_size">283716</property>
-  <property name="kdenlive:file_hash">637aab74f9a5d62d7b21df7536774b94</property>
+  <property name="kdenlive:file_size">619</property>
+  <property name="kdenlive:file_hash">ae7036dfd87003ddf27fd935a7fb11de</property>
   <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:monitorPosition">0</property>
+  <property name="kdenlive:monitorPosition">299</property>
  </producer>
- <playlist id="playlist16">
+ <producer id="producer17" in="00:00:00.000" out="00:00:09.417">
+  <property name="length">566</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/cop looking at phone.jpg</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">1</property>
+  <property name="meta.media.width">641</property>
+  <property name="meta.media.height">360</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">26</property>
+  <property name="kdenlive:control_uuid">{ac6327fe-abda-4e71-b321-6e18d9f8a097}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">48368</property>
+  <property name="kdenlive:file_hash">a6246e91867f38913563bb33ffc96de2</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">181</property>
+ </producer>
+ <producer id="producer18" in="00:00:00.000" out="00:00:05.633">
+  <property name="length">339</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/police car.jpg</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">1</property>
+  <property name="meta.media.width">2460</property>
+  <property name="meta.media.height">2003</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">29</property>
+  <property name="kdenlive:control_uuid">{8244c4d4-3a13-47ea-b66a-12b39547fa31}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">923984</property>
+  <property name="kdenlive:file_hash">cead281b7b446ad3f2d50e93c358be49</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">299</property>
+ </producer>
+ <playlist id="playlist18">
   <blank length="00:00:08.050"/>
   <entry in="00:00:00.000" out="00:00:02.850" producer="producer4">
    <property name="kdenlive:id">8</property>
-   <filter id="filter29">
+   <filter id="filter35">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -1209,7 +1529,7 @@ Student Innovation
     <property name="rotation">00:00:00.000=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter30" out="00:00:00.617">
+   <filter id="filter36" out="00:00:00.617">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1217,7 +1537,7 @@ Student Innovation
     <property name="alpha">00:00:00.000=0;00:00:00.617=1</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter31" in="00:00:02.267" out="00:00:02.850">
+   <filter id="filter37" in="00:00:02.267" out="00:00:02.850">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1226,19 +1546,19 @@ Student Innovation
    </filter>
   </entry>
   <blank length="00:00:16.383"/>
-  <entry in="00:00:00.000" out="00:00:01.133" producer="chain6">
+  <entry in="00:00:00.000" out="00:00:01.133" producer="chain7">
    <property name="kdenlive:id">18</property>
   </entry>
   <entry in="00:00:00.467" out="00:00:01.100" producer="producer12">
    <property name="kdenlive:id">18</property>
   </entry>
-  <entry in="00:00:02.733" out="00:00:04.050" producer="chain6">
+  <entry in="00:00:02.733" out="00:00:04.050" producer="chain7">
    <property name="kdenlive:id">18</property>
   </entry>
   <entry in="00:00:00.000" out="00:00:03.267" producer="producer13">
    <property name="kdenlive:id">19</property>
   </entry>
-  <entry in="00:00:04.067" out="00:00:07.750" producer="chain6">
+  <entry in="00:00:04.067" out="00:00:07.750" producer="chain7">
    <property name="kdenlive:id">18</property>
   </entry>
   <entry in="00:00:05.583" out="00:00:06.467" producer="producer14">
@@ -1247,18 +1567,99 @@ Student Innovation
   <entry in="00:00:00.000" out="00:00:03.983" producer="producer15">
    <property name="kdenlive:id">21</property>
   </entry>
+  <blank length="00:00:04.117"/>
+  <entry in="00:00:00.000" out="00:00:12.767" producer="producer16">
+   <property name="kdenlive:id">24</property>
+   <filter id="filter38">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=-960 -540 3840 2160 0.500000</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter39" out="00:00:00.900">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:00.900=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter40" in="00:00:11.000" out="00:00:12.767">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:01.767=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <blank length="00:00:06.033"/>
+  <entry in="00:00:00.000" out="00:00:09.333" producer="producer17">
+   <property name="kdenlive:id">26</property>
+   <filter id="filter41" out="00:00:01.400">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:01.400=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter42" in="00:00:07.983" out="00:00:09.333">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:01.350=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <blank length="00:00:02.183"/>
+  <entry in="00:00:00.000" out="00:00:02.817" producer="producer18">
+   <property name="kdenlive:id">29</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter43">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=-22 156 924 520 1.000000</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter44" out="00:00:01.000">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:01.000=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter45" in="00:00:02.033" out="00:00:02.817">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:00.783=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
  </playlist>
- <playlist id="playlist17"/>
- <tractor id="tractor8" in="00:00:00.000" out="00:00:42.300">
+ <playlist id="playlist19"/>
+ <tractor id="tractor9" in="00:00:00.000" out="00:01:19.600">
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
   <property name="kdenlive:thumbs_format"/>
   <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist16"/>
-  <track hide="audio" producer="playlist17"/>
+  <track hide="audio" producer="playlist18"/>
+  <track hide="audio" producer="playlist19"/>
  </tractor>
- <chain id="chain7" out="00:02:13.633">
+ <chain id="chain10" out="00:02:13.633">
   <property name="length">8019</property>
   <property name="eof">pause</property>
   <property name="resource">footage/Fancy being a traffic cop for a day in Bengaluru-1280x720-avc1-mp4a.mp4</property>
@@ -1322,11 +1723,233 @@ Student Innovation
   <property name="set.test_audio">1</property>
   <property name="set.test_image">0</property>
  </chain>
- <playlist id="playlist18">
+ <chain id="chain11" out="00:00:13.933">
+  <property name="length">837</property>
+  <property name="eof">pause</property>
+  <property name="resource">animations/manim_anims/project/media/videos/scene3_animated2/1080p60/TrafficSignalFlow.mov</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="format">2</property>
+  <property name="audio_index">-1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">23</property>
+  <property name="kdenlive:control_uuid">{352de619-2a5a-4ff2-9e69-9fa49b9c9b50}</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">30530647</property>
+  <property name="kdenlive:file_hash">5b7d6b2a6ab6aa569efa0336818000cc</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">17508 kb/s</property>
+  <property name="kdenlive:meta.extractor.Comment:">Rendered with Manim Community v0.21.0</property>
+  <property name="kdenlive:monitorPosition">197</property>
+  <property name="meta.media.nb_streams">1</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">60</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">argb</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">qtrle</property>
+  <property name="meta.media.0.codec.long_name">QuickTime Animation (RLE) video</property>
+  <property name="meta.media.0.codec.bit_rate">17505798</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
+  <property name="meta.attr.major_brand.markup">qt  </property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">qt  </property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.102</property>
+  <property name="meta.attr.comment.markup">Rendered with Manim Community v0.21.0</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="meta.media.frame_rate_num">60</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="xml">was here</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+ </chain>
+ <producer id="producer19" in="00:00:00.000" out="00:00:12.517">
+  <property name="length">752</property>
+  <property name="eof">pause</property>
+  <property name="resource">1.11271676300578:animations/manim_anims/project/media/videos/scene3_animated2/1080p60/TrafficSignalFlow.mov</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.nb_streams">1</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">60</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">argb</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">qtrle</property>
+  <property name="meta.media.0.codec.long_name">QuickTime Animation (RLE) video</property>
+  <property name="meta.media.0.codec.bit_rate">17505798</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
+  <property name="meta.attr.major_brand.markup">qt  </property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">qt  </property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.102</property>
+  <property name="meta.attr.comment.markup">Rendered with Manim Community v0.21.0</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">2</property>
+  <property name="audio_index">-1</property>
+  <property name="video_index">0</property>
+  <property name="warp_speed">1.11272</property>
+  <property name="warp_resource">animations/manim_anims/project/media/videos/scene3_animated2/1080p60/TrafficSignalFlow.mov</property>
+  <property name="mlt_service">timewarp</property>
+  <property name="kdenlive:control_uuid">{352de619-2a5a-4ff2-9e69-9fa49b9c9b50}</property>
+  <property name="vstream">0</property>
+  <property name="astream">-1</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+  <property name="kdenlive:id">23</property>
+  <property name="warp_pitch">0</property>
+  <property name="meta.media.frame_rate_num">60</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+ </producer>
+ <producer id="producer20" in="00:00:00.000" out="00:00:05.867">
+  <property name="length">353</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/hwhw (1).png</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">2</property>
+  <property name="meta.media.width">718</property>
+  <property name="meta.media.height">306</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">30</property>
+  <property name="kdenlive:control_uuid">{f2017e86-4f9c-499a-873a-299058b5f3d9}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">174568</property>
+  <property name="kdenlive:file_hash">082216ede22f7bf9bfb953db74ab8c72</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">101</property>
+ </producer>
+ <producer id="producer21" in="00:00:00.000" out="00:00:04.983">
+  <property name="length">00:00:05.000</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/fire truck.jpg</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">1</property>
+  <property name="meta.media.width">800</property>
+  <property name="meta.media.height">513</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">28</property>
+  <property name="kdenlive:control_uuid">{29889a82-4bed-4724-bcf6-edb466b9df2a}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">117017</property>
+  <property name="kdenlive:file_hash">efa0b925f0d50cd6f518e8af1e1a5967</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">299</property>
+ </producer>
+ <chain id="chain12" out="00:01:55.517">
+  <property name="length">6932</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/aryan/Shared With Me/RECIVER-60fps.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="astream">0</property>
+  <property name="kdenlive:control_uuid">{1f346798-1b07-43bf-b50a-2490a2e1ba1e}</property>
+  <property name="kdenlive:originalurl">/home/aryan/Shared With Me/RECIVER-60fps.mp4</property>
+  <property name="kdenlive:id">33</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">612059300</property>
+  <property name="kdenlive:file_hash">cfa790b43691b664e60de4cbb80d94a6</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">60</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">42172061</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">Lavc62.28.101 libx264</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">230752</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">isom</property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.101</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="meta.media.frame_rate_num">60</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="xml">was here</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+ </chain>
+ <playlist id="playlist20">
   <blank length="00:00:08.733"/>
   <entry in="00:00:00.000" out="00:00:02.167" producer="producer5">
    <property name="kdenlive:id">11</property>
-   <filter id="filter32" out="00:00:00.700">
+   <filter id="filter46" out="00:00:00.700">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1334,7 +1957,7 @@ Student Innovation
     <property name="alpha">00:00:00.000=0;00:00:00.700=1</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter33" in="00:00:01.450" out="00:00:02.167">
+   <filter id="filter47" in="00:00:01.450" out="00:00:02.167">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1343,9 +1966,9 @@ Student Innovation
    </filter>
   </entry>
   <blank length="00:00:19.700"/>
-  <entry in="00:01:27.567" out="00:01:30.450" producer="chain7">
+  <entry in="00:01:27.567" out="00:01:30.450" producer="chain10">
    <property name="kdenlive:id">20</property>
-   <filter id="filter34">
+   <filter id="filter48">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -1355,7 +1978,7 @@ Student Innovation
     <property name="rotation">00:01:27.567=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter35" in="00:01:27.567" out="00:01:28.233">
+   <filter id="filter49" in="00:01:27.567" out="00:01:28.233">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1363,7 +1986,7 @@ Student Innovation
     <property name="alpha">00:00:00.000=0;00:00:00.667=1</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter36" in="00:01:30.050" out="00:01:30.450">
+   <filter id="filter50" in="00:01:30.050" out="00:01:30.450">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1372,9 +1995,9 @@ Student Innovation
    </filter>
   </entry>
   <blank length="00:00:05.450"/>
-  <entry in="00:01:00.833" out="00:01:04.167" producer="chain7">
+  <entry in="00:01:00.833" out="00:01:04.167" producer="chain10">
    <property name="kdenlive:id">20</property>
-   <filter id="filter37" in="00:01:00.833" out="00:01:01.350">
+   <filter id="filter51" in="00:01:00.833" out="00:01:01.350">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1383,9 +2006,9 @@ Student Innovation
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <entry in="00:00:07.750" out="00:00:09.267" producer="chain7">
+  <entry in="00:00:07.750" out="00:00:09.267" producer="chain10">
    <property name="kdenlive:id">20</property>
-   <filter id="filter38" in="00:00:08.733" out="00:00:09.283">
+   <filter id="filter52" in="00:00:08.717" out="00:00:09.267">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1394,18 +2017,105 @@ Student Innovation
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
+  <blank length="00:00:02.067"/>
+  <entry in="00:00:00.000" out="00:00:07.517" producer="chain11">
+   <property name="kdenlive:id">23</property>
+  </entry>
+  <entry in="00:00:06.767" out="00:00:12.517" producer="producer19">
+   <property name="kdenlive:id">23</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter53" in="00:00:12.183" out="00:00:12.517">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:00.333=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <blank length="00:00:10.050"/>
+  <entry in="00:00:00.000" out="00:00:05.317" producer="producer20">
+   <property name="kdenlive:id">30</property>
+   <filter id="filter54">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=603 -20 1266 712 1.000000</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter55" out="00:00:01.267">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:01.267=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter56" in="00:00:03.600" out="00:00:05.317">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:01.717=0</property>
+   </filter>
+  </entry>
+  <blank length="00:00:02.833"/>
+  <entry in="00:00:00.000" out="00:00:02.167" producer="producer21">
+   <property name="kdenlive:id">28</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter57">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=670 442 1044 588 1.000000</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter58" in="00:00:01.450" out="00:00:02.167">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:00.717=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter59" out="00:00:00.950">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:00.950=1</property>
+   </filter>
+  </entry>
+  <blank length="00:00:18.567"/>
+  <entry in="00:00:49.517" out="00:01:01.150" producer="chain12">
+   <property name="kdenlive:id">33</property>
+   <filter id="filter60" in="00:00:58.067" out="00:01:01.150">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:03.083=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
  </playlist>
- <playlist id="playlist19"/>
- <tractor id="tractor9" in="00:00:00.000" out="00:00:43.833">
+ <playlist id="playlist21"/>
+ <tractor id="tractor10" in="00:00:00.000" out="00:01:49.817">
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
   <property name="kdenlive:thumbs_format"/>
   <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist18"/>
-  <track hide="audio" producer="playlist19"/>
+  <track hide="audio" producer="playlist20"/>
+  <track hide="audio" producer="playlist21"/>
  </tractor>
- <producer id="producer16" in="00:00:00.000" out="00:00:00.817">
+ <producer id="producer22" in="00:00:00.000" out="00:00:00.817">
   <property name="length">50</property>
   <property name="eof">pause</property>
   <property name="resource">0.6:animations/text highlight.mp4</property>
@@ -1457,12 +2167,230 @@ Student Innovation
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
  </producer>
- <playlist id="playlist20">
+ <producer id="producer23" in="00:00:00.000" out="00:00:04.983">
+  <property name="length">00:00:05.000</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/convoy.webp</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">1</property>
+  <property name="meta.media.width">800</property>
+  <property name="meta.media.height">450</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">31</property>
+  <property name="kdenlive:control_uuid">{647e778c-5769-4ec1-a3f6-7152f86c005b}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">75890</property>
+  <property name="kdenlive:file_hash">33a6d96d4a0c8df36fc7cb6cb2566c05</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">299</property>
+ </producer>
+ <chain id="chain13" out="00:00:59.417">
+  <property name="length">3566</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/aryan/Shared With Me/TRANSMITTER.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="astream">0</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">32</property>
+  <property name="kdenlive:control_uuid">{448a044a-a455-4270-b8c4-19977ae1ad10}</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">64862015</property>
+  <property name="kdenlive:file_hash">1c79bb63546d60eb0ad60c81fe84dda5</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1918</property>
+  <property name="meta.media.0.codec.height">1078</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">8535591</property>
+  <property name="meta.attr.0.stream.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">AVC Coding</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">192056</property>
+  <property name="meta.attr.1.stream.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">mp42</property>
+  <property name="meta.attr.minor_version.markup">0</property>
+  <property name="meta.attr.compatible_brands.markup">mp41isom</property>
+  <property name="meta.attr.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1918</property>
+  <property name="meta.media.height">1078</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="xml">was here</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+ </chain>
+ <producer id="producer24" in="00:00:00.000" out="00:00:29.817">
+  <property name="length">1790</property>
+  <property name="eof">pause</property>
+  <property name="resource">1.99273447820343:/home/aryan/Shared With Me/TRANSMITTER.mp4</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1918</property>
+  <property name="meta.media.0.codec.height">1078</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">8535591</property>
+  <property name="meta.attr.0.stream.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">AVC Coding</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">192056</property>
+  <property name="meta.attr.1.stream.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">mp42</property>
+  <property name="meta.attr.minor_version.markup">0</property>
+  <property name="meta.attr.compatible_brands.markup">mp41isom</property>
+  <property name="meta.attr.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="warp_speed">1.99273</property>
+  <property name="warp_resource">/home/aryan/Shared With Me/TRANSMITTER.mp4</property>
+  <property name="mlt_service">timewarp</property>
+  <property name="kdenlive:control_uuid">{448a044a-a455-4270-b8c4-19977ae1ad10}</property>
+  <property name="vstream">0</property>
+  <property name="astream">0</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+  <property name="kdenlive:id">32</property>
+  <property name="warp_pitch">0</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1918</property>
+  <property name="meta.media.height">1078</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+ </producer>
+ <producer id="producer25" in="00:00:00.000" out="00:00:11.633">
+  <property name="length">699</property>
+  <property name="eof">pause</property>
+  <property name="resource"/>
+  <property name="meta.media.progressive">1</property>
+  <property name="aspect_ratio">1</property>
+  <property name="seekable">1</property>
+  <property name="mlt_service">kdenlivetitle</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="kdenlive:clipname">Receiver</property>
+  <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="300" height="1080" out="299" width="1920">
+ &lt;item type="QGraphicsTextItem" z-index="0">
+  &lt;position x="1304" y="908">
+   &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
+  &lt;/position>
+  &lt;content alignment="1" box-height="145" box-width="548.953" font="DejaVu Sans" font-color="0,0,0,255" font-italic="1" font-outline="50" font-outline-color="246,245,244,255" font-pixel-size="124" font-underline="0" font-weight="400" letter-spacing="0" line-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">Receiver&lt;/content>
+ &lt;/item>
+ &lt;startviewport rect="0,0,1920,1080"/>
+ &lt;endviewport rect="0,0,1920,1080"/>
+ &lt;background color="255,255,255,0"/>
+&lt;/kdenlivetitle>
+</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">36</property>
+  <property name="kdenlive:control_uuid">{e82af155-38b1-4ac1-9a71-33ab00f362fa}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:uniqueId">{09c25712-a98b-4a0c-8124-70e51a2b5bb2}</property>
+  <property name="kdenlive:file_hash">634fb998f21cf3a0c5ab21cf0c6d6d22</property>
+  <property name="force_reload">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="kdenlive:monitorPosition">0</property>
+ </producer>
+ <producer id="producer26" in="00:00:00.000" out="00:00:04.983">
+  <property name="length">300</property>
+  <property name="eof">pause</property>
+  <property name="resource"/>
+  <property name="meta.media.progressive">1</property>
+  <property name="aspect_ratio">1</property>
+  <property name="seekable">1</property>
+  <property name="mlt_service">kdenlivetitle</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="kdenlive:clipname">Thank you.</property>
+  <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="300" height="1080" out="299" width="1920">
+ &lt;item type="QGraphicsTextItem" z-index="0">
+  &lt;position x="620" y="440">
+   &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
+  &lt;/position>
+  &lt;content alignment="1" box-height="145" box-width="687.297" font="DejaVu Sans" font-color="0,0,0,255" font-italic="1" font-outline="50" font-outline-color="246,245,244,255" font-pixel-size="124" font-underline="0" font-weight="400" letter-spacing="0" line-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">Thank you.&lt;/content>
+ &lt;/item>
+ &lt;startviewport rect="0,0,1920,1080"/>
+ &lt;endviewport rect="0,0,1920,1080"/>
+ &lt;background color="255,255,255,0"/>
+&lt;/kdenlivetitle>
+</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">38</property>
+  <property name="kdenlive:control_uuid">{6c560694-46ad-498a-b1dc-2eaa5e5bcbed}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:uniqueId">{2f37168a-d0bd-4d17-938d-b2aa1aa7373c}</property>
+  <property name="kdenlive:file_hash">2fbdcec43ef578149d87212f3bf5f10a</property>
+  <property name="force_reload">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+ </producer>
+ <playlist id="playlist22">
   <blank length="00:00:10.083"/>
   <entry in="00:00:00.000" out="00:00:01.217" producer="producer6">
    <property name="kdenlive:id">15</property>
    <property name="kdenlive:activeeffect">1</property>
-   <filter id="filter39">
+   <filter id="filter61">
     <property name="version">0.1</property>
     <property name="mlt_service">frei0r.scale0tilt</property>
     <property name="kdenlive_id">frei0r.scale0tilt</property>
@@ -1476,7 +2404,7 @@ Student Innovation
     <property name="Tilt Y">00:00:00.000=0.5</property>
     <property name="kdenlive:collapsed">1</property>
    </filter>
-   <filter id="filter40">
+   <filter id="filter62">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -1486,7 +2414,7 @@ Student Innovation
     <property name="rotation">00:00:00.000=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter41" out="00:00:00.367">
+   <filter id="filter63" out="00:00:00.367">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1495,9 +2423,9 @@ Student Innovation
     <property name="kdenlive:collapsed">0</property>
    </filter>
   </entry>
-  <entry in="00:00:00.000" out="00:00:00.817" producer="producer16">
+  <entry in="00:00:00.000" out="00:00:00.817" producer="producer22">
    <property name="kdenlive:id">14</property>
-   <filter id="filter42">
+   <filter id="filter64">
     <property name="version">0.1</property>
     <property name="mlt_service">frei0r.scale0tilt</property>
     <property name="kdenlive_id">frei0r.scale0tilt</property>
@@ -1511,7 +2439,7 @@ Student Innovation
     <property name="Tilt Y">00:00:00.000=0.499074</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter43">
+   <filter id="filter65">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -1524,7 +2452,7 @@ Student Innovation
   </entry>
   <entry in="00:00:00.000" out="00:00:01.350" producer="producer8">
    <property name="kdenlive:id">16</property>
-   <filter id="filter44">
+   <filter id="filter66">
     <property name="version">0.1</property>
     <property name="mlt_service">frei0r.scale0tilt</property>
     <property name="kdenlive_id">frei0r.scale0tilt</property>
@@ -1538,7 +2466,7 @@ Student Innovation
     <property name="Tilt Y">00:00:00.000=0.5</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter45">
+   <filter id="filter67">
     <property name="rotate_center">1</property>
     <property name="mlt_service">qtblend</property>
     <property name="kdenlive_id">qtblend</property>
@@ -1548,7 +2476,7 @@ Student Innovation
     <property name="rotation">00:00:00.000=0</property>
     <property name="kdenlive:collapsed">0</property>
    </filter>
-   <filter id="filter46" in="00:00:00.933" out="00:00:01.350">
+   <filter id="filter68" in="00:00:00.933" out="00:00:01.350">
     <property name="start">1</property>
     <property name="level">1</property>
     <property name="mlt_service">brightness</property>
@@ -1556,20 +2484,70 @@ Student Innovation
     <property name="alpha">00:00:00.000=1;00:00:00.417=0</property>
    </filter>
   </entry>
+  <blank length="00:01:04.450"/>
+  <entry in="00:00:00.000" out="00:00:01.633" producer="producer23">
+   <property name="kdenlive:id">31</property>
+   <property name="kdenlive:activeeffect">1</property>
+   <filter id="filter69" out="00:00:00.633">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:00.633=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter70">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=598 124 1196 672 1.000000</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter71" in="00:00:00.867" out="00:00:01.633">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:00.767=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <blank length="00:00:03.700"/>
+  <entry in="00:00:00.000" out="00:00:04.033" producer="chain13">
+   <property name="kdenlive:id">32</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter72" out="00:00:02.300">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:02.300=1</property>
+   </filter>
+  </entry>
+  <entry in="00:00:04.600" out="00:00:15.400" producer="producer24">
+   <property name="kdenlive:id">32</property>
+  </entry>
+  <entry in="00:00:00.000" out="00:00:11.633" producer="producer25">
+   <property name="kdenlive:id">36</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter73" in="00:00:08.333" out="00:00:11.633">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:03.300=0</property>
+   </filter>
+  </entry>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer26">
+   <property name="kdenlive:id">38</property>
+   <property name="kdenlive:activeeffect">-1</property>
+  </entry>
  </playlist>
- <playlist id="playlist21"/>
- <tractor id="tractor10" in="00:00:00.000" out="00:00:13.500">
-  <property name="kdenlive:trackheight">75</property>
-  <property name="kdenlive:timeline_active">1</property>
-  <property name="kdenlive:collapsed">0</property>
-  <property name="kdenlive:thumbs_format"/>
-  <property name="kdenlive:audio_rec"/>
-  <track hide="audio" producer="playlist20"/>
-  <track hide="audio" producer="playlist21"/>
- </tractor>
- <playlist id="playlist22"/>
  <playlist id="playlist23"/>
- <tractor id="tractor11" in="00:00:00.000">
+ <tractor id="tractor11" in="00:00:00.000" out="00:01:54.817">
   <property name="kdenlive:trackheight">75</property>
   <property name="kdenlive:timeline_active">1</property>
   <property name="kdenlive:collapsed">0</property>
@@ -1578,9 +2556,350 @@ Student Innovation
   <track hide="audio" producer="playlist22"/>
   <track hide="audio" producer="playlist23"/>
  </tractor>
- <tractor id="tractor12" in="00:00:00.000" out="00:01:48.250">
-  <property name="kdenlive:duration">00:01:48.267</property>
-  <property name="kdenlive:maxduration">6496</property>
+ <producer id="producer27" in="00:00:00.000" out="00:00:14.850">
+  <property name="length">892</property>
+  <property name="eof">pause</property>
+  <property name="resource"/>
+  <property name="meta.media.progressive">1</property>
+  <property name="aspect_ratio">1</property>
+  <property name="seekable">1</property>
+  <property name="mlt_service">kdenlivetitle</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="kdenlive:clipname">Transmitter</property>
+  <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="300" height="1080" out="299" width="1920">
+ &lt;item type="QGraphicsTextItem" z-index="0">
+  &lt;position x="1164" y="902">
+   &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
+  &lt;/position>
+  &lt;content alignment="1" box-height="145" box-width="722.922" font="DejaVu Sans" font-color="0,0,0,255" font-italic="1" font-outline="50" font-outline-color="246,245,244,255" font-pixel-size="124" font-underline="0" font-weight="400" letter-spacing="0" line-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">Transmitter&lt;/content>
+ &lt;/item>
+ &lt;startviewport rect="0,0,1920,1080"/>
+ &lt;endviewport rect="0,0,1920,1080"/>
+ &lt;background color="255,255,255,0"/>
+&lt;/kdenlivetitle>
+</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">35</property>
+  <property name="kdenlive:control_uuid">{36b4f634-60b9-4293-8778-12b76e0b6fe3}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:uniqueId">{2c3dbe3a-3bbf-40a6-a0dd-763bd88c2f07}</property>
+  <property name="kdenlive:file_hash">b940f21f6400a4ce48d4908645d1e30f</property>
+  <property name="force_reload">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="kdenlive:monitorPosition">187</property>
+ </producer>
+ <producer id="producer28" in="00:00:00.000" out="00:00:47.467">
+  <property name="length">2849</property>
+  <property name="eof">pause</property>
+  <property name="resource">2.30470914127424:/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv422p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
+  <property name="meta.media.0.codec.name">dnxhd</property>
+  <property name="meta.media.0.codec.long_name">VC3/DNxHD</property>
+  <property name="meta.media.0.codec.bit_rate">220200960</property>
+  <property name="meta.attr.0.stream.language.markup">eng</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandle</property>
+  <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
+  <property name="meta.attr.0.stream.encoder.markup">Lavc62.28.101 dnxhd</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">flt</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">pcm_f32le</property>
+  <property name="meta.media.1.codec.long_name">PCM 32-bit floating point little-endian</property>
+  <property name="meta.media.1.codec.bit_rate">3072000</property>
+  <property name="meta.attr.1.stream.language.markup">eng</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandle</property>
+  <property name="meta.attr.1.stream.vendor_id.markup">[0][0][0][0]</property>
+  <property name="meta.attr.major_brand.markup">qt  </property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">qt  </property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.101</property>
+  <property name="meta.attr.location.markup">+12.9427+077.6539/</property>
+  <property name="meta.attr.location-eng.markup">+12.9427+077.6539/</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="warp_speed">2.30471</property>
+  <property name="warp_resource">/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="mlt_service">timewarp</property>
+  <property name="kdenlive:control_uuid">{2ddb307a-aac3-41f2-9787-7122c3cc340b}</property>
+  <property name="kdenlive:originalurl">/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="vstream">0</property>
+  <property name="astream">0</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+  <property name="kdenlive:id">34</property>
+  <property name="warp_pitch">0</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+ </producer>
+ <chain id="chain14" out="00:01:49.417">
+  <property name="length">6566</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="seekable">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="astream">0</property>
+  <property name="kdenlive:control_uuid">{2ddb307a-aac3-41f2-9787-7122c3cc340b}</property>
+  <property name="kdenlive:originalurl">/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="kdenlive:id">34</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">3054244509</property>
+  <property name="kdenlive:file_hash">8afb38fd7ca60b23b3f86875aa61b956</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv422p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
+  <property name="meta.media.0.codec.name">dnxhd</property>
+  <property name="meta.media.0.codec.long_name">VC3/DNxHD</property>
+  <property name="meta.media.0.codec.bit_rate">220200960</property>
+  <property name="meta.attr.0.stream.language.markup">eng</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandle</property>
+  <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
+  <property name="meta.attr.0.stream.encoder.markup">Lavc62.28.101 dnxhd</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">flt</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">pcm_f32le</property>
+  <property name="meta.media.1.codec.long_name">PCM 32-bit floating point little-endian</property>
+  <property name="meta.media.1.codec.bit_rate">3072000</property>
+  <property name="meta.attr.1.stream.language.markup">eng</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandle</property>
+  <property name="meta.attr.1.stream.vendor_id.markup">[0][0][0][0]</property>
+  <property name="meta.attr.major_brand.markup">qt  </property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">qt  </property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.101</property>
+  <property name="meta.attr.location.markup">+12.9427+077.6539/</property>
+  <property name="meta.attr.location-eng.markup">+12.9427+077.6539/</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="xml">was here</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="set.test_audio">1</property>
+  <property name="set.test_image">0</property>
+ </chain>
+ <playlist id="playlist24">
+  <blank length="00:01:23.317"/>
+  <entry in="00:00:00.000" out="00:00:14.667" producer="producer27">
+   <property name="kdenlive:id">35</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter74" out="00:00:02.933">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_from_black</property>
+    <property name="alpha">00:00:00.000=0;00:00:02.933=1</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <entry in="00:00:32.967" out="00:00:37.867" producer="producer28">
+   <property name="kdenlive:id">34</property>
+   <filter id="filter75">
+    <property name="version">0.1</property>
+    <property name="mlt_service">frei0r.scale0tilt</property>
+    <property name="kdenlive_id">frei0r.scale0tilt</property>
+    <property name="Clip left">00:00:32.967=0.353646</property>
+    <property name="Clip right">00:00:32.967=0.308333</property>
+    <property name="Clip top">00:00:32.967=0.187037</property>
+    <property name="Clip bottom">00:00:32.967=0.333333</property>
+    <property name="Scale X">00:00:32.967=0.5</property>
+    <property name="Scale Y">00:00:32.967=0.5</property>
+    <property name="Tilt X">00:00:32.967=0.5</property>
+    <property name="Tilt Y">00:00:32.967=0.5</property>
+    <property name="kdenlive:collapsed">1</property>
+   </filter>
+   <filter id="filter76">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:32.967=-418 544 1308 736 1.000000</property>
+    <property name="rotation">00:00:32.967=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+  <entry in="00:00:00.000" out="00:00:06.900" producer="chain14">
+   <property name="kdenlive:id">34</property>
+   <filter id="filter77">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=0 0 1920 1080 1</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">1</property>
+   </filter>
+   <filter id="filter78">
+    <property name="version">0.1</property>
+    <property name="mlt_service">frei0r.scale0tilt</property>
+    <property name="kdenlive_id">frei0r.scale0tilt</property>
+    <property name="Clip left">00:00:00.000=0.313542</property>
+    <property name="Clip right">00:00:00.000=0.273958</property>
+    <property name="Clip top">00:00:00.000=0</property>
+    <property name="Clip bottom">00:00:00.000=0</property>
+    <property name="Scale X">00:00:00.000=0.5</property>
+    <property name="Scale Y">00:00:00.000=0.5</property>
+    <property name="Tilt X">00:00:00.000=0.5</property>
+    <property name="Tilt Y">00:00:00.000=0.5</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter79">
+    <property name="version">0.1</property>
+    <property name="mlt_service">frei0r.scale0tilt</property>
+    <property name="kdenlive_id">frei0r.scale0tilt</property>
+    <property name="Clip left">00:00:00.000=0.353646</property>
+    <property name="Clip right">00:00:00.000=0.308333</property>
+    <property name="Clip top">00:00:00.000=0.187037</property>
+    <property name="Clip bottom">00:00:00.000=0.333333</property>
+    <property name="Scale X">00:00:00.000=0.5</property>
+    <property name="Scale Y">00:00:00.000=0.5</property>
+    <property name="Tilt X">00:00:00.000=0.5</property>
+    <property name="Tilt Y">00:00:00.000=0.5</property>
+    <property name="kdenlive:collapsed">1</property>
+   </filter>
+   <filter id="filter80">
+    <property name="rotate_center">1</property>
+    <property name="mlt_service">qtblend</property>
+    <property name="kdenlive_id">qtblend</property>
+    <property name="compositing">0</property>
+    <property name="distort">0</property>
+    <property name="rect">00:00:00.000=-418 544 1308 736 1.000000</property>
+    <property name="rotation">00:00:00.000=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+   <filter id="filter81" in="00:00:04.700" out="00:00:06.900">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:02.200=0</property>
+    <property name="kdenlive:collapsed">0</property>
+   </filter>
+  </entry>
+ </playlist>
+ <playlist id="playlist25"/>
+ <tractor id="tractor12" in="00:00:00.000" out="00:01:49.817">
+  <property name="kdenlive:trackheight">75</property>
+  <property name="kdenlive:timeline_active">1</property>
+  <property name="kdenlive:collapsed">0</property>
+  <property name="kdenlive:thumbs_format"/>
+  <property name="kdenlive:audio_rec"/>
+  <track hide="audio" producer="playlist24"/>
+  <track hide="audio" producer="playlist25"/>
+ </tractor>
+ <producer id="producer29" in="00:00:00.000" out="00:00:15.367">
+  <property name="length">923</property>
+  <property name="eof">pause</property>
+  <property name="resource"/>
+  <property name="meta.media.progressive">1</property>
+  <property name="aspect_ratio">1</property>
+  <property name="seekable">1</property>
+  <property name="mlt_service">kdenlivetitle</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="kdenlive:clipname">Live signal ...</property>
+  <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="300" height="1080" out="299" width="1920">
+ &lt;item type="QGraphicsTextItem" z-index="0">
+  &lt;position x="43.1875" y="532">
+   &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
+  &lt;/position>
+  &lt;content alignment="4" box-height="130" box-width="474.328" font="DejaVu Sans" font-color="0,0,0,255" font-italic="1" font-outline="50" font-outline-color="246,245,244,255" font-pixel-size="56" font-underline="0" font-weight="400" letter-spacing="0" line-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">Live signal demo
+feed&lt;/content>
+ &lt;/item>
+ &lt;startviewport rect="0,0,1920,1080"/>
+ &lt;endviewport rect="0,0,1920,1080"/>
+ &lt;background color="255,255,255,0"/>
+&lt;/kdenlivetitle>
+</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">37</property>
+  <property name="kdenlive:control_uuid">{e286cc37-cd0c-4187-bc0d-63383d84f0c7}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:uniqueId">{8783d997-f3a4-4eab-9cba-41978319ae2e}</property>
+  <property name="kdenlive:file_hash">9182eba22e988f32685697386ffdb028</property>
+  <property name="force_reload">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="kdenlive:monitorPosition">0</property>
+ </producer>
+ <playlist id="playlist26">
+  <blank length="00:01:38.000"/>
+  <entry in="00:00:00.000" out="00:00:11.817" producer="producer29">
+   <property name="kdenlive:id">37</property>
+   <property name="kdenlive:activeeffect">0</property>
+   <filter id="filter82" in="00:00:08.800" out="00:00:11.817">
+    <property name="start">1</property>
+    <property name="level">1</property>
+    <property name="mlt_service">brightness</property>
+    <property name="kdenlive_id">fade_to_black</property>
+    <property name="alpha">00:00:00.000=1;00:00:03.017=0</property>
+   </filter>
+  </entry>
+ </playlist>
+ <playlist id="playlist27"/>
+ <tractor id="tractor13" in="00:00:00.000" out="00:01:49.817">
+  <property name="kdenlive:trackheight">75</property>
+  <property name="kdenlive:timeline_active">1</property>
+  <track hide="audio" producer="playlist26"/>
+  <track hide="audio" producer="playlist27"/>
+ </tractor>
+ <tractor id="tractor14" in="00:00:00.000" out="00:01:54.817">
+  <property name="kdenlive:duration">00:01:54.833</property>
+  <property name="kdenlive:maxduration">6890</property>
   <property name="kdenlive:clipname">Sequence 1</property>
   <property name="kdenlive:description"/>
   <property name="kdenlive:uuid">{26cec909-2cff-48a6-bbcc-7e39510f3e09}</property>
@@ -1590,31 +2909,31 @@ Student Innovation
   <property name="kdenlive:clip_type">0</property>
   <property name="kdenlive:file_hash">d69613d9bd3a41e8a1cf67e869504935</property>
   <property name="kdenlive:folderid">2</property>
-  <property name="kdenlive:sequenceproperties.activeTrack">4</property>
+  <property name="kdenlive:sequenceproperties.activeTrack">11</property>
   <property name="kdenlive:sequenceproperties.audioTarget">1</property>
   <property name="kdenlive:sequenceproperties.disablepreview">0</property>
   <property name="kdenlive:sequenceproperties.documentuuid">{26cec909-2cff-48a6-bbcc-7e39510f3e09}</property>
   <property name="kdenlive:sequenceproperties.hasAudio">1</property>
   <property name="kdenlive:sequenceproperties.hasVideo">1</property>
-  <property name="kdenlive:sequenceproperties.position">2779</property>
-  <property name="kdenlive:sequenceproperties.scrollPos">2893</property>
+  <property name="kdenlive:sequenceproperties.position">7150</property>
+  <property name="kdenlive:sequenceproperties.scrollPos">575</property>
   <property name="kdenlive:sequenceproperties.tracks">4</property>
-  <property name="kdenlive:sequenceproperties.tracksCount">12</property>
+  <property name="kdenlive:sequenceproperties.tracksCount">14</property>
   <property name="kdenlive:sequenceproperties.verticalzoom">1</property>
   <property name="kdenlive:sequenceproperties.videoTarget">2</property>
-  <property name="kdenlive:sequenceproperties.zonein">0</property>
-  <property name="kdenlive:sequenceproperties.zoneout">75</property>
-  <property name="kdenlive:sequenceproperties.zoom">6</property>
+  <property name="kdenlive:sequenceproperties.zonein">2741</property>
+  <property name="kdenlive:sequenceproperties.zoneout">2816</property>
+  <property name="kdenlive:sequenceproperties.zoom">12</property>
   <property name="kdenlive:sequenceproperties.groups">[
     {
         "children": [
             {
-                "data": "6:251:-1",
+                "data": "7:251:-1",
                 "leaf": "clip",
                 "type": "Leaf"
             },
             {
-                "data": "5:251:-1",
+                "data": "6:251:-1",
                 "leaf": "clip",
                 "type": "Leaf"
             }
@@ -1624,12 +2943,12 @@ Student Innovation
     {
         "children": [
             {
-                "data": "5:412:-1",
+                "data": "6:412:-1",
                 "leaf": "clip",
                 "type": "Leaf"
             },
             {
-                "data": "6:412:-1",
+                "data": "7:412:-1",
                 "leaf": "clip",
                 "type": "Leaf"
             }
@@ -1654,6 +2973,8 @@ Student Innovation
   <track producer="tractor9"/>
   <track producer="tractor10"/>
   <track producer="tractor11"/>
+  <track producer="tractor12"/>
+  <track producer="tractor13"/>
   <transition id="transition0">
    <property name="a_track">0</property>
    <property name="b_track">1</property>
@@ -1717,13 +3038,12 @@ Student Innovation
   <transition id="transition6">
    <property name="a_track">0</property>
    <property name="b_track">7</property>
-   <property name="compositing">0</property>
-   <property name="distort">0</property>
-   <property name="rotate_center">0</property>
-   <property name="mlt_service">qtblend</property>
-   <property name="kdenlive_id">qtblend</property>
+   <property name="mlt_service">mix</property>
+   <property name="kdenlive_id">mix</property>
    <property name="internal_added">237</property>
    <property name="always_active">1</property>
+   <property name="accepts_blanks">1</property>
+   <property name="sum">1</property>
   </transition>
   <transition id="transition7">
    <property name="a_track">0</property>
@@ -1780,7 +3100,29 @@ Student Innovation
    <property name="internal_added">237</property>
    <property name="always_active">1</property>
   </transition>
-  <filter id="filter47">
+  <transition id="transition12">
+   <property name="a_track">0</property>
+   <property name="b_track">13</property>
+   <property name="compositing">0</property>
+   <property name="distort">0</property>
+   <property name="rotate_center">0</property>
+   <property name="mlt_service">qtblend</property>
+   <property name="kdenlive_id">qtblend</property>
+   <property name="internal_added">237</property>
+   <property name="always_active">1</property>
+  </transition>
+  <transition id="transition13">
+   <property name="a_track">0</property>
+   <property name="b_track">14</property>
+   <property name="compositing">0</property>
+   <property name="distort">0</property>
+   <property name="rotate_center">0</property>
+   <property name="mlt_service">qtblend</property>
+   <property name="kdenlive_id">qtblend</property>
+   <property name="internal_added">237</property>
+   <property name="always_active">1</property>
+  </transition>
+  <filter id="filter83">
    <property name="window">75</property>
    <property name="max_gain">20dB</property>
    <property name="channel_mask">-1</property>
@@ -1788,7 +3130,7 @@ Student Innovation
    <property name="internal_added">237</property>
    <property name="disable">1</property>
   </filter>
-  <filter id="filter48">
+  <filter id="filter84">
    <property name="channel">-1</property>
    <property name="mlt_service">panner</property>
    <property name="internal_added">237</property>
@@ -1796,10 +3138,75 @@ Student Innovation
    <property name="disable">1</property>
   </filter>
  </tractor>
- <chain id="chain8" out="00:00:10.183">
-  <property name="length">612</property>
+ <chain id="chain15" out="00:01:42.683">
+  <property name="length">6162</property>
   <property name="eof">pause</property>
-  <property name="resource">animations/manim_anims/project/media/videos/scene2/1080p60/ManualMethods.mov</property>
+  <property name="resource">footage/Screen Recording 2026-09-26 160001.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1856</property>
+  <property name="meta.media.0.codec.height">940</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">7271107</property>
+  <property name="meta.attr.0.stream.creation_time.markup">2026-09-26T10:28:18.000000Z</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">AVC Coding</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">192000</property>
+  <property name="meta.attr.1.stream.creation_time.markup">2026-09-26T10:28:18.000000Z</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">mp42</property>
+  <property name="meta.attr.minor_version.markup">0</property>
+  <property name="meta.attr.compatible_brands.markup">mp41isom</property>
+  <property name="meta.attr.creation_time.markup">2026-09-26T10:28:18.000000Z</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1856</property>
+  <property name="meta.media.height">940</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="astream">0</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">22</property>
+  <property name="kdenlive:control_uuid">{4d7c33ce-0aa8-4ad0-bfd4-8abf88f90632}</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">95829606</property>
+  <property name="kdenlive:file_hash">2ff4396a88dff8678bdf2b6301163748</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">7464 kb/s</property>
+  <property name="kdenlive:monitorPosition">1158</property>
+ </chain>
+ <chain id="chain16" out="00:00:13.933">
+  <property name="length">837</property>
+  <property name="eof">pause</property>
+  <property name="resource">animations/manim_anims/project/media/videos/scene3_animated2/1080p60/TrafficSignalFlow.mov</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="meta.media.nb_streams">1</property>
   <property name="meta.media.0.stream.type">video</property>
@@ -1813,7 +3220,7 @@ Student Innovation
   <property name="meta.media.0.codec.colorspace">709</property>
   <property name="meta.media.0.codec.name">qtrle</property>
   <property name="meta.media.0.codec.long_name">QuickTime Animation (RLE) video</property>
-  <property name="meta.media.0.codec.bit_rate">17894457</property>
+  <property name="meta.media.0.codec.bit_rate">17505798</property>
   <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
   <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
   <property name="meta.attr.major_brand.markup">qt  </property>
@@ -1840,51 +3247,109 @@ Student Innovation
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
   <property name="kdenlive:folderid">-1</property>
-  <property name="kdenlive:id">18</property>
-  <property name="kdenlive:control_uuid">{58a4ee81-431a-47a5-8ccc-ec876111083f}</property>
+  <property name="kdenlive:id">23</property>
+  <property name="kdenlive:control_uuid">{352de619-2a5a-4ff2-9e69-9fa49b9c9b50}</property>
   <property name="mute_on_pause">0</property>
   <property name="kdenlive:clip_type">2</property>
-  <property name="kdenlive:file_size">22819235</property>
-  <property name="kdenlive:file_hash">2f478c8a10d06488ccd39609959a64e5</property>
+  <property name="kdenlive:file_size">30530647</property>
+  <property name="kdenlive:file_hash">5b7d6b2a6ab6aa569efa0336818000cc</property>
   <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:meta.extractor.Bitrate:">17897 kb/s</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">17508 kb/s</property>
   <property name="kdenlive:meta.extractor.Comment:">Rendered with Manim Community v0.21.0</property>
-  <property name="kdenlive:monitorPosition">0</property>
+  <property name="kdenlive:monitorPosition">197</property>
  </chain>
- <chain id="chain9" out="00:02:13.633">
-  <property name="length">8019</property>
+ <producer id="producer30" in="00:00:00.000" out="00:00:07.417">
+  <property name="length">446</property>
   <property name="eof">pause</property>
-  <property name="resource">footage/Fancy being a traffic cop for a day in Bengaluru-1280x720-avc1-mp4a.mp4</property>
+  <property name="resource"/>
+  <property name="meta.media.progressive">1</property>
+  <property name="aspect_ratio">1</property>
+  <property name="seekable">1</property>
+  <property name="mlt_service">kdenlivetitle</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="kdenlive:clipname">Node System ...</property>
+  <property name="xmldata">&lt;kdenlivetitle LC_NUMERIC="C" duration="300" height="1080" out="299" width="1920">
+ &lt;item type="QGraphicsTextItem" z-index="0">
+  &lt;position x="403" y="280">
+   &lt;transform>1,0,0,0,1,0,0,0,1&lt;/transform>
+  &lt;/position>
+  &lt;content alignment="1" box-height="105" box-width="1057.7" font="DejaVu Sans" font-color="0,0,0,255" font-italic="1" font-outline="1" font-outline-color="99,69,44,255" font-pixel-size="90" font-underline="0" font-weight="400" letter-spacing="0" line-spacing="0" shadow="0;#64000000;3;3;3" tab-width="80" typewriter="0;2;1;0;0">Node System in Action!&lt;/content>
+ &lt;/item>
+ &lt;startviewport rect="0,0,1920,1080"/>
+ &lt;endviewport rect="0,0,1920,1080"/>
+ &lt;background color="255,255,255,0"/>
+&lt;/kdenlivetitle>
+</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">25</property>
+  <property name="kdenlive:control_uuid">{9387cc2e-d4aa-441b-ba27-5f2ae13b1813}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:uniqueId">{87d8ce35-3a02-483d-9d50-e9a6ac7bbb9e}</property>
+  <property name="kdenlive:file_hash">b45c1767c3a9828a724a8da6334247c9</property>
+  <property name="force_reload">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="kdenlive:monitorPosition">135</property>
+ </producer>
+ <producer id="producer31" in="00:00:00.000" out="00:00:04.983">
+  <property name="length">00:00:05.000</property>
+  <property name="eof">pause</property>
+  <property name="resource">footage/notification.jpeg</property>
+  <property name="ttl">25</property>
+  <property name="aspect_ratio">1</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="seekable">1</property>
+  <property name="format">1</property>
+  <property name="meta.media.width">950</property>
+  <property name="meta.media.height">429</property>
+  <property name="mlt_service">qimage</property>
+  <property name="kdenlive:duration">00:00:05:00</property>
+  <property name="xml">was here</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:id">27</property>
+  <property name="kdenlive:control_uuid">{7394b37e-c929-4138-87fa-72d5786c6c05}</property>
+  <property name="kdenlive:clip_type">2</property>
+  <property name="kdenlive:file_size">26269</property>
+  <property name="kdenlive:file_hash">d20899a16bc24ea07250ae8ec3423c5e</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:monitorPosition">203</property>
+ </producer>
+ <chain id="chain17" out="00:00:59.417">
+  <property name="length">3566</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/aryan/Shared With Me/TRANSMITTER.mp4</property>
   <property name="mlt_service">avformat-novalidate</property>
   <property name="meta.media.nb_streams">2</property>
   <property name="meta.media.0.stream.type">video</property>
-  <property name="meta.media.0.stream.frame_rate">29.97</property>
-  <property name="meta.media.0.stream.sample_aspect_ratio">1</property>
-  <property name="meta.media.0.codec.width">1280</property>
-  <property name="meta.media.0.codec.height">720</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1918</property>
+  <property name="meta.media.0.codec.height">1078</property>
   <property name="meta.media.0.codec.rotate">0</property>
   <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
   <property name="meta.media.0.codec.sample_aspect_ratio">1</property>
   <property name="meta.media.0.codec.colorspace">709</property>
-  <property name="meta.media.0.codec.color_trc">1</property>
   <property name="meta.media.0.codec.name">h264</property>
   <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
-  <property name="meta.media.0.codec.bit_rate">2022342</property>
-  <property name="meta.attr.0.stream.handler_name.markup">ISO Media file produced by Google Inc.</property>
+  <property name="meta.media.0.codec.bit_rate">8535591</property>
+  <property name="meta.attr.0.stream.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">AVC Coding</property>
   <property name="meta.media.1.stream.type">audio</property>
   <property name="meta.media.1.codec.sample_fmt">fltp</property>
-  <property name="meta.media.1.codec.sample_rate">44100</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
   <property name="meta.media.1.codec.channels">2</property>
   <property name="meta.media.1.codec.layout">stereo</property>
   <property name="meta.media.1.codec.name">aac</property>
   <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
-  <property name="meta.media.1.codec.bit_rate">128020</property>
-  <property name="meta.attr.1.stream.language.markup">eng</property>
-  <property name="meta.attr.1.stream.handler_name.markup">ISO Media file produced by Google Inc.</property>
-  <property name="meta.attr.major_brand.markup">isom</property>
-  <property name="meta.attr.minor_version.markup">512</property>
-  <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
-  <property name="meta.attr.encoder.markup">Lavf59.27.100</property>
+  <property name="meta.media.1.codec.bit_rate">192056</property>
+  <property name="meta.attr.1.stream.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">mp42</property>
+  <property name="meta.attr.minor_version.markup">0</property>
+  <property name="meta.attr.compatible_brands.markup">mp41isom</property>
+  <property name="meta.attr.creation_time.markup">2026-09-27T22:13:13.000000Z</property>
   <property name="seekable">1</property>
   <property name="meta.media.sample_aspect_num">1</property>
   <property name="meta.media.sample_aspect_den">1</property>
@@ -1892,28 +3357,161 @@ Student Innovation
   <property name="audio_index">1</property>
   <property name="video_index">0</property>
   <property name="vstream">0</property>
-  <property name="meta.media.frame_rate_num">30000</property>
-  <property name="meta.media.frame_rate_den">1001</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
   <property name="meta.media.colorspace">709</property>
-  <property name="meta.media.color_trc">1</property>
-  <property name="meta.media.has_b_frames">1</property>
-  <property name="meta.media.width">1280</property>
-  <property name="meta.media.height">720</property>
+  <property name="meta.media.color_trc">2</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1918</property>
+  <property name="meta.media.height">1078</property>
   <property name="meta.media.aspect_ratio">1</property>
   <property name="meta.media.color_range">mpeg</property>
   <property name="astream">0</property>
   <property name="meta.media.top_field_first">0</property>
   <property name="meta.media.progressive">1</property>
   <property name="kdenlive:folderid">-1</property>
-  <property name="kdenlive:id">20</property>
-  <property name="kdenlive:control_uuid">{8ec2f2c8-e22b-47b1-98ff-5e50d1835129}</property>
+  <property name="kdenlive:id">32</property>
+  <property name="kdenlive:control_uuid">{448a044a-a455-4270-b8c4-19977ae1ad10}</property>
   <property name="mute_on_pause">0</property>
   <property name="kdenlive:clip_type">0</property>
-  <property name="kdenlive:file_size">36044727</property>
-  <property name="kdenlive:file_hash">7e658b2063ac1e645e8124e36dd3a851</property>
+  <property name="kdenlive:file_size">64862015</property>
+  <property name="kdenlive:file_hash">1c79bb63546d60eb0ad60c81fe84dda5</property>
   <property name="kdenlive:kextractor">1</property>
-  <property name="kdenlive:meta.extractor.Bitrate:">2157 kb/s</property>
-  <property name="kdenlive:monitorPosition">117</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">8730 kb/s</property>
+  <property name="kdenlive:monitorPosition">248</property>
+ </chain>
+ <chain id="chain18" out="00:01:49.417">
+  <property name="length">6566</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">30</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv422p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
+  <property name="meta.media.0.codec.name">dnxhd</property>
+  <property name="meta.media.0.codec.long_name">VC3/DNxHD</property>
+  <property name="meta.media.0.codec.bit_rate">220200960</property>
+  <property name="meta.attr.0.stream.language.markup">eng</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandle</property>
+  <property name="meta.attr.0.stream.vendor_id.markup">FFMP</property>
+  <property name="meta.attr.0.stream.encoder.markup">Lavc62.28.101 dnxhd</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">flt</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">pcm_f32le</property>
+  <property name="meta.media.1.codec.long_name">PCM 32-bit floating point little-endian</property>
+  <property name="meta.media.1.codec.bit_rate">3072000</property>
+  <property name="meta.attr.1.stream.language.markup">eng</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandle</property>
+  <property name="meta.attr.1.stream.vendor_id.markup">[0][0][0][0]</property>
+  <property name="meta.attr.major_brand.markup">qt  </property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">qt  </property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.101</property>
+  <property name="meta.attr.location.markup">+12.9427+077.6539/</property>
+  <property name="meta.attr.location-eng.markup">+12.9427+077.6539/</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="meta.media.frame_rate_num">30</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="astream">0</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="kdenlive:control_uuid">{2ddb307a-aac3-41f2-9787-7122c3cc340b}</property>
+  <property name="kdenlive:originalurl">/home/aryan/Shared With Me/20260928_034244-30fps.mov</property>
+  <property name="kdenlive:id">34</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">3054244509</property>
+  <property name="kdenlive:file_hash">8afb38fd7ca60b23b3f86875aa61b956</property>
+  <property name="kdenlive:folderid">-1</property>
+  <property name="kdenlive:monitorPosition">1575</property>
+  <property name="kdenlive:kextractor">1</property>
+  <property name="kdenlive:meta.extractor.Bitrate:">223265 kb/s</property>
+ </chain>
+ <chain id="chain19" out="00:01:55.517">
+  <property name="length">6932</property>
+  <property name="eof">pause</property>
+  <property name="resource">/home/aryan/Shared With Me/RECIVER-60fps.mp4</property>
+  <property name="mlt_service">avformat-novalidate</property>
+  <property name="meta.media.nb_streams">2</property>
+  <property name="meta.media.0.stream.type">video</property>
+  <property name="meta.media.0.stream.frame_rate">60</property>
+  <property name="meta.media.0.stream.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.width">1920</property>
+  <property name="meta.media.0.codec.height">1080</property>
+  <property name="meta.media.0.codec.rotate">0</property>
+  <property name="meta.media.0.codec.pix_fmt">yuv420p</property>
+  <property name="meta.media.0.codec.sample_aspect_ratio">0</property>
+  <property name="meta.media.0.codec.colorspace">709</property>
+  <property name="meta.media.0.codec.color_trc">1</property>
+  <property name="meta.media.0.codec.name">h264</property>
+  <property name="meta.media.0.codec.long_name">H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</property>
+  <property name="meta.media.0.codec.bit_rate">42172061</property>
+  <property name="meta.attr.0.stream.handler_name.markup">VideoHandler</property>
+  <property name="meta.attr.0.stream.encoder.markup">Lavc62.28.101 libx264</property>
+  <property name="meta.media.1.stream.type">audio</property>
+  <property name="meta.media.1.codec.sample_fmt">fltp</property>
+  <property name="meta.media.1.codec.sample_rate">48000</property>
+  <property name="meta.media.1.codec.channels">2</property>
+  <property name="meta.media.1.codec.layout">stereo</property>
+  <property name="meta.media.1.codec.name">aac</property>
+  <property name="meta.media.1.codec.long_name">AAC (Advanced Audio Coding)</property>
+  <property name="meta.media.1.codec.bit_rate">230752</property>
+  <property name="meta.attr.1.stream.handler_name.markup">SoundHandler</property>
+  <property name="meta.attr.major_brand.markup">isom</property>
+  <property name="meta.attr.minor_version.markup">512</property>
+  <property name="meta.attr.compatible_brands.markup">isomiso2avc1mp41</property>
+  <property name="meta.attr.encoder.markup">Lavf62.12.101</property>
+  <property name="seekable">1</property>
+  <property name="meta.media.sample_aspect_num">1</property>
+  <property name="meta.media.sample_aspect_den">1</property>
+  <property name="format">3</property>
+  <property name="audio_index">1</property>
+  <property name="video_index">0</property>
+  <property name="vstream">0</property>
+  <property name="meta.media.frame_rate_num">60</property>
+  <property name="meta.media.frame_rate_den">1</property>
+  <property name="meta.media.colorspace">709</property>
+  <property name="meta.media.color_trc">1</property>
+  <property name="meta.media.has_b_frames">0</property>
+  <property name="meta.media.width">1920</property>
+  <property name="meta.media.height">1080</property>
+  <property name="meta.media.aspect_ratio">1</property>
+  <property name="meta.media.color_range">mpeg</property>
+  <property name="astream">0</property>
+  <property name="meta.media.top_field_first">0</property>
+  <property name="meta.media.progressive">1</property>
+  <property name="kdenlive:control_uuid">{1f346798-1b07-43bf-b50a-2490a2e1ba1e}</property>
+  <property name="kdenlive:originalurl">/home/aryan/Shared With Me/RECIVER-60fps.mp4</property>
+  <property name="kdenlive:id">33</property>
+  <property name="mute_on_pause">0</property>
+  <property name="kdenlive:clip_type">0</property>
+  <property name="kdenlive:file_size">612059300</property>
+  <property name="kdenlive:file_hash">cfa790b43691b664e60de4cbb80d94a6</property>
+  <property name="kdenlive:folderid">-1</property>
  </chain>
  <playlist id="main_bin">
   <property name="kdenlive:folder.-1.2">Sequences</property>
@@ -1989,7 +3587,7 @@ Student Innovation
   <property name="kdenlive:docproperties.proxyparams"/>
   <property name="kdenlive:docproperties.proxyresize">640</property>
   <property name="kdenlive:docproperties.seekOffset">30000</property>
-  <property name="kdenlive:docproperties.sessionid">{2cbd82de-b1fc-4268-881e-9f30194d207a}</property>
+  <property name="kdenlive:docproperties.sessionid">{31131606-aaa9-4f19-ba16-8fb4cc3d49c9}</property>
   <property name="kdenlive:docproperties.uuid">{26cec909-2cff-48a6-bbcc-7e39510f3e09}</property>
   <property name="kdenlive:docproperties.version">1.1</property>
   <property name="kdenlive:expandedFolders"/>
@@ -2012,7 +3610,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 12,
+                        "itemIndex": 11,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2034,7 +3632,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 3,
+                        "itemIndex": 2,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2044,24 +3642,24 @@ Student Innovation
             "uniqueName": "project_bin"
         },
         {
-            "lastCloseReason": 0,
+            "lastCloseReason": 1,
             "lastPosition": {
                 "lastFloatingGeometry": {
-                    "height": 217,
-                    "width": 72,
-                    "x": 21,
-                    "y": 11
+                    "height": 0,
+                    "width": 0,
+                    "x": 0,
+                    "y": 0
                 },
                 "lastOverlayedGeometries": [],
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 4,
+                        "itemIndex": 3,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
                 "tabIndex": 0,
-                "wasFloating": true
+                "wasFloating": false
             },
             "uniqueName": "library"
         },
@@ -2078,7 +3676,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 13,
+                        "itemIndex": 12,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2100,7 +3698,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 5,
+                        "itemIndex": 4,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2122,7 +3720,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 13,
+                        "itemIndex": 12,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2214,7 +3812,7 @@ Student Innovation
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
-                "tabIndex": 0,
+                "tabIndex": 1,
                 "wasFloating": false
             },
             "uniqueName": "clipmonitor"
@@ -2232,7 +3830,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 5,
+                        "itemIndex": 4,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2245,10 +3843,10 @@ Student Innovation
             "lastCloseReason": 0,
             "lastPosition": {
                 "lastFloatingGeometry": {
-                    "height": 216,
-                    "width": 44,
-                    "x": -23,
-                    "y": 15
+                    "height": 0,
+                    "width": 0,
+                    "x": 0,
+                    "y": 0
                 },
                 "lastOverlayedGeometries": [],
                 "placeholders": [
@@ -2258,8 +3856,8 @@ Student Innovation
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
-                "tabIndex": 0,
-                "wasFloating": true
+                "tabIndex": 1,
+                "wasFloating": false
             },
             "uniqueName": "clip_properties"
         },
@@ -2276,7 +3874,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 5,
+                        "itemIndex": 4,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2298,7 +3896,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 10,
+                        "itemIndex": 9,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2320,7 +3918,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 11,
+                        "itemIndex": 10,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2342,7 +3940,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 13,
+                        "itemIndex": 12,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2355,32 +3953,10 @@ Student Innovation
             "lastCloseReason": 0,
             "lastPosition": {
                 "lastFloatingGeometry": {
-                    "height": 216,
-                    "width": 44,
-                    "x": -23,
-                    "y": 15
-                },
-                "lastOverlayedGeometries": [],
-                "placeholders": [
-                    {
-                        "isFloatingWindow": false,
-                        "itemIndex": 3,
-                        "mainWindowUniqueName": "KdenliveKDDock"
-                    }
-                ],
-                "tabIndex": 0,
-                "wasFloating": true
-            },
-            "uniqueName": "effect_list"
-        },
-        {
-            "lastCloseReason": 1,
-            "lastPosition": {
-                "lastFloatingGeometry": {
-                    "height": 66,
-                    "width": 11,
-                    "x": 7,
-                    "y": 10
+                    "height": 0,
+                    "width": 0,
+                    "x": 0,
+                    "y": 0
                 },
                 "lastOverlayedGeometries": [],
                 "placeholders": [
@@ -2390,8 +3966,30 @@ Student Innovation
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
-                "tabIndex": 0,
-                "wasFloating": true
+                "tabIndex": -1,
+                "wasFloating": false
+            },
+            "uniqueName": "effect_list"
+        },
+        {
+            "lastCloseReason": 0,
+            "lastPosition": {
+                "lastFloatingGeometry": {
+                    "height": 0,
+                    "width": 0,
+                    "x": 0,
+                    "y": 0
+                },
+                "lastOverlayedGeometries": [],
+                "placeholders": [
+                    {
+                        "isFloatingWindow": false,
+                        "itemIndex": 2,
+                        "mainWindowUniqueName": "KdenliveKDDock"
+                    }
+                ],
+                "tabIndex": -1,
+                "wasFloating": false
             },
             "uniqueName": "transition_list"
         },
@@ -2399,20 +3997,20 @@ Student Innovation
             "lastCloseReason": 2,
             "lastPosition": {
                 "lastFloatingGeometry": {
-                    "height": 7,
-                    "width": 0,
-                    "x": 165,
-                    "y": 15
+                    "height": 405,
+                    "width": 422,
+                    "x": 8,
+                    "y": 55
                 },
                 "lastOverlayedGeometries": [],
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 3,
+                        "itemIndex": 2,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
-                "tabIndex": 1,
+                "tabIndex": 2,
                 "wasFloating": false
             },
             "uniqueName": "undo_history"
@@ -2430,7 +4028,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 13,
+                        "itemIndex": 12,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2452,7 +4050,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 7,
+                        "itemIndex": 6,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2474,7 +4072,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 6,
+                        "itemIndex": 5,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2496,7 +4094,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 8,
+                        "itemIndex": 7,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2518,7 +4116,7 @@ Student Innovation
                 "placeholders": [
                     {
                         "isFloatingWindow": false,
-                        "itemIndex": 9,
+                        "itemIndex": 8,
                         "mainWindowUniqueName": "KdenliveKDDock"
                     }
                 ],
@@ -2536,6 +4134,7 @@ Student Innovation
         "markers",
         "screengrab",
         "audiospectrum",
+        "clipmonitor",
         "clip_properties",
         "notes_widget",
         "media_browser",
@@ -2554,49 +4153,56 @@ Student Innovation
         {
             "affinities": null,
             "geometry": {
-                "height": 1068,
-                "width": 1872,
-                "x": 0,
-                "y": 0
+                "height": 687,
+                "width": 1194,
+                "x": 1920,
+                "y": 100
             },
             "isVisible": true,
             "multiSplitterLayout": {
                 "frames": {
-                    "3998": {
+                    "135912": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
+                            "projectmonitor",
+                            "textedit",
+                            "notes_widget",
                             "clipmonitor"
                         ],
                         "geometry": {
-                            "height": 612,
-                            "width": 654,
-                            "x": 298,
+                            "height": 378,
+                            "width": 877,
+                            "x": 315,
                             "y": 0
                         },
-                        "id": "3998",
+                        "id": "135912",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
-                        "objectName": "clipmonitor",
+                        "objectName": "projectmonitor",
                         "options": 0
                     },
-                    "4029": {
+                    "136015": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
-                            "timeline"
+                            "project_bin",
+                            "transition_list",
+                            "effect_list",
+                            "clip_properties",
+                            "undo_history"
                         ],
                         "geometry": {
-                            "height": 388,
-                            "width": 1470,
+                            "height": 378,
+                            "width": 315,
                             "x": 0,
-                            "y": 612
+                            "y": 0
                         },
-                        "id": "4029",
+                        "id": "136015",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
-                        "objectName": "timeline",
+                        "objectName": "project_bin",
                         "options": 0
                     },
-                    "4060": {
+                    "136200": {
                         "currentTabIndex": 1,
                         "dockWidgets": [
                             "mixer",
@@ -2605,53 +4211,32 @@ Student Innovation
                             "subtitles"
                         ],
                         "geometry": {
-                            "height": 388,
-                            "width": 400,
-                            "x": 1470,
-                            "y": 612
+                            "height": 241,
+                            "width": 427,
+                            "x": 765,
+                            "y": 378
                         },
-                        "id": "4060",
+                        "id": "136200",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
                         "objectName": "effect_stack",
                         "options": 0
                     },
-                    "4196": {
-                        "currentTabIndex": 1,
-                        "dockWidgets": [
-                            "undo_history",
-                            "project_bin",
-                            "effect_list"
-                        ],
-                        "geometry": {
-                            "height": 612,
-                            "width": 298,
-                            "x": 0,
-                            "y": 0
-                        },
-                        "id": "4196",
-                        "isNull": false,
-                        "mainWindowUniqueName": "KdenliveKDDock",
-                        "objectName": "project_bin",
-                        "options": 0
-                    },
-                    "4293": {
+                    "136411": {
                         "currentTabIndex": 0,
                         "dockWidgets": [
-                            "projectmonitor",
-                            "textedit",
-                            "notes_widget"
+                            "timeline"
                         ],
                         "geometry": {
-                            "height": 612,
-                            "width": 918,
-                            "x": 952,
-                            "y": 0
+                            "height": 241,
+                            "width": 765,
+                            "x": 0,
+                            "y": 378
                         },
-                        "id": "4293",
+                        "id": "136411",
                         "isNull": false,
                         "mainWindowUniqueName": "KdenliveKDDock",
-                        "objectName": "projectmonitor",
+                        "objectName": "timeline",
                         "options": 0
                     }
                 },
@@ -2704,34 +4289,13 @@ Student Innovation
                                             }
                                         },
                                         {
-                                            "isContainer": false,
-                                            "isVisible": false,
-                                            "sizingInfo": {
-                                                "geometry": {
-                                                    "height": 517,
-                                                    "width": 454,
-                                                    "x": 0,
-                                                    "y": 0
-                                                },
-                                                "maxSizeHint": {
-                                                    "height": 524321,
-                                                    "width": 524326
-                                                },
-                                                "minSize": {
-                                                    "height": 161,
-                                                    "width": 127
-                                                },
-                                                "percentageWithinParent": 0.0
-                                            }
-                                        },
-                                        {
-                                            "guestId": "4196",
+                                            "guestId": "136015",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
                                                 "geometry": {
-                                                    "height": 612,
-                                                    "width": 298,
+                                                    "height": 378,
+                                                    "width": 315,
                                                     "x": 0,
                                                     "y": 0
                                                 },
@@ -2741,42 +4305,41 @@ Student Innovation
                                                 },
                                                 "minSize": {
                                                     "height": 279,
-                                                    "width": 141
+                                                    "width": 257
                                                 },
-                                                "percentageWithinParent": 0.1596244131455399
+                                                "percentageWithinParent": 0.26426174496644295
                                             }
                                         },
                                         {
-                                            "guestId": "3998",
                                             "isContainer": false,
-                                            "isVisible": true,
+                                            "isVisible": false,
                                             "sizingInfo": {
                                                 "geometry": {
-                                                    "height": 612,
-                                                    "width": 654,
-                                                    "x": 298,
+                                                    "height": 279,
+                                                    "width": 161,
+                                                    "x": 363,
                                                     "y": 0
                                                 },
                                                 "maxSizeHint": {
-                                                    "height": 524293,
-                                                    "width": 524293
+                                                    "height": 524232,
+                                                    "width": 524268
                                                 },
                                                 "minSize": {
-                                                    "height": 206,
-                                                    "width": 326
+                                                    "height": 90,
+                                                    "width": 80
                                                 },
-                                                "percentageWithinParent": 0.34976525821596244
+                                                "percentageWithinParent": 0.0
                                             }
                                         },
                                         {
-                                            "guestId": "4293",
+                                            "guestId": "135912",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
                                                 "geometry": {
-                                                    "height": 612,
-                                                    "width": 918,
-                                                    "x": 952,
+                                                    "height": 378,
+                                                    "width": 877,
+                                                    "x": 315,
                                                     "y": 0
                                                 },
                                                 "maxSizeHint": {
@@ -2784,10 +4347,10 @@ Student Innovation
                                                     "width": 524293
                                                 },
                                                 "minSize": {
-                                                    "height": 381,
+                                                    "height": 236,
                                                     "width": 424
                                                 },
-                                                "percentageWithinParent": 0.49061032863849763
+                                                "percentageWithinParent": 0.735738255033557
                                             }
                                         },
                                         {
@@ -2922,32 +4485,32 @@ Student Innovation
                                     "orientation": 1,
                                     "sizingInfo": {
                                         "geometry": {
-                                            "height": 612,
-                                            "width": 1870,
+                                            "height": 378,
+                                            "width": 1192,
                                             "x": 0,
                                             "y": 0
                                         },
                                         "maxSizeHint": {
-                                            "height": 524293,
-                                            "width": 1572879
+                                            "height": 524323,
+                                            "width": 1048586
                                         },
                                         "minSize": {
-                                            "height": 381,
-                                            "width": 891
+                                            "height": 279,
+                                            "width": 681
                                         },
-                                        "percentageWithinParent": 0.612
+                                        "percentageWithinParent": 0.6106623586429726
                                     }
                                 },
                                 {
                                     "children": [
                                         {
-                                            "guestId": "4029",
+                                            "guestId": "136411",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
                                                 "geometry": {
-                                                    "height": 388,
-                                                    "width": 1470,
+                                                    "height": 241,
+                                                    "width": 765,
                                                     "x": 0,
                                                     "y": 0
                                                 },
@@ -2959,29 +4522,29 @@ Student Innovation
                                                     "height": 90,
                                                     "width": 80
                                                 },
-                                                "percentageWithinParent": 0.786096256684492
+                                                "percentageWithinParent": 0.6417785234899329
                                             }
                                         },
                                         {
-                                            "guestId": "4060",
+                                            "guestId": "136200",
                                             "isContainer": false,
                                             "isVisible": true,
                                             "sizingInfo": {
                                                 "geometry": {
-                                                    "height": 388,
-                                                    "width": 400,
-                                                    "x": 1470,
+                                                    "height": 241,
+                                                    "width": 427,
+                                                    "x": 765,
                                                     "y": 0
                                                 },
                                                 "maxSizeHint": {
                                                     "height": 524323,
-                                                    "width": 524344
+                                                    "width": 524293
                                                 },
                                                 "minSize": {
-                                                    "height": 141,
-                                                    "width": 141
+                                                    "height": 241,
+                                                    "width": 264
                                                 },
-                                                "percentageWithinParent": 0.21390374331550802
+                                                "percentageWithinParent": 0.35822147651006714
                                             }
                                         }
                                     ],
@@ -2990,20 +4553,20 @@ Student Innovation
                                     "orientation": 1,
                                     "sizingInfo": {
                                         "geometry": {
-                                            "height": 388,
-                                            "width": 1870,
+                                            "height": 241,
+                                            "width": 1192,
                                             "x": 0,
-                                            "y": 612
+                                            "y": 378
                                         },
                                         "maxSizeHint": {
                                             "height": 524287,
-                                            "width": 1048631
+                                            "width": 1048580
                                         },
                                         "minSize": {
-                                            "height": 141,
-                                            "width": 221
+                                            "height": 241,
+                                            "width": 344
                                         },
-                                        "percentageWithinParent": 0.388
+                                        "percentageWithinParent": 0.3893376413570275
                                     }
                                 }
                             ],
@@ -3012,18 +4575,18 @@ Student Innovation
                             "orientation": 2,
                             "sizingInfo": {
                                 "geometry": {
-                                    "height": 1000,
-                                    "width": 1870,
+                                    "height": 619,
+                                    "width": 1192,
                                     "x": 0,
                                     "y": 0
                                 },
                                 "maxSizeHint": {
-                                    "height": 1048580,
-                                    "width": 1048631
+                                    "height": 1048637,
+                                    "width": 1048580
                                 },
                                 "minSize": {
-                                    "height": 522,
-                                    "width": 891
+                                    "height": 520,
+                                    "width": 822
                                 },
                                 "percentageWithinParent": 1.0
                             }
@@ -3034,8 +4597,8 @@ Student Innovation
                     "orientation": 1,
                     "sizingInfo": {
                         "geometry": {
-                            "height": 1000,
-                            "width": 1870,
+                            "height": 619,
+                            "width": 1192,
                             "x": 0,
                             "y": 0
                         },
@@ -3060,8 +4623,8 @@ Student Innovation
             "options": 0,
             "screenIndex": 0,
             "screenSize": {
-                "height": 1080,
-                "width": 1920
+                "height": 698,
+                "width": 1242
             },
             "uniqueName": "KdenliveKDDock",
             "windowState": 0
@@ -3069,15 +4632,15 @@ Student Innovation
     ],
     "screenInfo": [
         {
-            "devicePixelRatio": 1.0,
+            "devicePixelRatio": 2.0,
             "geometry": {
-                "height": 1080,
-                "width": 1920,
-                "x": 0,
-                "y": 0
+                "height": 698,
+                "width": 1242,
+                "x": 1920,
+                "y": 100
             },
             "index": 0,
-            "name": "HDMI-A-1"
+            "name": "eDP-1"
         }
     ],
     "serializationVersion": 3
@@ -3096,15 +4659,32 @@ Student Innovation
   <entry in="00:00:00.000" out="00:00:00.483" producer="chain5"/>
   <entry in="00:00:00.000" out="00:00:04.983" producer="producer6"/>
   <entry in="00:00:00.000" out="00:00:04.983" producer="producer8"/>
-  <entry in="00:00:00.000" out="00:00:04.983" producer="producer7"/>
-  <entry in="00:00:00.000" out="00:01:48.067" producer="tractor12"/>
+  <entry in="00:00:00.000" out="00:00:13.750" producer="producer7"/>
   <entry in="00:00:00.000" out="00:00:10.183" producer="chain8"/>
   <entry in="00:00:00.000" out="00:00:04.983" producer="producer13"/>
   <entry in="00:00:00.000" out="00:02:13.633" producer="chain9"/>
   <entry in="00:00:00.000" out="00:00:04.983" producer="producer15"/>
+  <entry in="00:00:00.000" out="00:01:48.250" producer="tractor14"/>
+  <entry in="00:00:00.000" out="00:01:42.683" producer="chain15"/>
+  <entry in="00:00:00.000" out="00:00:13.933" producer="chain16"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer16"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer30"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer17"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer31"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer21"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer18"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer20"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer23"/>
+  <entry in="00:00:00.000" out="00:00:59.417" producer="chain17"/>
+  <entry in="00:00:00.000" out="00:01:49.417" producer="chain18"/>
+  <entry in="00:00:00.000" out="00:01:55.517" producer="chain19"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer27"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer25"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer29"/>
+  <entry in="00:00:00.000" out="00:00:04.983" producer="producer26"/>
  </playlist>
- <tractor id="tractor13" in="00:00:00.000" out="00:01:48.250">
+ <tractor id="tractor15" in="00:00:00.000" out="00:01:54.817">
   <property name="kdenlive:projectTractor">1</property>
-  <track in="00:00:00.000" out="00:01:48.250" producer="tractor12"/>
+  <track in="00:00:00.000" out="00:01:54.817" producer="tractor14"/>
  </tractor>
 </mlt>
